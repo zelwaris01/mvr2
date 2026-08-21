@@ -45,7 +45,13 @@ export interface VrListing {
   title: string;
   subtitle: string;
   category: string;
-  /** Matterport space id — also the key its thumbnail is fetched by. */
+  /**
+   * Local copy of the space's Matterport thumbnail, or null for the four
+   * spaces that have none. Local because a render-time fetch meant four
+   * requests per page load that always 404 — see vr-data.ts.
+   */
+  thumb: string | null;
+  /** Matterport space id. Kept so the thumbnail can be re-fetched. */
   spaceId: string;
   /** The showcase URL exactly as the source site links it. */
   href: string;

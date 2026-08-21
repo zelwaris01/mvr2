@@ -24,6 +24,7 @@ export const VR_LISTINGS: VrListing[] = [
   // ── HOSPITALITY ──
   {
     slug: "gardenia-hotel",
+    thumb: "/vr/gardenia-hotel.jpg",
     title: "Gardenia Hôtel",
     subtitle: "Hôtel in VR",
     category: "Hôtellerie",
@@ -32,6 +33,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "gardenia-meeting-room",
+    thumb: "/vr/gardenia-meeting-room.jpg",
     title: "Gardenia Hôtel",
     subtitle: "Meeting-room in VR",
     category: "Hôtellerie",
@@ -40,6 +42,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "riad-dar-zouhour",
+    thumb: null,
     title: "Riad Dar Zouhour",
     subtitle: "Riad Zouhour in VR",
     category: "Hôtellerie",
@@ -48,6 +51,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "gite-paradis",
+    thumb: "/vr/gite-paradis.jpg",
     title: "Gîte Paradis Aït Bougmez",
     subtitle: "Gîte Paradis in VR",
     category: "Hôtellerie",
@@ -58,6 +62,7 @@ export const VR_LISTINGS: VrListing[] = [
   // ── RESTAURATION ──
   {
     slug: "yamal-acham-mahaj-riad",
+    thumb: "/vr/yamal-acham-mahaj-riad.jpg",
     title: "Yamal Acham — Mahaj Riad",
     subtitle: "Restaurant virtuel",
     category: "Restauration",
@@ -66,6 +71,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "yamal-acham-arribat",
+    thumb: null,
     title: "Yamal Acham — Arribat Center",
     subtitle: "Virtual tour",
     category: "Restauration",
@@ -74,6 +80,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "yamal-acham-agdal",
+    thumb: "/vr/yamal-acham-agdal.jpg",
     title: "Yamal Acham — Agdal",
     subtitle: "Restaurant virtuel",
     category: "Restauration",
@@ -82,6 +89,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "218-bros",
+    thumb: "/vr/218-bros.jpg",
     title: "218 Bros",
     subtitle: "Restaurant virtuel",
     category: "Restauration",
@@ -92,6 +100,7 @@ export const VR_LISTINGS: VrListing[] = [
   // ── ART, EXPO & EVENT ──
   {
     slug: "passerelles",
+    thumb: "/vr/passerelles.jpg",
     title: "Exposition PASSERELLES",
     subtitle: "Par Hassan Echaïr",
     category: "Art & Expo",
@@ -100,6 +109,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "musee-mohammed-vi",
+    thumb: "/vr/musee-mohammed-vi.jpg",
     title: "Musée Mohammed VI",
     subtitle: "Art moderne et contemporain",
     category: "Art & Expo",
@@ -108,6 +118,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "patrimoine-fossile",
+    thumb: null,
     title: "Patrimoine Fossile",
     subtitle: "Exposition virtuelle",
     category: "Art & Expo",
@@ -116,6 +127,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "futur-media-initiative",
+    thumb: "/vr/futur-media-initiative.jpg",
     title: "Futur Media Initiative",
     subtitle: "Sofitel Jardin des Roses",
     category: "Art & Expo",
@@ -126,6 +138,7 @@ export const VR_LISTINGS: VrListing[] = [
   // ── SHOWROOM & RETAIL ──
   {
     slug: "hilton-limousine",
+    thumb: "/vr/hilton-limousine.jpg",
     title: "Hilton Limousine Service",
     subtitle: "Showroom virtuel",
     category: "Showroom",
@@ -134,6 +147,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "hilton-car",
+    thumb: "/vr/hilton-car.jpg",
     title: "Hilton Car",
     subtitle: "Showroom",
     category: "Showroom",
@@ -142,6 +156,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "miro-home",
+    thumb: "/vr/miro-home.jpg",
     title: "Miro Home",
     subtitle: "Virtual showroom",
     category: "Showroom",
@@ -152,6 +167,7 @@ export const VR_LISTINGS: VrListing[] = [
   // ── IMMOBILIER ──
   {
     slug: "immobilier-haut-standing",
+    thumb: "/vr/immobilier-haut-standing.jpg",
     title: "Immobilier Haut Standing",
     subtitle: "Visite virtuelle",
     category: "Immobilier",
@@ -160,6 +176,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "salon-immobilier",
+    thumb: "/vr/salon-immobilier.jpg",
     title: "Salon d'Exposition Immobilière",
     subtitle: "Expo in VR",
     category: "Immobilier",
@@ -170,6 +187,7 @@ export const VR_LISTINGS: VrListing[] = [
   // ── CULTURE MAROCAINE ──
   {
     slug: "souk-patrimoine",
+    thumb: "/vr/souk-patrimoine.jpg",
     title: "Souk & Artisanat",
     subtitle: "Patrimoine marocain",
     category: "Patrimoine",
@@ -178,6 +196,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "mosquee-badr",
+    thumb: "/vr/mosquee-badr.jpg",
     title: "Mosquée Badr",
     subtitle: "Mosquée virtuelle",
     category: "Patrimoine",
@@ -188,6 +207,7 @@ export const VR_LISTINGS: VrListing[] = [
   // ── RESTAURANTS DU MONDE ──
   {
     slug: "deek-duke",
+    thumb: "/vr/deek-duke.jpg",
     title: "Deek Duke",
     subtitle: "Restaurants du Monde",
     category: "Restaurants du Monde",
@@ -196,6 +216,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "estefan-kitchen",
+    thumb: null,
     title: "Estefan Kitchen",
     subtitle: "Restaurants du Monde",
     category: "Restaurants du Monde",
@@ -204,6 +225,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "bonking-hall",
+    thumb: "/vr/bonking-hall.jpg",
     title: "Bonking Hall",
     subtitle: "Restaurants du Monde",
     category: "Restaurants du Monde",
@@ -212,6 +234,7 @@ export const VR_LISTINGS: VrListing[] = [
   },
   {
     slug: "anaheim-white-house",
+    thumb: "/vr/anaheim-white-house.jpg",
     title: "Anaheim White House",
     subtitle: "Restaurants du Monde",
     category: "Restaurants du Monde",
@@ -221,13 +244,16 @@ export const VR_LISTINGS: VrListing[] = [
 ];
 
 /**
- * Matterport's own thumbnail for a space.
+ * Refreshing the thumbnails.
  *
- * Used rather than the images on the source page: those are Wix renditions
- * whose URLs carry crop and quality parameters and are replaced whenever the
- * page is edited, while this one is keyed by the space id itself. It answers
- * 404 for a handful of spaces, which the card handles.
+ * They are copies, taken from
+ * `my.matterport.com/api/v1/player/models/<spaceId>/thumb?width=1000` and
+ * written to public/vr/<slug>.jpg. That endpoint is keyed by space id and does
+ * not expire the way attachment URLs do, so it is safe to re-run — but it is
+ * fetched at build time, not at render time, because four of the spaces answer
+ * 404 and those failures were costing every visitor four dead requests against
+ * the browser's six-connection budget.
+ *
+ * To refresh: re-download into public/vr and set `thumb` for anything that
+ * gained or lost a file.
  */
-export function vrThumb(spaceId: string, width = 640): string {
-  return `https://my.matterport.com/api/v1/player/models/${spaceId}/thumb?width=${width}`;
-}

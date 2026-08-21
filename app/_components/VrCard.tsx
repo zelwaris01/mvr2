@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { VrListing } from "@/app/_lib/types";
-import { vrThumb } from "@/app/_lib/vr-data";
 
 /**
  * One virtual visit from the MVR World portfolio.
@@ -11,11 +10,9 @@ import { vrThumb } from "@/app/_lib/vr-data";
  * A plain anchor, not a Link: these spaces live on Matterport, not in this app,
  * so the card leaves the site and says so by opening a new tab.
  *
- * The thumbnail is fetched by space id and a few spaces do not have one. Rather
- * than carrying a hand-maintained list of which, the card watches for the load
- * to fail and swaps in a lettered plate — so a space that gains a thumbnail
- * later starts showing it with no code change, and one that loses it degrades
- * instead of rendering a broken frame.
+ * Thumbnails are local files. Four spaces have none and carry `thumb: null`,
+ * which renders a lettered plate instead. The onError path stays as a safety
+ * net in case a file goes missing, so a broken frame cannot reach the page.
  */
 export function VrCard({ listing, index }: { listing: VrListing; index: number }) {
   const [failed, setFailed] = useState(false);
@@ -28,7 +25,7 @@ export function VrCard({ listing, index }: { listing: VrListing; index: number }
       className="group flex flex-col gap-3"
     >
       <div className="plate relative aspect-[4/5] rounded-xl border border-line group-hover:border-brass-line transition-colors overflow-hidden">
-        {failed ? (
+        {failed || !listing.thumb ? (
           <div className="absolute inset-0 grid place-items-center bg-surface-2">
             <span className="font-display text-[34px] leading-none text-brass">
               {listing.title.charAt(0)}
@@ -36,14 +33,9 @@ export function VrCard({ listing, index }: { listing: VrListing; index: number }
           </div>
         ) : (
           <Image
-            src={vrThumb(listing.spaceId)}
+            src={listing.thumb}
             alt={listing.title}
             fill
-            // Through the optimizer, not direct: 23 parallel hits on
-            // my.matterport.com stall behind the browser's per-host limit and
-            // seven of them never settled — and a stalled image never fires
-            // onError, so those cards sat blank forever rather than falling
-            // back. Server-side it is one cached fetch per space.
             onError={() => setFailed(true)}
             className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
             sizes="(max-width: 768px) 50vw, 25vw"
