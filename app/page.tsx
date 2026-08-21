@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { STORES } from "@/app/_lib/stores-data";
+import { VR_LISTINGS } from "@/app/_lib/vr-data";
 import { REWARDS } from "@/app/_lib/rewards-data";
 import {
   LEVEL_LABELS,
@@ -12,6 +13,7 @@ import {
 } from "@/app/_lib/constants";
 import { useGame } from "@/app/_components/GameStateProvider";
 import { StoreCard } from "@/app/_components/StoreCard";
+import { VrCard } from "@/app/_components/VrCard";
 import { SectionTitle } from "@/app/_components/SectionTitle";
 import { ProgressRing } from "@/app/_components/ProgressRing";
 
@@ -262,6 +264,37 @@ export default function HomePage() {
                   </span>
                 </div>
               </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Virtual visits: the MVR World portfolio ── */}
+        <section className="flex flex-col gap-6 md:gap-[26px]">
+          <SectionTitle
+            eyebrow={`MVR World · ${VR_LISTINGS.length} espaces`}
+            action={
+              <a
+                href="https://nafiejalal.wixsite.com/foodandbooking"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[11px] font-medium uppercase tracking-[0.1em] text-ink-3 hover:text-brass transition-colors"
+              >
+                Voir le portfolio complet →
+              </a>
+            }
+          >
+            Les visites virtuelles
+          </SectionTitle>
+
+          <p className="text-[12.5px] leading-[1.7] text-ink-2 max-w-[620px] text-pretty -mt-1">
+            Hôtels, restaurants, expositions, showrooms et patrimoine : d&apos;autres
+            espaces scannés par MVR World. Chacun ouvre sa visite Matterport dans
+            un nouvel onglet — ils ne font pas partie d&apos;Anfa Place.
+          </p>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {VR_LISTINGS.map((listing, i) => (
+              <VrCard key={listing.slug} listing={listing} index={i} />
             ))}
           </div>
         </section>

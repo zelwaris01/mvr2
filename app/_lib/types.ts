@@ -32,6 +32,25 @@ export interface Store {
   links: StoreLink[];
 }
 
+// ---- Virtual visits (MVR World portfolio) ----
+
+/**
+ * A Matterport space published by MVR World, outside this mall.
+ *
+ * Deliberately not a Store: it has no pin, no level, no quiz and no XP,
+ * because it is not part of Anfa Place. It is a link out to another visit.
+ */
+export interface VrListing {
+  slug: string;
+  title: string;
+  subtitle: string;
+  category: string;
+  /** Matterport space id — also the key its thumbnail is fetched by. */
+  spaceId: string;
+  /** The showcase URL exactly as the source site links it. */
+  href: string;
+}
+
 // ---- Quiz ----
 export interface Question {
   id: string;

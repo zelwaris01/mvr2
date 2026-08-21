@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "cdn-2.matterport.com",
       },
+      {
+        // Space thumbnails for the virtual-visit portfolio.
+        protocol: "https",
+        hostname: "my.matterport.com",
+      },
     ],
   },
 };
