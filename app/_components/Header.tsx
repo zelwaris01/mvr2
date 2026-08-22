@@ -6,7 +6,6 @@ import { useTheme } from "@/app/_lib/useTheme";
 
 const NAV_LINKS = [
   { href: "/", label: "Accueil" },
-  { href: "/tour", label: "Visite 360°" },
   { href: "/stores", label: "Boutiques" },
 ];
 

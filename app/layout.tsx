@@ -22,7 +22,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Smart Mall — Digital Experience",
   description:
-    "Explorez le mall virtuel d'Anfa Place et découvrez ses boutiques en visite 360°.",
+    "Le répertoire des boutiques d'Anfa Place, et les visites virtuelles signées MVR World.",
 };
 
 export const viewport: Viewport = {

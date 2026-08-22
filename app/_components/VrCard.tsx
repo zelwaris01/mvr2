@@ -10,9 +10,9 @@ import type { VrListing } from "@/app/_lib/types";
  * A plain anchor, not a Link: these spaces live on Matterport, not in this app,
  * so the card leaves the site and says so by opening a new tab.
  *
- * Thumbnails are local files. Four spaces have none and carry `thumb: null`,
- * which renders a lettered plate instead. The onError path stays as a safety
- * net in case a file goes missing, so a broken frame cannot reach the page.
+ * Thumbnails are local files and every listing has one. The onError path stays
+ * as a safety net in case a file goes missing — it falls back to a lettered
+ * plate, so a broken frame cannot reach the page.
  */
 export function VrCard({ listing, index }: { listing: VrListing; index: number }) {
   const [failed, setFailed] = useState(false);
@@ -25,7 +25,7 @@ export function VrCard({ listing, index }: { listing: VrListing; index: number }
       className="group flex flex-col gap-3"
     >
       <div className="plate relative aspect-[4/5] rounded-xl border border-line group-hover:border-brass-line transition-colors overflow-hidden">
-        {failed || !listing.thumb ? (
+        {failed ? (
           <div className="absolute inset-0 grid place-items-center bg-surface-2">
             <span className="font-display text-[34px] leading-none text-brass">
               {listing.title.charAt(0)}

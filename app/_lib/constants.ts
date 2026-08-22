@@ -8,9 +8,10 @@ import { STORES } from "./stores-data";
  * plus the carousel are pinned in N0; five more are pinned in N1, and from
  * inside either space the other level does not exist.
  *
- * The tour below still embeds N0 only, which is why five of the fifteen shops
- * in the directory cannot yet be walked to. Switching level means loading the
- * other space, not moving a floor.
+ * Nothing embeds them any more — the 360° tour is gone — but they are kept as
+ * the provenance of the roster: every shop in `stores-data.ts` is a pin read
+ * out of one of these two spaces, and `vr-data.ts` points here to say what the
+ * mall is and is not.
  */
 export const MATTERPORT_SPACES = {
   N0: "iGiPWMPBMdw",
@@ -21,9 +22,6 @@ export const LEVEL_LABELS = {
   N0: "Rez-de-chaussée",
   N1: "Premier étage",
 } as const;
-
-export const MATTERPORT_URL =
-  `https://my.matterport.com/show/?m=${MATTERPORT_SPACES.N0}&play=1`;
 
 /**
  * Derived, not typed by hand.

@@ -15,10 +15,12 @@ import type { VrListing } from "./types";
  * read off the rendered page — section heading, card title, then the link that
  * card carries — and every space id was checked to resolve before being added.
  *
- * Four ids answer 404 on the thumbnail endpoint (Riad Dar Zouhour, Yamal Acham
- * Arribat, Patrimoine Fossile, Estefan Kitchen). They keep their entry: the
- * visit itself still opens, and the card falls back to a lettered plate rather
- * than showing a broken frame or borrowing another listing's photograph.
+ * Four spaces are gone and are no longer listed: Riad Dar Zouhour, Yamal Acham
+ * Arribat, Patrimoine Fossile and Estefan Kitchen. Each was re-probed and every
+ * one answers the generic "Matterport 3D Showcase" shell with Not Found — the
+ * model is deleted, not just its thumbnail, so the card could only ever have
+ * sent a visitor to an empty page. They were also the only four entries without
+ * a thumbnail, which is why every listing below now carries one.
  */
 export const VR_LISTINGS: VrListing[] = [
   // ── HOSPITALITY ──
@@ -41,15 +43,6 @@ export const VR_LISTINGS: VrListing[] = [
     href: "https://my.matterport.com/show?m=jTuDnymtoB3",
   },
   {
-    slug: "riad-dar-zouhour",
-    thumb: null,
-    title: "Riad Dar Zouhour",
-    subtitle: "Riad Zouhour in VR",
-    category: "Hôtellerie",
-    spaceId: "bg7RCMtWLk2",
-    href: "https://my.matterport.com/show/?m=bg7RCMtWLk2",
-  },
-  {
     slug: "gite-paradis",
     thumb: "/vr/gite-paradis.jpg",
     title: "Gîte Paradis Aït Bougmez",
@@ -68,15 +61,6 @@ export const VR_LISTINGS: VrListing[] = [
     category: "Restauration",
     spaceId: "6tCmh7DLEQF",
     href: "https://my.matterport.com/show/?m=6tCmh7DLEQF",
-  },
-  {
-    slug: "yamal-acham-arribat",
-    thumb: null,
-    title: "Yamal Acham — Arribat Center",
-    subtitle: "Virtual tour",
-    category: "Restauration",
-    spaceId: "NMcmtfAC1cE",
-    href: "https://my.matterport.com/show/?m=NMcmtfAC1cE",
   },
   {
     slug: "yamal-acham-agdal",
@@ -115,15 +99,6 @@ export const VR_LISTINGS: VrListing[] = [
     category: "Art & Expo",
     spaceId: "DchDb4UBZge",
     href: "https://my.matterport.com/show/?&lang=fr&m=DchDb4UBZge",
-  },
-  {
-    slug: "patrimoine-fossile",
-    thumb: null,
-    title: "Patrimoine Fossile",
-    subtitle: "Exposition virtuelle",
-    category: "Art & Expo",
-    spaceId: "3AQczouphHZ",
-    href: "https://my.matterport.com/show/?m=3AQczouphHZ",
   },
   {
     slug: "futur-media-initiative",
@@ -213,15 +188,6 @@ export const VR_LISTINGS: VrListing[] = [
     category: "Restaurants du Monde",
     spaceId: "TCjD42HTjRo",
     href: "https://my.matterport.com/show?play=1&lang=en-US&m=TCjD42HTjRo",
-  },
-  {
-    slug: "estefan-kitchen",
-    thumb: null,
-    title: "Estefan Kitchen",
-    subtitle: "Restaurants du Monde",
-    category: "Restaurants du Monde",
-    spaceId: "L6uPXrsdwkK",
-    href: "https://my.matterport.com/show?play=1&lang=en-US&m=L6uPXrsdwkK",
   },
   {
     slug: "bonking-hall",

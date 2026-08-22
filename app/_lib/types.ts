@@ -46,11 +46,12 @@ export interface VrListing {
   subtitle: string;
   category: string;
   /**
-   * Local copy of the space's Matterport thumbnail, or null for the four
-   * spaces that have none. Local because a render-time fetch meant four
-   * requests per page load that always 404 — see vr-data.ts.
+   * Local copy of the space's Matterport thumbnail. Local because a
+   * render-time fetch cost a request per card on every page load. Never null:
+   * the only entries that lacked one were the four deleted spaces — see
+   * vr-data.ts.
    */
-  thumb: string | null;
+  thumb: string;
   /** Matterport space id. Kept so the thumbnail can be re-fetched. */
   spaceId: string;
   /** The showcase URL exactly as the source site links it. */
