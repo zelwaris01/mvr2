@@ -7,8 +7,8 @@ import type { VrListing } from "./types";
  * as the company's showcase — hotels, restaurants, exhibitions, showrooms,
  * heritage sites. They are NOT part of Anfa Place: the mall is the two scans in
  * `constants.ts`, and these are other spaces entirely, which is why they live
- * in their own section and open in a new tab rather than joining the directory
- * or the quiz.
+ * in their own section and open in a new tab rather than joining the
+ * directory.
  *
  * The source page renders them inside Wix sliders, so titles and links sit in
  * separate carousels and cannot be joined automatically. Each pairing below was

@@ -1,5 +1,4 @@
 import { STORES } from "./stores-data";
-import { QUESTIONS } from "./questions-data";
 
 /**
  * The mall's two scans.
@@ -26,35 +25,12 @@ export const LEVEL_LABELS = {
 export const MATTERPORT_URL =
   `https://my.matterport.com/show/?m=${MATTERPORT_SPACES.N0}&play=1`;
 
-export const STORAGE_KEY = "mallquest_progress";
-
-export const XP_PER_STORE_VISIT = 10;
-
 /**
  * Derived, not typed by hand.
  *
- * These were hardcoded to 8 and 12 — the counts of a catalogue that no longer
- * exists — and every progress readout in the app divides by them. The roster
- * now follows the model, so a shop tagged in Workshop must not be able to
- * leave "3/8" on screen.
+ * This was hardcoded to 8 — the count of a catalogue that no longer exists —
+ * and every readout in the app divides by it. The roster now follows the
+ * model, so a shop tagged in Workshop must not be able to leave "3/8" on
+ * screen.
  */
 export const TOTAL_STORES = STORES.length;
-export const TOTAL_QUESTIONS = QUESTIONS.length;
-
-/**
- * The ceiling a visitor can actually reach: 10 XP per shop visited, 50 per
- * correct answer. Nine shops carry no quiz, so it is lower than the old
- * catalogue's — the thresholds below have to fit inside it or the top level
- * becomes unreachable.
- */
-export const MAX_XP =
-  TOTAL_STORES * XP_PER_STORE_VISIT +
-  QUESTIONS.reduce((sum, q) => sum + q.xpReward, 0);
-
-export const LEVEL_THRESHOLDS = [
-  { level: 1, minXp: 0, label: "Visiteur" },
-  { level: 2, minXp: 75, label: "Explorateur" },
-  { level: 3, minXp: 175, label: "Connaisseur" },
-  { level: 4, minXp: 300, label: "Expert" },
-  { level: 5, minXp: 450, label: "Champion" },
-];

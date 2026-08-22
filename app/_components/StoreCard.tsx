@@ -1,24 +1,13 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import type { Store } from "@/app/_lib/types";
-import { useGame } from "./GameStateProvider";
-import { QUESTIONS } from "@/app/_lib/questions-data";
-import { LEVEL_LABELS, XP_PER_STORE_VISIT } from "@/app/_lib/constants";
+import { LEVEL_LABELS } from "@/app/_lib/constants";
 
 export function StoreCard({ store }: { store: Store }) {
-  const { progress } = useGame();
-  const explored = progress.exploredStores.includes(store.slug);
   // The pin’s own photography: first frame is the brand mark, the next two
   // fill the strip. Two pins carry no photo at all, so both can be empty.
   const heroImage = store.gallery[0];
   const thumbs = store.gallery.slice(1, 3);
-  const storeQs = QUESTIONS.filter((q) => q.storeSlug === store.slug);
-  const unanswered = storeQs.filter((q) => !progress.answeredQuestions[q.id]).length;
-  const availableXp = explored
-    ? unanswered * 50
-    : XP_PER_STORE_VISIT + storeQs.length * 50;
 
   return (
     <Link
@@ -45,11 +34,9 @@ export function StoreCard({ store }: { store: Store }) {
           </span>
         </div>
 
-        {/* State chip */}
+        {/* Category chip */}
         <div className="absolute right-3 top-3">
-          <span className={`tag ${explored ? "!text-jade" : ""}`}>
-            {explored ? "Visitée" : `+${availableXp} XP`}
-          </span>
+          <span className="tag">{store.category}</span>
         </div>
       </div>
 
@@ -66,8 +53,6 @@ export function StoreCard({ store }: { store: Store }) {
         <span className="text-[11.5px] text-ink-3 leading-none">
           {store.category} · {store.gallery.length} photo
           {store.gallery.length === 1 ? "" : "s"}
-          {storeQs.length > 0 &&
-            ` · ${storeQs.length} question${storeQs.length === 1 ? "" : "s"}`}
         </span>
       </div>
 
@@ -89,9 +74,7 @@ export function StoreCard({ store }: { store: Store }) {
         ))}
         <div className="flex-1 h-[52px] rounded-md bg-surface-2 border border-line grid place-items-center">
           <span className="text-[10.5px] font-medium text-ink-3 leading-none">
-            {unanswered > 0 && !explored
-              ? `+${storeQs.length}`
-              : `${store.gallery.length} photo${store.gallery.length === 1 ? "" : "s"}`}
+            {store.gallery.length} photo{store.gallery.length === 1 ? "" : "s"}
           </span>
         </div>
       </div>

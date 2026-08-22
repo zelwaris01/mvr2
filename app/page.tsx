@@ -1,21 +1,11 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import { STORES } from "@/app/_lib/stores-data";
 import { VR_LISTINGS } from "@/app/_lib/vr-data";
-import { REWARDS } from "@/app/_lib/rewards-data";
-import {
-  LEVEL_LABELS,
-  MATTERPORT_URL,
-  TOTAL_QUESTIONS,
-  TOTAL_STORES,
-} from "@/app/_lib/constants";
-import { useGame } from "@/app/_components/GameStateProvider";
+import { LEVEL_LABELS, MATTERPORT_URL, TOTAL_STORES } from "@/app/_lib/constants";
 import { StoreCard } from "@/app/_components/StoreCard";
 import { VrCard } from "@/app/_components/VrCard";
 import { SectionTitle } from "@/app/_components/SectionTitle";
-import { ProgressRing } from "@/app/_components/ProgressRing";
 
 /**
  * Six shopfronts pulled across the mall — the editorial rail.
@@ -36,29 +26,14 @@ const DESTINATIONS = [
     meta: "Parcourez le mall pièce par pièce",
   },
   {
-    href: "/quiz",
-    eyebrow: `${TOTAL_QUESTIONS} questions`,
-    name: "Les défis",
-    meta: "50 XP par bonne réponse",
-  },
-  {
-    href: "/rewards",
-    eyebrow: "6 badges",
-    name: "Votre profil",
-    meta: "Badges, niveaux et bons de réduction",
+    href: "/stores",
+    eyebrow: `${TOTAL_STORES} boutiques`,
+    name: "Le répertoire",
+    meta: "Les enseignes des deux niveaux, par catégorie",
   },
 ];
 
 export default function HomePage() {
-  const { isHydrated, progress, level, nextLevel, levelProgress } = useGame();
-
-  const answered = Object.keys(progress.answeredQuestions).length;
-  const correct = Object.values(progress.answeredQuestions).filter(
-    (a) => a.isCorrect
-  ).length;
-  const explored = progress.exploredStores.length;
-  const nextReward = REWARDS.find((r) => progress.totalXp < r.requiredXp);
-
   return (
     <div className="animate-fade-up">
       {/* ════════════════════════════════════════
@@ -80,51 +55,6 @@ export default function HomePage() {
         <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(90%_60%_at_50%_40%,rgba(176,141,87,.16),transparent_70%)]" />
         <div className="absolute inset-x-0 top-0 h-32 pointer-events-none bg-gradient-to-b from-black/70 to-transparent" />
 
-        {/* ── Left rail: level ── */}
-        {isHydrated && (
-          <div className="hidden lg:flex absolute left-[34px] top-1/2 -translate-y-1/2 flex-col items-center gap-3.5 px-3 py-5 rounded-full glass">
-            <ProgressRing pct={levelProgress} size={44} label={`${level.level}`} />
-            <div className="w-px h-5 bg-line" />
-            <span className="text-[11px] font-semibold text-ink [writing-mode:vertical-rl] tracking-[0.1em]">
-              {level.label}
-            </span>
-            <span className="text-[11px] font-medium text-ink-3 [writing-mode:vertical-rl] tracking-[0.1em] tabular-nums">
-              {progress.totalXp} XP
-            </span>
-          </div>
-        )}
-
-        {/* ── Right: progress panel ── */}
-        {isHydrated && (
-          <Link
-            href="/rewards"
-            className="hidden md:flex absolute right-[34px] top-6 w-[250px] flex-col gap-3.5 p-[18px] rounded-xl glass hover:border-brass-line transition-colors"
-          >
-            <span className="eyebrow">Votre progression</span>
-            {[
-              { label: "Boutiques visitées", value: `${explored}/${TOTAL_STORES}` },
-              { label: "Questions", value: `${answered}/${TOTAL_QUESTIONS}` },
-              { label: "Bonnes réponses", value: `${correct}` },
-            ].map((row) => (
-              <div key={row.label} className="flex items-center justify-between gap-3">
-                <span className="text-[11.5px] text-ink-2 leading-none">{row.label}</span>
-                <span className="text-[11.5px] font-semibold text-ink leading-none tabular-nums">
-                  {row.value}
-                </span>
-              </div>
-            ))}
-            <div className="h-px bg-line" />
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[11.5px] font-semibold text-ink leading-none">
-                Total
-              </span>
-              <span className="text-[11.5px] font-semibold text-brass leading-none tabular-nums">
-                {progress.totalXp} XP
-              </span>
-            </div>
-          </Link>
-        )}
-
         {/* ── Bottom: title, actions, brand rail ── */}
         <div className="absolute inset-x-0 bottom-0 pt-16 pb-7 px-5 md:px-[34px] flex flex-col gap-5 pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.94)] via-[rgba(6,5,5,.7)] to-transparent">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -140,8 +70,8 @@ export default function HomePage() {
               <Link href="/tour" className="btn btn-fill">
                 Entrer dans la visite
               </Link>
-              <Link href="/quiz" className="btn btn-ghost">
-                Défis · +50 XP
+              <Link href="/stores" className="btn btn-ghost">
+                Voir les boutiques
               </Link>
             </div>
           </div>
@@ -299,106 +229,13 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── Editorial split: quiz feature + membership ── */}
-        <section className="grid grid-cols-1 lg:grid-cols-[1.35fr_1fr] gap-[22px]">
-          {/* Feature panel */}
-          <div className="relative min-h-[320px] rounded-2xl overflow-hidden border border-line bg-[linear-gradient(125deg,var(--surface-2),var(--bg)_62%,var(--surface-1))]">
-            <div className="absolute inset-0 bg-[radial-gradient(65%_85%_at_78%_28%,var(--glow),transparent_68%)]" />
-            <div className="relative h-full p-7 md:p-9 flex flex-col justify-between gap-10 max-w-[520px]">
-              <span className="eyebrow">Le parcours du mois · Août</span>
-              <div className="flex flex-col gap-3.5">
-                <h2 className="font-display text-ink text-[30px] md:text-[40px] leading-[1.06]">
-                  {TOTAL_QUESTIONS} questions pour connaître le mall par cœur
-                </h2>
-                <p className="text-[12.5px] leading-[1.7] text-ink-2 text-pretty">
-                  Un quiz là où l&apos;enseigne dit ce qu&apos;elle vend. Chaque
-                  bonne réponse vaut 50 XP et rapproche vos bons de réduction.
-                </p>
-                <div className="flex flex-wrap gap-2.5 mt-1.5">
-                  <Link href="/quiz" className="btn btn-fill">
-                    {answered > 0 ? "Reprendre le parcours" : "Commencer le parcours"}
-                  </Link>
-                  <Link href="/stores" className="btn btn-ghost">
-                    Voir les boutiques
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Side column */}
-          <div className="flex flex-col gap-4">
-            <Link
-              href="/rewards"
-              className="card card-link flex-1 p-6 flex flex-col gap-4"
-            >
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="eyebrow">Vos récompenses</span>
-                <span className="text-[11px] text-ink-3 leading-none">
-                  {REWARDS.length} paliers
-                </span>
-              </div>
-              {REWARDS.map((reward) => {
-                const unlocked = isHydrated && progress.totalXp >= reward.requiredXp;
-                return (
-                  <div key={reward.id} className="flex items-center gap-3.5">
-                    <span
-                      className={`font-display text-[15px] leading-none w-9 ${
-                        unlocked ? "text-brass" : "text-ink-3"
-                      }`}
-                    >
-                      {reward.discount}
-                    </span>
-                    <div className="flex-1 min-w-0 flex flex-col gap-1">
-                      <span className="text-[12px] font-semibold text-ink leading-none truncate">
-                        {reward.title}
-                      </span>
-                      <span className="text-[10px] text-ink-3 leading-none truncate">
-                        {reward.storeName}
-                      </span>
-                    </div>
-                    <span
-                      className={`text-[11.5px] font-semibold leading-none tabular-nums ${
-                        unlocked ? "text-jade" : "text-ink-3"
-                      }`}
-                    >
-                      {unlocked ? "Obtenue" : `${reward.requiredXp} XP`}
-                    </span>
-                  </div>
-                );
-              })}
-            </Link>
-
-            <Link
-              href="/rewards"
-              className="p-[22px] rounded-2xl border border-brass-line bg-[linear-gradient(150deg,var(--brass-soft),transparent)] flex items-center gap-[18px] hover:border-brass transition-colors"
-            >
-              <ProgressRing pct={isHydrated ? levelProgress : 0} size={56} thickness={6} />
-              <div className="flex flex-col gap-1.5 min-w-0">
-                <span className="font-display text-[20px] leading-[1.1] text-ink">
-                  {!isHydrated
-                    ? "Votre niveau"
-                    : nextReward
-                    ? `${nextReward.requiredXp - progress.totalXp} XP jusqu'à ${nextReward.discount}`
-                    : "Toutes les récompenses obtenues"}
-                </span>
-                <span className="text-[11px] leading-[1.4] text-ink-3">
-                  {isHydrated && nextLevel
-                    ? `Niveau ${level.level} · ${level.label} — prochain palier à ${nextLevel.minXp} XP`
-                    : `Niveau ${level.level} · ${level.label}`}
-                </span>
-              </div>
-            </Link>
-          </div>
-        </section>
-
         {/* ── Continue ── */}
         <section className="flex flex-col gap-6 md:gap-[26px]">
           <SectionTitle eyebrow="Continuer votre visite">
             Ailleurs dans le mall
           </SectionTitle>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-[18px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-[18px]">
             {DESTINATIONS.map((d) => (
               <Link
                 key={d.href}
@@ -437,12 +274,6 @@ export default function HomePage() {
             </Link>
             <Link href="/stores" className="hover:text-brass transition-colors">
               Boutiques
-            </Link>
-            <Link href="/quiz" className="hover:text-brass transition-colors">
-              Défis
-            </Link>
-            <Link href="/rewards" className="hover:text-brass transition-colors">
-              Profil
             </Link>
           </nav>
         </footer>

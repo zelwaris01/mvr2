@@ -1,12 +1,10 @@
 "use client";
 
-import { use, useEffect } from "react";
+import { use } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { STORES } from "@/app/_lib/stores-data";
 import { LEVEL_LABELS } from "@/app/_lib/constants";
-import { QUESTIONS } from "@/app/_lib/questions-data";
-import { useGame } from "@/app/_components/GameStateProvider";
 
 export default function StoreDetailPage({
   params,
@@ -14,23 +12,8 @@ export default function StoreDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = use(params);
-  const { progress, exploreStore, isHydrated } = useGame();
 
   const store = STORES.find((s) => s.slug === slug);
-  const storeQuestions = QUESTIONS.filter((q) => q.storeSlug === slug);
-  const answeredCount = storeQuestions.filter(
-    (q) => progress.answeredQuestions[q.id]
-  ).length;
-  const correctCount = storeQuestions.filter(
-    (q) => progress.answeredQuestions[q.id]?.isCorrect
-  ).length;
-  const explored = progress.exploredStores.includes(slug);
-
-  useEffect(() => {
-    if (isHydrated && store) {
-      exploreStore(store.slug);
-    }
-  }, [isHydrated, store, exploreStore]);
 
   if (!store) {
     return (
@@ -45,8 +28,8 @@ export default function StoreDetailPage({
 
   const stats = [
     { value: String(store.gallery.length), label: "photos du modèle" },
-    { value: String(storeQuestions.length), label: "questions du quiz" },
-    { value: `${correctCount}/${storeQuestions.length || 1}`, label: "bonnes réponses" },
+    { value: store.category, label: "catégorie" },
+    { value: String(store.links.length), label: "liens de la fiche" },
     { value: store.level, label: LEVEL_LABELS[store.level], accent: true },
   ];
 
@@ -81,27 +64,12 @@ export default function StoreDetailPage({
                 </span>
               </div>
               <div className="flex flex-col gap-2">
-                <span className="eyebrow">
-                  {store.category} · Anfa Place{explored ? " · Visitée" : ""}
-                </span>
+                <span className="eyebrow">{store.category} · Anfa Place</span>
                 <h1 className="font-display text-ink text-[34px] md:text-[46px] leading-none">
                   {store.name}
                 </h1>
               </div>
             </div>
-
-            {storeQuestions.length > 0 && (
-              <Link
-                href={`/quiz/${store.slug}`}
-                className="btn btn-brass absolute right-5 md:right-[30px] bottom-6 md:bottom-[30px]"
-              >
-                {answeredCount === 0
-                  ? `Quiz · +${storeQuestions.length * 50} XP`
-                  : answeredCount < storeQuestions.length
-                  ? `Continuer (${answeredCount}/${storeQuestions.length})`
-                  : "Quiz terminé"}
-              </Link>
-            )}
           </div>
 
           {/* ── Stat strip ── */}
@@ -171,7 +139,6 @@ export default function StoreDetailPage({
             {[
               { k: "Catégorie", v: store.category },
               { k: "Niveau", v: LEVEL_LABELS[store.level] },
-              { k: "Statut", v: explored ? "Visitée" : "Non visitée" },
             ].map((row) => (
               <div key={row.k} className="flex justify-between text-[12.5px]">
                 <span className="text-ink-3">{row.k}</span>
@@ -195,44 +162,6 @@ export default function StoreDetailPage({
                   {link.label} →
                 </a>
               ))}
-            </div>
-          )}
-
-          {/* Quiz */}
-          {storeQuestions.length > 0 && (
-            <div className="card p-5 flex flex-col gap-3.5">
-              <span className="eyebrow eyebrow-muted">Le défi de la boutique</span>
-              <div className="flex gap-1">
-                {storeQuestions.map((q) => {
-                  const answer = progress.answeredQuestions[q.id];
-                  return (
-                    <div
-                      key={q.id}
-                      className={`h-1 flex-1 rounded-full ${
-                        answer
-                          ? answer.isCorrect
-                            ? "bg-jade"
-                            : "bg-clay"
-                          : "bg-surface-2"
-                      }`}
-                    />
-                  );
-                })}
-              </div>
-              <p className="text-[11.5px] leading-[1.6] text-ink-2">
-                {answeredCount === storeQuestions.length
-                  ? `Terminé — ${correctCount}/${storeQuestions.length} bonnes réponses.`
-                  : `${storeQuestions.length - answeredCount} question${
-                      storeQuestions.length - answeredCount > 1 ? "s" : ""
-                    } restante${
-                      storeQuestions.length - answeredCount > 1 ? "s" : ""
-                    }, 50 XP chacune.`}
-              </p>
-              <Link href={`/quiz/${store.slug}`} className="btn btn-fill w-full">
-                {answeredCount === storeQuestions.length
-                  ? "Revoir le quiz"
-                  : "Répondre maintenant"}
-              </Link>
             </div>
           )}
         </aside>

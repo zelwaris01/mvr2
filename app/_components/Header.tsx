@@ -2,19 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useGame } from "./GameStateProvider";
 import { useTheme } from "@/app/_lib/useTheme";
 
 const NAV_LINKS = [
   { href: "/", label: "Accueil" },
   { href: "/tour", label: "Visite 360°" },
   { href: "/stores", label: "Boutiques" },
-  { href: "/quiz", label: "Quiz" },
-  { href: "/rewards", label: "Récompenses" },
 ];
 
 export function Header() {
-  const { progress, level, isHydrated } = useGame();
   const { theme, toggle, mounted } = useTheme();
   const pathname = usePathname();
 
@@ -53,20 +49,6 @@ export function Header() {
 
         {/* Right side */}
         <div className="flex items-center gap-2">
-          {/* GOLD points pill */}
-          {isHydrated && (
-            <Link
-              href="/rewards"
-              className="flex items-center gap-2 pl-3.5 pr-2 py-1.5 rounded-full bg-brass-soft border border-brass-line hover:bg-brass/20 transition-colors"
-            >
-              <span className="text-brass text-[10px] font-semibold uppercase tracking-[0.08em]">
-                {level.label}
-              </span>
-              <span className="text-ink text-xs font-medium tabular-nums">{progress.totalXp} pts</span>
-              <span className="w-6 h-6 rounded-full bg-gradient-to-br from-[#453d31] to-[#1d1a15] border border-brass-line" />
-            </Link>
-          )}
-
           {/* Theme toggle */}
           <button
             onClick={toggle}

@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import { GameStateProvider } from "@/app/_components/GameStateProvider";
 import { Header } from "@/app/_components/Header";
 import { BottomNav } from "@/app/_components/BottomNav";
 
@@ -23,7 +22,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Smart Mall — Digital Experience",
   description:
-    "Explorez le mall virtuel, découvrez les boutiques, répondez aux quiz et gagnez des récompenses !",
+    "Explorez le mall virtuel d'Anfa Place et découvrez ses boutiques en visite 360°.",
 };
 
 export const viewport: Viewport = {
@@ -50,11 +49,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col bg-bg text-ink">
-        <GameStateProvider>
-          <Header />
-          <main className="flex-1 pb-20 md:pb-0">{children}</main>
-          <BottomNav />
-        </GameStateProvider>
+        <Header />
+        <main className="flex-1 pb-20 md:pb-0">{children}</main>
+        <BottomNav />
       </body>
     </html>
   );
