@@ -51,7 +51,7 @@ export default function StoreDetailPage({
                 fill
                 className="object-cover opacity-45"
                 sizes="100vw"
-                priority
+                preload
               />
             )}
             <div className="absolute inset-0 bg-[linear-gradient(105deg,var(--bg)_10%,transparent_70%)]" />

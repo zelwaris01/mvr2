@@ -32,3 +32,28 @@ export const LEVEL_LABELS = {
  * screen.
  */
 export const TOTAL_STORES = STORES.length;
+
+/**
+ * The hero photograph.
+ *
+ * This wants to be a wide shot of the Arribat Center atrium, and it is not
+ * one yet. Nothing in `public/` is the mall: the shop folders hold brand
+ * logos, campaign banners and tight shopfront crops lifted from the pins,
+ * and `public/vr` holds thumbnails of other buildings entirely. The frame
+ * below is a shopfront standing in, and the Hero treats it as texture — a
+ * scrim, a vignette and a moving light sit on top of it.
+ *
+ * To swap it: drop the real photograph at `public/arribat/hero.jpg` and
+ * point this at it. Landscape, 2400px wide or more; the Hero crops to
+ * `object-cover` and the type occupies the lower third, so give it headroom
+ * and keep the interesting part above the middle.
+ */
+export const HERO_PHOTO = "/shops/faces/01.jpg";
+
+/**
+ * Every photograph the pins carry, across all shops.
+ *
+ * Derived for the same reason TOTAL_STORES is: this is read out on the home
+ * page and must follow the roster, not a number typed once and forgotten.
+ */
+export const TOTAL_PHOTOS = STORES.reduce((n, s) => n + s.gallery.length, 0);

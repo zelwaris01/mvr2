@@ -22,9 +22,9 @@ export function VrCard({ listing, index }: { listing: VrListing; index: number }
       href={listing.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col gap-3"
+      className="group flex flex-col gap-3 h-full"
     >
-      <div className="plate relative aspect-[4/5] rounded-xl border border-line group-hover:border-brass-line transition-colors overflow-hidden">
+      <div className="plate sheen lift relative aspect-[4/5] rounded-xl border border-line group-hover:border-brass-line overflow-hidden">
         {failed ? (
           <div className="absolute inset-0 grid place-items-center bg-surface-2">
             <span className="font-display text-[34px] leading-none text-brass">

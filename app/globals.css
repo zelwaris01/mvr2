@@ -333,3 +333,241 @@ body {
   .animate-fade-up { animation: none; }
   * { transition-duration: 0.01ms !important; }
 }
+
+/* ══════════════════════════════════════════
+   SPECTACLE
+   The restrained editorial kit above is the baseline. This layer is what
+   makes the home page land: motion, depth and light. Everything here is
+   decorative, sits behind `prefers-reduced-motion`, and adds no layout —
+   so a reader who turns motion off loses the show, never the content.
+   ══════════════════════════════════════════ */
+
+/* ── Film grain ──
+   One inline feTurbulence tile, not a downloaded texture. It sits at very
+   low opacity over the hero photograph and kills the banding that a wide
+   dark gradient shows on an 8-bit panel. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  animation: grain-drift 5s steps(5) infinite;
+}
+
+@keyframes grain-drift {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(-3%, 2%, 0); }
+  50%  { transform: translate3d(2%, -3%, 0); }
+  75%  { transform: translate3d(-2%, -2%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* ── Ken Burns ──
+   A 32s push-in on the hero plate. Long enough that it reads as depth
+   rather than as an animation, and `alternate` means it never snaps back. */
+@keyframes ken-burns {
+  from { transform: scale(1.06) translate3d(0, 0, 0); }
+  to   { transform: scale(1.18) translate3d(-1.5%, -1.5%, 0); }
+}
+.ken-burns { animation: ken-burns 32s ease-in-out infinite alternate; }
+
+/* ── Aurora ──
+   Two brass blobs on opposing drifts. This is the light in the room: it
+   gives the flat photograph a moving warm source it does not itself have. */
+@keyframes aurora-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(6%, -4%, 0) scale(1.18); }
+}
+@keyframes aurora-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); }
+  50%      { transform: translate3d(-7%, 5%, 0) scale(.92); }
+}
+.aurora { position: absolute; inset: -20%; pointer-events: none; overflow: hidden; }
+.aurora::before,
+.aurora::after {
+  content: "";
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(90px);
+}
+.aurora::before {
+  left: 4%; top: -18%;
+  background: radial-gradient(circle, rgba(176,141,87,.5), transparent 66%);
+  animation: aurora-a 19s ease-in-out infinite;
+}
+.aurora::after {
+  right: -6%; bottom: -22%;
+  background: radial-gradient(circle, rgba(217,136,115,.34), transparent 66%);
+  animation: aurora-b 24s ease-in-out infinite;
+}
+
+/* ── Cursor spotlight ──
+   Driven by --mx/--my, written on pointermove by the Hero. Defaults to
+   dead centre so it looks deliberate before the pointer ever arrives, and
+   on touch — where those variables are never written — it stays there. */
+.spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(244,240,233,.13),
+    transparent 70%
+  );
+}
+
+/* ── Light shafts ──
+   Two slow skewed sweeps, like sun through an atrium roof. */
+@keyframes shaft {
+  0%   { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  12%  { opacity: .5; }
+  88%  { opacity: .5; }
+  100% { transform: translateX(320%) skewX(-18deg); opacity: 0; }
+}
+.shafts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.shafts::before,
+.shafts::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  height: 160%;
+  width: 14%;
+  background: linear-gradient(90deg, transparent, rgba(244,240,233,.09), transparent);
+  animation: shaft 17s ease-in-out infinite;
+}
+.shafts::after { width: 7%; animation-duration: 23s; animation-delay: -9s; }
+
+/* ── Brass shimmer text ──
+   A moving highlight through a brass gradient. Reserved for one word in
+   the hero headline — it is the loudest thing in the kit and stops being
+   special the moment it is used twice. */
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+.text-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--brass) 20%,
+    #f0dcb4 38%,
+    #fffaf0 50%,
+    #f0dcb4 62%,
+    var(--brass) 80%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+/* ── Sheen ──
+   A diagonal highlight that crosses a card once on hover. `.sheen` goes on
+   the clipping frame; the group's hover drives it. */
+.sheen { position: relative; overflow: hidden; }
+.sheen::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%; height: 100%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(244,240,233,.22), transparent);
+  transition: left .75s cubic-bezier(.22,.61,.36,1);
+  pointer-events: none;
+}
+.group:hover .sheen::after { left: 130%; }
+
+/* ── Lift ──
+   Hover depth for cards. The shadow is brass-tinted rather than black, so
+   it reads as glow on the dark theme and as a warm cast on the light one. */
+.lift {
+  transition: transform .38s cubic-bezier(.22,.61,.36,1),
+              box-shadow .38s ease,
+              border-color .28s ease;
+  will-change: transform;
+}
+.group:hover .lift,
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 46px -22px rgba(176,141,87,.5),
+              0 3px 14px -8px rgba(0,0,0,.5);
+}
+
+/* ── Scroll reveal ──
+   Paired with the Reveal component. The element is laid out from the start
+   and only painted in, so nothing shifts. --d staggers siblings. */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s cubic-bezier(.22,.61,.36,1) var(--d, 0ms),
+              transform .7s cubic-bezier(.22,.61,.36,1) var(--d, 0ms);
+}
+.reveal-in { opacity: 1; transform: none; }
+
+/* ── Marquee ──
+   The track holds the list twice; translating it exactly -50% makes the
+   seam invisible and the loop endless. */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 46s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* ── Scroll cue ──
+   A brass bead falling down a hairline. Sits under the hero headline. */
+@keyframes cue {
+  0%        { transform: translateY(-100%); opacity: 0; }
+  40%, 60%  { opacity: 1; }
+  100%      { transform: translateY(340%); opacity: 0; }
+}
+.cue { position: relative; width: 1px; height: 46px; background: var(--line-strong); overflow: hidden; }
+.cue::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 34%;
+  background: linear-gradient(180deg, transparent, var(--brass));
+  animation: cue 2.6s ease-in-out infinite;
+}
+
+/* ── Reading progress ──
+   The brass hairline under the header. Width is set from scroll position. */
+.progress {
+  position: absolute;
+  left: 0; bottom: -1px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--brass), #f0dcb4);
+  transition: width .12s linear;
+}
+
+/* ── Motion off ──
+   The decorative layer is the first thing to go. Static positions are all
+   chosen to be the *middle* of each animation, not the start, so a
+   reduced-motion reader gets the composed frame rather than an empty one. */
+@media (prefers-reduced-motion: reduce) {
+  .ken-burns,
+  .grain::after,
+  .aurora::before,
+  .aurora::after,
+  .shafts::before,
+  .shafts::after,
+  .text-shimmer,
+  .marquee-track,
+  .cue::after { animation: none !important; }
+
+  .shafts::before, .shafts::after { opacity: 0; }
+  .ken-burns { transform: scale(1.08); }
+  .text-shimmer { background-position: 50% center; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .lift, .sheen::after { transition: none; }
+  .group:hover .lift, .lift:hover { transform: none; }
+}

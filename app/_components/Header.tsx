@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "@/app/_lib/useTheme";
@@ -12,9 +13,14 @@ const NAV_LINKS = [
 export function Header() {
   const { theme, toggle, mounted } = useTheme();
   const pathname = usePathname();
+  const progress = useScrollProgress();
 
   return (
     <header className="sticky top-0 z-50 bg-bg/80 backdrop-blur-xl border-b border-line">
+      {/* Reading progress. Decorative, so it is hidden from the a11y tree —
+          a screen reader has better ways to know where it is on the page. */}
+      <span aria-hidden className="progress" style={{ width: `${progress}%` }} />
+
       <div className="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
         {/* Wordmark — elegant serif */}
         <Link href="/" className="flex items-baseline gap-2.5">
@@ -64,4 +70,41 @@ export function Header() {
       </div>
     </header>
   );
+}
+
+/**
+ * How far down the page the reader is, 0–100.
+ *
+ * Read inside a rAF so a fast scroll coalesces into one measurement per frame
+ * instead of one per event, and guarded against a page shorter than the
+ * viewport, where the denominator is zero and the bar would otherwise be NaN.
+ */
+function useScrollProgress() {
+  const [pct, setPct] = useState(0);
+
+  useEffect(() => {
+    let raf = 0;
+
+    const measure = () => {
+      raf = 0;
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - doc.clientHeight;
+      setPct(scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
+    };
+
+    measure();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  return pct;
 }

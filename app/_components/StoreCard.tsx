@@ -12,10 +12,10 @@ export function StoreCard({ store }: { store: Store }) {
   return (
     <Link
       href={`/stores/${store.slug}`}
-      className="card card-link group flex flex-col gap-3.5 p-[18px]"
+      className="card card-link lift group flex flex-col gap-3.5 p-[18px] h-full"
     >
       {/* ── Plate ── */}
-      <div className="plate relative h-[132px] rounded-[10px]">
+      <div className="plate sheen relative h-[132px] rounded-[10px]">
         {heroImage && (
           <Image
             src={heroImage}
