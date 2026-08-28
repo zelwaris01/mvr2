@@ -356,7 +356,7 @@ body {
   pointer-events: none;
   background: radial-gradient(
     340px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(244,240,233,.13),
+    rgba(244,240,233,.08),
     transparent 70%
   );
 }
@@ -377,7 +377,7 @@ body {
   top: -30%;
   height: 160%;
   width: 14%;
-  background: linear-gradient(90deg, transparent, rgba(244,240,233,.09), transparent);
+  background: linear-gradient(90deg, transparent, rgba(244,240,233,.05), transparent);
   animation: shaft 17s ease-in-out infinite;
 }
 .shafts::after { width: 7%; animation-duration: 23s; animation-delay: -9s; }

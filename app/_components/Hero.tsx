@@ -99,7 +99,7 @@ export function Hero() {
   return (
     <section
       ref={frame}
-      className="grain relative h-[88vh] min-h-[560px] md:min-h-[680px] max-h-[900px] overflow-hidden"
+      className="grain relative min-h-[88vh] md:min-h-[720px] overflow-hidden"
     >
       {/* ── 1. The photograph ── */}
       <div ref={plate} className="absolute inset-0 will-change-transform">
@@ -127,6 +127,13 @@ export function Hero() {
       <div className="shafts" />
       <div className="spotlight" />
 
+      {/* Copy ground. Over the moving light, not under it — that is the whole
+          point: the shafts and the spotlight drift across the frame, and
+          without this the headline's contrast changes as they pass. Left-side
+          only, because the type is left-aligned and the right half of the
+          atrium should stay bright. */}
+      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(100deg,rgba(6,5,5,.92)_0%,rgba(6,5,5,.78)_28%,rgba(6,5,5,.35)_55%,transparent_78%)]" />
+
       {/* Vignette — pulls the eye to the middle without dimming the frame. */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(120%_95%_at_50%_34%,transparent_44%,rgba(6,5,5,.6))]" />
       <div className="absolute inset-x-0 bottom-0 h-[66%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.97)] via-[rgba(6,5,5,.66)] to-transparent" />
@@ -134,7 +141,7 @@ export function Hero() {
       {/* ── 6. Type ── */}
       <div
         ref={copy}
-        className="hero-type relative h-full max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col justify-end pb-16 md:pb-24"
+        className="hero-type relative max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col justify-end pt-20 md:pt-24 pb-16 md:pb-24"
       >
         {/* Brass at 11px over a sunlit frame is effectively invisible — the
             same problem the paragraph had. The rule brightens and the label
