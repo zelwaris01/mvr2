@@ -85,8 +85,15 @@ export interface Product {
   name: string;
   /** The line under the name: material, size, count — whatever fits. */
   variant: string;
-  /** Dirhams, whole. Formatted for display by formatPrice. */
+  /** Dirhams, whole — what it costs today. Formatted by formatPrice. */
   price: number;
+  /**
+   * Set together, or not at all: the price before the reduction and the
+   * percentage off. Roughly a third of the shelf carries them, decided by a
+   * hash of the product id so the same items are always the reduced ones.
+   */
+  oldPrice?: number;
+  discountPct?: number;
   /**
    * Borrowed from the shop's own gallery, so the shelf looks like the shop.
    * Undefined for the two pins that carry no photography, where the card

@@ -162,14 +162,51 @@ export function productsFor(store: Store): Product[] {
 
   return shelf.map((_, i) => {
     const entry = shelf[(offset + i) % shelf.length];
+    const id = `${store.slug}-${i}`;
+
     return {
-      id: `${store.slug}-${i}`,
+      id,
       name: entry.name,
       variant: entry.variant,
       price: entry.price,
       image: photos.length ? photos[i % photos.length] : undefined,
+      ...reduction(id, entry.price),
     };
   });
+}
+
+/** The percentages a shop is willing to print. Nothing weirder than these. */
+const STEPS = [10, 15, 20, 25, 30, 40];
+
+/**
+ * Whether this product is reduced, and by how much.
+ *
+ * Two products in every seven, keyed off the id — so the same items are
+ * reduced on every render and every rebuild, and a shop's shelf does not
+ * reshuffle its sale stickers when someone reloads the page. Sprinkled rather
+ * than applied to everything: a grid where every card shouts is a grid where
+ * nothing does.
+ *
+ * The reduction runs backwards from the price on the shelf. `price` stays what
+ * the shopper pays and `oldPrice` is derived above it, rounded to a tidy step
+ * so the pair reads like a real ticket — 349 at 30% off gives "499 → 349", not
+ * "498,57". The rounding can only push oldPrice up, never below price.
+ */
+function reduction(
+  id: string,
+  price: number,
+): { oldPrice: number; discountPct: number } | Record<string, never> {
+  const h = hash(id);
+  if (h % 7 >= 2) return {};
+
+  const discountPct = STEPS[(h >>> 3) % STEPS.length];
+  const raw = price / (1 - discountPct / 100);
+
+  // Round to 10 DH under 1000, to 100 DH above — the way tickets are written.
+  const step = price >= 1000 ? 100 : 10;
+  const oldPrice = Math.max(price + step, Math.round(raw / step) * step);
+
+  return { oldPrice, discountPct };
 }
 
 /**
@@ -182,4 +219,29 @@ export function productsFor(store: Store): Product[] {
  */
 export function formatPrice(mad: number): string {
   return `${String(mad).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} DH`;
+}
+
+/**
+ * What a shop's shelf looks like from the outside.
+ *
+ * The directory cards were showing a photo count and a level and nothing a
+ * shopper wants — "way too basic" was the fair verdict. This gives a card
+ * something to say: how many articles, the cheapest of them, and whether
+ * anything is reduced.
+ *
+ * Derived from the same `productsFor` the boutique page renders, so a card can
+ * never advertise a price the shelf does not have.
+ */
+export function shelfSummary(store: Store): {
+  count: number;
+  from: number;
+  bestDiscount: number;
+} {
+  const shelf = productsFor(store);
+  return {
+    count: shelf.length,
+    from: Math.min(...shelf.map((p) => p.price)),
+    // 0 when nothing on the shelf is reduced, so the caller can just test it.
+    bestDiscount: shelf.reduce((n, p) => Math.max(n, p.discountPct ?? 0), 0),
+  };
 }

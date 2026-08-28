@@ -117,7 +117,8 @@ export default function StoreDetailPage({
                 <ProductCard
                   key={product.id}
                   product={product}
-                  fallbackLetter={store.name.charAt(0)}
+                  storeSlug={store.slug}
+                  storeName={store.name}
                 />
               ))}
             </div>

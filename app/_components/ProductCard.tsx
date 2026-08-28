@@ -1,6 +1,10 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { Product } from "@/app/_lib/types";
 import { formatPrice } from "@/app/_lib/products-demo";
+import { useCart } from "@/app/_lib/cart";
 
 /**
  * One product on a boutique page.
@@ -18,21 +22,49 @@ import { formatPrice } from "@/app/_lib/products-demo";
  *     with a ragged baseline and cards of two different heights. Truncating
  *     costs a few long names their tail and buys every card an identical
  *     height, which is what makes the grid look deliberate;
- *   · the price sits *on* the image in a frosted pill rather than under the
- *     text. It keeps the text block to exactly two lines, and it puts the one
- *     number a shopper looks for in the same place on every card.
- *
- * Not a link. There are no product pages to link to, so the card carries the
- * shop's hover polish without pretending to be a destination.
+ *   · everything else lives *on* the plate — the reduction badge, the price,
+ *     the add button. That is the rule that holds the shape: a struck-through
+ *     old price or a full-width "Ajouter" bar under the text would have made
+ *     reduced cards taller than the rest and undone the whole point. The text
+ *     block below the image is two lines on every card, always.
  */
 export function ProductCard({
   product,
-  fallbackLetter,
+  storeSlug,
+  storeName,
 }: {
   product: Product;
-  /** Shown when the pin carries no photography at all. */
-  fallbackLetter: string;
+  storeSlug: string;
+  storeName: string;
 }) {
+  const { add } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Clear a pending flash on unmount, or filtering the grid while the tick is
+  // showing leaves a timer writing to a card that no longer exists.
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+    };
+  }, []);
+
+  const onAdd = () => {
+    add({
+      id: product.id,
+      name: product.name,
+      variant: product.variant,
+      price: product.price,
+      image: product.image,
+      storeSlug,
+      storeName,
+    });
+
+    setJustAdded(true);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setJustAdded(false), 1300);
+  };
+
   return (
     <article className="group flex flex-col gap-2.5">
       <div className="plate sheen lift relative aspect-[4/5] rounded-xl border border-line group-hover:border-brass-line overflow-hidden">
@@ -47,16 +79,57 @@ export function ProductCard({
         ) : (
           <div className="absolute inset-0 grid place-items-center bg-surface-2">
             <span className="font-display text-[34px] leading-none text-brass">
-              {fallbackLetter}
+              {storeName.charAt(0)}
             </span>
           </div>
         )}
 
         <div className="brass-glow" />
 
-        <span className="absolute right-2.5 bottom-2.5 glass rounded-full px-2.5 py-1.5 text-[11px] font-semibold leading-none text-ink tabular-nums">
-          {formatPrice(product.price)}
+        {/* Reduction. Clay rather than brass: brass is the house colour and is
+            already on the price, the border and the eyebrow, so a sale sticker
+            in the same tone stops being a signal. */}
+        {product.discountPct !== undefined && (
+          <span className="absolute left-2.5 top-2.5 rounded-full bg-clay text-[10px] font-bold leading-none text-bg px-2 py-1.5 tabular-nums">
+            −{product.discountPct}%
+          </span>
+        )}
+
+        {/* Price. The old price rides inside the same pill so a reduced card
+            stays exactly as tall as the rest. */}
+        <span className="absolute right-2.5 bottom-2.5 glass rounded-full pl-2.5 pr-2.5 py-1.5 flex items-baseline gap-1.5 leading-none">
+          {product.oldPrice !== undefined && (
+            <s className="text-[9.5px] text-ink-3 tabular-nums decoration-clay">
+              {formatPrice(product.oldPrice)}
+            </s>
+          )}
+          <span className="text-[11px] font-semibold text-ink tabular-nums">
+            {formatPrice(product.price)}
+          </span>
         </span>
+
+        {/* Add. Always present rather than hover-only: on a touch screen there
+            is no hover, and this is the one control on the card. */}
+        <button
+          onClick={onAdd}
+          aria-label={`Ajouter ${product.name} au panier`}
+          className={`absolute left-2.5 bottom-2.5 w-8 h-8 rounded-full grid place-items-center border transition-all duration-200 ${
+            justAdded
+              ? "bg-jade border-jade text-bg scale-105"
+              : "bg-fill border-transparent text-on-fill hover:bg-brass hover:text-on-brass active:scale-95"
+          }`}
+        >
+          {justAdded ? (
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          ) : (
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+          )}
+        </button>
       </div>
 
       {/* Two lines, always. See the note on shape above. */}

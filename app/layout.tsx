@@ -3,6 +3,8 @@ import { Archivo, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/app/_components/Header";
 import { BottomNav } from "@/app/_components/BottomNav";
+import { CartProvider } from "@/app/_lib/cart";
+import { CartDrawer } from "@/app/_components/CartDrawer";
 
 const archivo = Archivo({
   variable: "--font-body",
@@ -49,9 +51,15 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-full flex flex-col bg-bg text-ink">
-        <Header />
-        <main className="flex-1 pb-20 md:pb-0">{children}</main>
-        <BottomNav />
+        {/* The basket wraps everything: the header counts it, the boutique
+            pages fill it, and the drawer is mounted once here rather than
+            once per page. */}
+        <CartProvider>
+          <Header />
+          <main className="flex-1 pb-20 md:pb-0">{children}</main>
+          <BottomNav />
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

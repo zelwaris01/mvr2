@@ -54,12 +54,14 @@ export default function HomePage() {
             </SectionTitle>
           </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[18px]">
+          {/* Three up, matching /stores: the cards are 4:3 photographs now
+              and a quarter of 1440px is too small for one to carry a name. */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
             {STORES.map((store, i) => (
               // The stagger walks across the row and resets, so a four-up row
-              // arrives as a sweep rather than four cards at once. Taken mod 4
-              // so a fourteenth card never waits 14 × 70ms for its turn.
-              <Reveal key={store.slug} delay={(i % 4) * 70} className="h-full">
+              // arrives as a sweep rather than three cards at once. Taken mod 3
+              // so a fifteenth card never waits 15 × 70ms for its turn.
+              <Reveal key={store.slug} delay={(i % 3) * 70} className="h-full">
                 <StoreCard store={store} />
               </Reveal>
             ))}
