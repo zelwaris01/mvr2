@@ -76,8 +76,8 @@ export default function HomePage() {
             <p className="text-[12.5px] leading-[1.7] text-ink-2 max-w-[620px] text-pretty -mt-1">
               Hôtels, restaurants, expositions, showrooms et patrimoine :
               d&apos;autres espaces scannés par MVR World. Chacun ouvre sa
-              visite Matterport dans un nouvel onglet — ils ne font pas partie
-              de l&rsquo;Arribat Center.
+              visite dans un nouvel onglet — ils ne font pas partie de
+              l&rsquo;Arribat Center.
             </p>
           </Reveal>
 

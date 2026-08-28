@@ -68,24 +68,29 @@ export function Hero() {
       <div className="absolute inset-0 ken-burns">
         <Image
           src={HERO_PHOTO}
-          alt="L'Arribat Center"
+          alt="L'atrium de l'Arribat Center : ses deux niveaux, sa pergola et ses palmiers"
           fill
           preload
-          className="object-cover"
+          className="object-cover object-[50%_38%]"
           sizes="100vw"
         />
       </div>
 
-      {/* ── 2-5. Light and texture ── */}
-      <div className="absolute inset-0 bg-[rgba(6,5,5,.42)]" />
+      {/* ── 2-5. Light and texture ──
+          Tuned light. These values were first set against a dim shopfront
+          crop and were far too heavy once the real photograph arrived: the
+          atrium is a bright daylit frame, and burying it defeats the point of
+          having it. The flat scrim only takes the edge off; the work of
+          making the type readable is left to the bottom gradient, which is
+          where the type actually sits. */}
+      <div className="absolute inset-0 bg-[rgba(6,5,5,.26)]" />
       <div className="aurora" />
       <div className="shafts" />
       <div className="spotlight" />
 
-      {/* Vignette — pulls the eye to the middle and buys contrast for the
-          type at the bottom without dimming the whole frame. */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(120%_90%_at_50%_35%,transparent_38%,rgba(6,5,5,.78))]" />
-      <div className="absolute inset-x-0 bottom-0 h-[62%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.96)] via-[rgba(6,5,5,.6)] to-transparent" />
+      {/* Vignette — pulls the eye to the middle without dimming the frame. */}
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(120%_95%_at_50%_34%,transparent_44%,rgba(6,5,5,.6))]" />
+      <div className="absolute inset-x-0 bottom-0 h-[66%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.97)] via-[rgba(6,5,5,.66)] to-transparent" />
 
       {/* ── 6. Type ── */}
       <div className="relative h-full max-w-[1440px] mx-auto px-5 md:px-[34px] flex flex-col justify-end pb-12 md:pb-16">

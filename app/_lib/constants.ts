@@ -34,21 +34,31 @@ export const LEVEL_LABELS = {
 export const TOTAL_STORES = STORES.length;
 
 /**
- * The hero photograph.
+ * The hero photograph — the Arribat Center atrium.
  *
- * This wants to be a wide shot of the Arribat Center atrium, and it is not
- * one yet. Nothing in `public/` is the mall: the shop folders hold brand
- * logos, campaign banners and tight shopfront crops lifted from the pins,
- * and `public/vr` holds thumbnails of other buildings entirely. The frame
- * below is a shopfront standing in, and the Hero treats it as texture — a
- * scrim, a vignette and a moving light sit on top of it.
+ * The mall itself, at last: both levels, the pergola, the palms and the
+ * shopfronts in one wide daylit frame. It replaces a tight crop of the FACES
+ * shopfront, which was the closest thing in the library and was never the
+ * building — the shop folders are brand logos, campaign banners and pin
+ * crops, and `public/vr` is other buildings entirely.
  *
- * To swap it: drop the real photograph at `public/arribat/hero.jpg` and
- * point this at it. Landscape, 2400px wide or more; the Hero crops to
- * `object-cover` and the type occupies the lower third, so give it headroom
- * and keep the interesting part above the middle.
+ * Provenance: "Arribat Center" by Taha ahh, via Wikimedia Commons, released
+ * CC0 — public domain, no attribution required and no share-alike to
+ * propagate, which is why this one was taken over the two CC BY-SA frames
+ * of the same building sitting beside it in the same category.
+ *   https://commons.wikimedia.org/wiki/File:Arribat_Center.jpg
+ *
+ * Self-hosted rather than hotlinked, for the same reason the shop
+ * photography is: an origin we do not control is an origin that can move,
+ * rate-limit or expire. The 8012 x 4508 original was resampled to 2400 wide
+ * and re-encoded as progressive mozjpeg q82 — 8.9MB down to 647KB — and its
+ * EXIF orientation was baked in and the metadata dropped.
+ *
+ * To replace it: overwrite `public/arribat/hero.jpg`. Landscape, 2400px wide
+ * or more; the Hero crops to `object-cover` and the type occupies the lower
+ * third, so keep the interesting part above the middle.
  */
-export const HERO_PHOTO = "/shops/faces/01.jpg";
+export const HERO_PHOTO = "/arribat/hero.jpg";
 
 /**
  * Every photograph the pins carry, across all shops.
