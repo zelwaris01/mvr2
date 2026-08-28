@@ -226,3 +226,27 @@ export const VR_CARDS: VrCardListing[] = VR_LISTINGS.map(
     spaceId,
   }),
 );
+
+/**
+ * The portfolio split into one shelf per category.
+ *
+ * The section used to be a single 13-up grid, which flattened five different
+ * kinds of space — hotels, exhibitions, showrooms, property, heritage — into
+ * one undifferentiated wall of thumbnails. A reader looking for a riad had to
+ * read all thirteen captions to find it.
+ *
+ * Order is first appearance in VR_LISTINGS, not alphabetical, so the sections
+ * arrive in the order the file already groups them in: Hôtellerie, Art & Expo,
+ * Showroom, Immobilier, Patrimoine. Derived, so adding a listing to a section
+ * above puts it in the right shelf with nothing else to change.
+ */
+export const VR_SHELVES: { category: string; listings: VrCardListing[] }[] =
+  VR_CARDS.reduce<{ category: string; listings: VrCardListing[] }[]>(
+    (shelves, listing) => {
+      const shelf = shelves.find((s) => s.category === listing.category);
+      if (shelf) shelf.listings.push(listing);
+      else shelves.push({ category: listing.category, listings: [listing] });
+      return shelves;
+    },
+    [],
+  );

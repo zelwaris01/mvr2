@@ -571,3 +571,19 @@ body {
   .lift, .sheen::after { transition: none; }
   .group:hover .lift, .lift:hover { transform: none; }
 }
+
+/* ── Rail masks ──
+   Three variants, because a fade on an edge with nothing behind it reads as a
+   rendering fault rather than an affordance. `.rail-mask` fades the right only
+   (nothing scrolled yet), `.rail-mask-l` the left only (scrolled to the end),
+   `.rail-mask-x` both (somewhere in the middle). The VR shelves switch between
+   them from their own scroll position. */
+.rail-mask-l {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%);
+  mask-image: linear-gradient(90deg, transparent, #000 12%);
+}
+
+.rail-mask-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}

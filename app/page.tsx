@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { VR_CARDS } from "@/app/_lib/vr-data";
+import { VR_CARDS, VR_SHELVES } from "@/app/_lib/vr-data";
 import {
   BRANDED_STORES,
   TOTAL_LEVELS,
@@ -11,7 +11,7 @@ import { Marquee } from "@/app/_components/Marquee";
 import { StatBand } from "@/app/_components/StatBand";
 import { Reveal } from "@/app/_components/Reveal";
 import { StoreDirectory } from "@/app/_components/StoreDirectory";
-import { VrCard } from "@/app/_components/VrCard";
+import { VrShelf } from "@/app/_components/VrShelf";
 import { SectionTitle } from "@/app/_components/SectionTitle";
 
 export default function HomePage() {
@@ -65,10 +65,17 @@ export default function HomePage() {
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {VR_CARDS.map((listing, i) => (
-              <Reveal key={listing.slug} delay={(i % 4) * 70} className="h-full">
-                <VrCard listing={listing} index={i} />
+          {/* One slider per category rather than one grid of thirteen. The
+              shelves arrive in the order vr-data groups them, each staggered
+              behind the one above so the section unfolds on scroll. */}
+          <div className="flex flex-col gap-9 md:gap-11">
+            {VR_SHELVES.map((shelf, i) => (
+              <Reveal key={shelf.category} delay={i * 60}>
+                <VrShelf
+                  category={shelf.category}
+                  listings={shelf.listings}
+                  order={i + 1}
+                />
               </Reveal>
             ))}
           </div>
