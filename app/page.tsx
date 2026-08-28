@@ -33,7 +33,7 @@ export default function HomePage() {
         <div className="absolute inset-x-0 bottom-0 pt-16 pb-7 px-5 md:px-[34px] flex flex-col gap-5 pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.94)] via-[rgba(6,5,5,.7)] to-transparent">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="flex flex-col gap-2">
-              <span className="eyebrow">Arribat Center · Casablanca</span>
+              <span className="eyebrow">Arribat Center · Rabat</span>
               <h1 className="font-display text-ink text-[34px] md:text-[46px] leading-[1.02] max-w-xl">
                 Explorez le mall
                 <br />
@@ -118,19 +118,7 @@ export default function HomePage() {
 
         {/* ── Virtual visits: the MVR World portfolio ── */}
         <section className="flex flex-col gap-6 md:gap-[26px]">
-          <SectionTitle
-            eyebrow={`MVR World · ${VR_LISTINGS.length} espaces`}
-            action={
-              <a
-                href="https://nafiejalal.wixsite.com/foodandbooking"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[11px] font-medium uppercase tracking-[0.1em] text-ink-3 hover:text-brass transition-colors"
-              >
-                Voir le portfolio complet →
-              </a>
-            }
-          >
+          <SectionTitle eyebrow="MVR World">
             Les visites virtuelles
           </SectionTitle>
 
@@ -154,7 +142,7 @@ export default function HomePage() {
               MVR Shop
             </span>
             <span className="text-[11px] text-ink-3 leading-none">
-              Arribat Center · Casablanca — ouvert tous les jours 10:00 — 22:00
+              Arribat Center · Rabat — ouvert tous les jours 10:00 — 22:00
             </span>
           </div>
           <nav className="flex gap-6 text-[11px] font-medium uppercase tracking-[0.1em] text-ink-3">
