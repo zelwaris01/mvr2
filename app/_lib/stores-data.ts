@@ -4,9 +4,16 @@ import type { Store } from "./types";
  * The mall's shops, as the Matterport scans actually carry them.
  *
  * NOT hand-written brand copy. Every entry corresponds to a pin present in one
- * of the two models — `tagId` is that pin — and the photography and links are
- * the pin's own attachments and calls to action, read out of the model through
- * the Showcase SDK. There is no stock photography and no invented price.
+ * of the two models, and the photography and links are the pin's own
+ * attachments and calls to action, read out of the model through the Showcase
+ * SDK. There is no stock photography and no invented price.
+ *
+ * There was a `tagId` field here, documented as the pin each entry came from
+ * and as the source of truth for the roster. All fifteen held the literal
+ * string "undefined" — the extraction wrote `String(undefined)` and nobody
+ * noticed, because nothing ever rendered it. A field that claims to be
+ * provenance and carries none is worse than no field, so it is gone. If the
+ * real pin ids are wanted, they have to come from a fresh probe.
  *
  * The photographs are SELF-HOSTED under public/shops, and they have to be.
  * Matterport serves attachments from a signed CDN URL whose `?t=` parameter is
@@ -31,9 +38,7 @@ import type { Store } from "./types";
 export const STORES: Store[] = [
   {
     slug: "alti",
-    name: "ALTI",
-    tagId: "undefined",
-    level: "N1",
+    name: "ALTI",    level: "N1",
     category: "Boutique",
     description:
       "Enseigne du premier étage. Commande en ligne sur annakhil.alti.ma.",
@@ -52,9 +57,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "duo-zou-lu",
-    name: "DUO ZOU LU",
-    tagId: "undefined",
-    level: "N0",
+    name: "DUO ZOU LU",    level: "N0",
     category: "Boutique",
     description:
       "Enseigne du rez-de-chaussée. Boutique en ligne sur duozoulu.ma.",
@@ -71,9 +74,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "electroplanet",
-    name: "ELECTROPLANET",
-    tagId: "undefined",
-    level: "N0",
+    name: "ELECTROPLANET",    level: "N0",
     category: "Électronique",
     description:
       "Électroménager et électronique grand public. Sa fiche dans le mall propose l'achat en ligne et un chèque cadeau à offrir.",
@@ -94,9 +95,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "faces",
-    name: "FACES",
-    tagId: "undefined",
-    level: "N0",
+    name: "FACES",    level: "N0",
     category: "Beauté",
     description:
       "Beauté et cosmétiques, avec achat en ligne depuis sa fiche.",
@@ -112,9 +111,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "chocorico",
-    name: "La Table de Chocorico",
-    tagId: "undefined",
-    level: "N1",
+    name: "La Table de Chocorico",    level: "N1",
     category: "Alimentation",
     description:
       "Restauration au premier étage.",
@@ -136,9 +133,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "carrousel",
-    name: "LES UNIVERS DU CARROUSEL",
-    tagId: "undefined",
-    level: "N0",
+    name: "LES UNIVERS DU CARROUSEL",    level: "N0",
     category: "Animation",
     description:
       "Espace d'animation du mall. Sa fiche porte l'une des questions du parcours.",
@@ -156,9 +151,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "lnko",
-    name: "LNKO",
-    tagId: "undefined",
-    level: "N0",
+    name: "LNKO",    level: "N0",
     category: "Boutique",
     description:
       "Enseigne du rez-de-chaussée. Boutique en ligne sur lnkobrand.com.",
@@ -176,9 +169,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "maki-mac",
-    name: "MAKI MAC",
-    tagId: "undefined",
-    level: "N1",
+    name: "MAKI MAC",    level: "N1",
     category: "Alimentation",
     description:
       "Restauration au premier étage. Commandes au 05375-80993.",
@@ -199,9 +190,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "planet-sport",
-    name: "PLANET SPORT",
-    tagId: "undefined",
-    level: "N0",
+    name: "PLANET SPORT",    level: "N0",
     category: "Sport",
     description:
       "Articles et équipements de sport, avec achat en ligne depuis sa fiche.",
@@ -218,9 +207,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "razana",
-    name: "RAZANA",
-    tagId: "undefined",
-    level: "N0",
+    name: "RAZANA",    level: "N0",
     category: "Boutique",
     description:
       "Enseigne du rez-de-chaussée. Sa collection été 2026 est en ligne sur razana.com.",
@@ -239,9 +226,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "rosabella",
-    name: "ROSABELLA",
-    tagId: "undefined",
-    level: "N0",
+    name: "ROSABELLA",    level: "N0",
     category: "Boutique",
     description:
       "Enseigne du rez-de-chaussée. Boutique en ligne sur rosabella.ma.",
@@ -254,9 +239,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "sogno",
-    name: "SOGNO",
-    tagId: "undefined",
-    level: "N1",
+    name: "SOGNO",    level: "N1",
     category: "Alimentation",
     description:
       "Tiramisu et café, au premier étage.",
@@ -276,9 +259,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "springfield",
-    name: "SPRINGFIELD",
-    tagId: "undefined",
-    level: "N0",
+    name: "SPRINGFIELD",    level: "N0",
     category: "Mode",
     description:
       "Prêt-à-porter espagnol, distribué au Maroc par Vogue Retail Shop.",
@@ -297,9 +278,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "summer-market",
-    name: "SUMMER MARKET",
-    tagId: "undefined",
-    level: "N1",
+    name: "SUMMER MARKET",    level: "N1",
     category: "Événement",
     description:
       "Animation saisonnière du premier étage. Sa fiche renvoie au rez-de-chaussée.",
@@ -313,9 +292,7 @@ export const STORES: Store[] = [
   },
   {
     slug: "womensecret",
-    name: "WOMEN'SECRET",
-    tagId: "undefined",
-    level: "N0",
+    name: "WOMEN'SECRET",    level: "N0",
     category: "Lingerie",
     description:
       "Lingerie et vêtements de nuit, distribués au Maroc par Vogue Retail Shop.",

@@ -75,3 +75,26 @@ export const HERO_PHOTO = "/arribat/hero.jpg";
  * page and must follow the roster, not a number typed once and forgotten.
  */
 export const TOTAL_PHOTOS = STORES.reduce((n, s) => n + s.gallery.length, 0);
+
+/**
+ * The levels that were actually scanned.
+ *
+ * Derived from the space table rather than typed as `2`, on the same principle
+ * as TOTAL_STORES: the home page reads this out as a claim about the building,
+ * so it has to follow the scans. Add a third level and the readout follows.
+ */
+export const TOTAL_LEVELS = Object.keys(MATTERPORT_SPACES).length;
+
+/**
+ * The shops that carry a mark — a photograph from their own pin.
+ *
+ * The home page ribbon is a parade of brands, and two of the fifteen entries
+ * are not brands and have no imagery at all: LES UNIVERS DU CARROUSEL, the
+ * mall's animation space, and SUMMER MARKET, an event. Both are real pins and
+ * both stay in the directory, where a pin with no photo is stated plainly.
+ * They just have nothing to show in a ribbon of shopfronts.
+ *
+ * Filtered on the gallery rather than by naming the two slugs, so a pin that
+ * gains photographs joins the ribbon on its own.
+ */
+export const BRANDED_STORES = STORES.filter((s) => s.gallery.length > 0);

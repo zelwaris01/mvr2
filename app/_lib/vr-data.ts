@@ -42,41 +42,58 @@ import type { VrCardListing, VrListing } from "./types";
  * Restauration category completely, which is why the home page no longer
  * offers restaurants in its list of what the portfolio holds.
  *
- * Two survivors are mis-titled here relative to the host, and are left alone
- * pending a decision: `hilton-limousine` (6WKPhjeNSbR) is "Hilton Car -
- * Showroom" and `miro-home` (5HDVxQ6cE6C) is "Hilton Car - Hangar Rabat".
- * Both resolve, so nothing is broken; the labels came from pairing titles and
- * links across two separate Wix carousels, which is exactly the step that can
- * mis-pair.
+ * ── Titles taken from the host ──
+ *
+ * The Wix pairing was wrong in more than the two places first spotted. Every
+ * surviving id was opened and its own title read off, and five entries were
+ * renamed to match the space they actually point at:
+ *
+ *   hilton-limousine         → hilton-car-showroom    "Hilton Car - Showroom"
+ *   hilton-car               → hilton-car-agdal       "Hilton Car Agdal"
+ *   miro-home                → hilton-car-hangar      "Hilton Car - Hangar Rabat"
+ *   immobilier-haut-standing → aquarelles-residences  "Aquarelles Residences"
+ *   souk-patrimoine          → souk-es-sabbate        "Souk Es Sabbate - Rabat"
+ *
+ * "Miro Home" was the clearest mis-pairing: 5HDVxQ6cE6C is a yard of
+ * Mercedes saloons and vans, which is a Hilton Car hangar and nothing like a
+ * home showroom. Three of the thirteen are Hilton Car spaces; the portfolio
+ * simply has three of them, and pretending otherwise was the bug.
+ *
+ * Because the slugs moved and five ids had changed, every thumbnail was
+ * re-fetched from its current space rather than renamed — a renamed file
+ * would still have been a picture of whatever the old id pointed at. All
+ * thirteen now come from the id sitting next to them, and public/vr holds
+ * exactly those thirteen files: the seven belonging to dropped or dead
+ * listings were deleted with them.
  */
 export const VR_LISTINGS: VrListing[] = [
   // ── HOSPITALITY ──
   {
     slug: "gardenia-hotel",
     thumb: "/vr/gardenia-hotel.jpg",
-    title: "Gardenia Hôtel",
+    title: "Gardenia Boutique & Hôtel",
     subtitle: "Hôtel in VR",
     category: "Hôtellerie",
     spaceId: "vu5QmahMTG9",
-    href: "https://my.matterport.com/show?1=&lang=fr&m=vu5QmahMTG9",
+    href: "https://my.matterport.com/show/?m=vu5QmahMTG9",
   },
   {
     slug: "gardenia-meeting-room",
     thumb: "/vr/gardenia-meeting-room.jpg",
-    title: "Gardenia Hôtel",
-    subtitle: "Meeting-room in VR",
+    title: "Meeting Room Gardenia",
+    subtitle: "Salle de réunion in VR",
     category: "Hôtellerie",
     spaceId: "jTuDnymtoB3",
-    href: "https://my.matterport.com/show?m=jTuDnymtoB3",
+    href: "https://my.matterport.com/show/?m=jTuDnymtoB3",
   },
   {
     slug: "gite-paradis",
     thumb: "/vr/gite-paradis.jpg",
-    title: "Gîte Paradis Aït Bougmez",
-    subtitle: "Gîte Paradis in VR",
+    title: "Gîte Paradis Aït Bouguemaz",
+    subtitle: "Happy Valley in VR",
     category: "Hôtellerie",
     spaceId: "JEQiQaGFWw4",
-    href: "https://my.matterport.com/show?&lang=en-US&m=JEQiQaGFWw4",
+    href: "https://my.matterport.com/show/?m=JEQiQaGFWw4",
   },
   {
     slug: "riad-dar-zouhour",
@@ -96,12 +113,12 @@ export const VR_LISTINGS: VrListing[] = [
     subtitle: "Art moderne et contemporain",
     category: "Art & Expo",
     spaceId: "DchDb4UBZge",
-    href: "https://my.matterport.com/show/?&lang=fr&m=DchDb4UBZge",
+    href: "https://my.matterport.com/show/?m=DchDb4UBZge",
   },
   {
-    slug: "futur-media-initiative",
-    thumb: "/vr/futur-media-initiative.jpg",
-    title: "Futur Media Initiative",
+    slug: "future-media-initiative",
+    thumb: "/vr/future-media-initiative.jpg",
+    title: "Future Media Initiative",
     subtitle: "Sofitel Jardin des Roses",
     category: "Art & Expo",
     spaceId: "KYE264e3sBL",
@@ -110,28 +127,28 @@ export const VR_LISTINGS: VrListing[] = [
 
   // ── SHOWROOM & RETAIL ──
   {
-    slug: "hilton-limousine",
-    thumb: "/vr/hilton-limousine.jpg",
-    title: "Hilton Limousine Service",
+    slug: "hilton-car-agdal",
+    thumb: "/vr/hilton-car-agdal.jpg",
+    title: "Hilton Car Agdal",
+    subtitle: "Showroom virtuel",
+    category: "Showroom",
+    spaceId: "WcCZVDjGXat",
+    href: "https://my.matterport.com/show/?m=WcCZVDjGXat",
+  },
+  {
+    slug: "hilton-car-showroom",
+    thumb: "/vr/hilton-car-showroom.jpg",
+    title: "Hilton Car — Showroom",
     subtitle: "Showroom virtuel",
     category: "Showroom",
     spaceId: "6WKPhjeNSbR",
     href: "https://my.matterport.com/show/?m=6WKPhjeNSbR",
   },
   {
-    slug: "hilton-car",
-    thumb: "/vr/hilton-car.jpg",
-    title: "Hilton Car",
-    subtitle: "Showroom",
-    category: "Showroom",
-    spaceId: "WcCZVDjGXat",
-    href: "https://my.matterport.com/show/?m=WcCZVDjGXat&brand=0",
-  },
-  {
-    slug: "miro-home",
-    thumb: "/vr/miro-home.jpg",
-    title: "Miro Home",
-    subtitle: "Virtual showroom",
+    slug: "hilton-car-hangar",
+    thumb: "/vr/hilton-car-hangar.jpg",
+    title: "Hilton Car — Hangar Rabat",
+    subtitle: "Hangar in VR",
     category: "Showroom",
     spaceId: "5HDVxQ6cE6C",
     href: "https://my.matterport.com/show/?m=5HDVxQ6cE6C",
@@ -139,29 +156,29 @@ export const VR_LISTINGS: VrListing[] = [
 
   // ── IMMOBILIER ──
   {
-    slug: "immobilier-haut-standing",
-    thumb: "/vr/immobilier-haut-standing.jpg",
-    title: "Immobilier Haut Standing",
-    subtitle: "Visite virtuelle",
+    slug: "aquarelles-residences",
+    thumb: "/vr/aquarelles-residences.jpg",
+    title: "Aquarelles Residences",
+    subtitle: "Immobilier haut standing",
     category: "Immobilier",
     spaceId: "SjiDCJHiToi",
-    href: "https://my.matterport.com/show?1&lang=fr&m=SjiDCJHiToi",
+    href: "https://my.matterport.com/show/?m=SjiDCJHiToi",
   },
   {
-    slug: "salon-immobilier",
-    thumb: "/vr/salon-immobilier.jpg",
-    title: "Salon d'Exposition Immobilière",
+    slug: "salon-immo",
+    thumb: "/vr/salon-immo.jpg",
+    title: "Salon Immo",
     subtitle: "Expo in VR",
     category: "Immobilier",
     spaceId: "U7oPDbWHY4B",
-    href: "https://my.matterport.com/show?1&lang=fr&m=U7oPDbWHY4B",
+    href: "https://my.matterport.com/show/?m=U7oPDbWHY4B",
   },
 
   // ── CULTURE MAROCAINE ──
   {
-    slug: "souk-patrimoine",
-    thumb: "/vr/souk-patrimoine.jpg",
-    title: "Souk & Artisanat",
+    slug: "souk-es-sabbate",
+    thumb: "/vr/souk-es-sabbate.jpg",
+    title: "Souk Es Sabbate",
     subtitle: "Patrimoine marocain",
     category: "Patrimoine",
     spaceId: "RPJQMpEQBUm",
@@ -174,7 +191,7 @@ export const VR_LISTINGS: VrListing[] = [
     subtitle: "Mosquée virtuelle",
     category: "Patrimoine",
     spaceId: "RBE27na67vF",
-    href: "https://my.matterport.com/show?1&lang=fr&m=RBE27na67vF",
+    href: "https://my.matterport.com/show/?m=RBE27na67vF",
   },
 ];
 

@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { STORES } from "@/app/_lib/stores-data";
 import { VR_CARDS } from "@/app/_lib/vr-data";
-import { TOTAL_PHOTOS, TOTAL_STORES } from "@/app/_lib/constants";
+import {
+  BRANDED_STORES,
+  TOTAL_LEVELS,
+  TOTAL_PHOTOS,
+  TOTAL_STORES,
+} from "@/app/_lib/constants";
 import { Hero } from "@/app/_components/Hero";
 import { Marquee } from "@/app/_components/Marquee";
 import { StatBand } from "@/app/_components/StatBand";
@@ -16,15 +21,15 @@ export default function HomePage() {
       <Hero />
 
       {/* The roster as a moving ribbon, straight off the bottom of the hero. */}
-      <Marquee stores={STORES} />
+      <Marquee stores={BRANDED_STORES} />
 
       <div className="max-w-[1440px] mx-auto px-5 md:px-[34px] pt-14 md:pt-[76px] flex flex-col gap-16 md:gap-[86px]">
         {/* ── The count ── */}
         <Reveal>
           <StatBand
             stats={[
-              { value: TOTAL_STORES, label: "Boutiques" },
-              { value: 2, label: "Niveaux scannés" },
+              { value: TOTAL_STORES, label: "Enseignes & espaces" },
+              { value: TOTAL_LEVELS, label: "Niveaux scannés" },
               { value: TOTAL_PHOTOS, label: "Photographies" },
               { value: VR_CARDS.length, label: "Visites virtuelles" },
             ]}

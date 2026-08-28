@@ -19,8 +19,6 @@ export type MallLevel = "N0" | "N1";
 export interface Store {
   slug: string;
   name: string;
-  /** The Matterport pin this entry came from. The model is the source of truth. */
-  tagId: string;
   level: MallLevel;
   description: string;
   category: string;

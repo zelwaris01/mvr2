@@ -56,7 +56,16 @@ export function StatBand({ stats }: { stats: Stat[] }) {
   );
 }
 
-/** One number, eased from 0 to `to` over 1.1s once `run` flips. */
+/**
+ * One number, eased up to `to` over 1.1s once `run` flips.
+ *
+ * It starts *at* the answer, not at zero. Starting at zero rendered "0
+ * Boutiques / 0 Photographies" into the server HTML, which is what a crawler
+ * indexes and what a reader without JavaScript is left looking at — four
+ * zeroes claiming the mall is empty. The figure is only zeroed once the
+ * browser is demonstrably able to count it back up, one frame after mount, and
+ * with reduced motion it is never zeroed at all.
+ */
 function Ticker({
   to,
   run,
@@ -66,22 +75,26 @@ function Ticker({
   run: boolean;
   delay: number;
 }) {
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(to);
+  const [armed, setArmed] = useState(false);
+
+  // Hand the count over to JS: drop to zero and let the observer start it.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const raf = requestAnimationFrame(() => {
+      setN(0);
+      setArmed(true);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   useEffect(() => {
-    if (!run) return;
+    if (!run || !armed) return;
 
     let raf = 0;
     let start = 0;
     const DURATION = 1100;
-
-    // Reduced motion gets the answer, not the performance. Still handed
-    // through a frame rather than set here: a synchronous setState in an
-    // effect body is the cascading-render pattern the hooks lint rejects.
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      raf = requestAnimationFrame(() => setN(to));
-      return () => cancelAnimationFrame(raf);
-    }
 
     const tick = (now: number) => {
       if (!start) start = now;
@@ -95,7 +108,7 @@ function Ticker({
 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [run, to, delay]);
+  }, [run, armed, to, delay]);
 
   return <>{n}</>;
 }
