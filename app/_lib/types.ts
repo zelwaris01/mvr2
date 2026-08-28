@@ -57,3 +57,18 @@ export interface VrListing {
   /** The showcase URL exactly as the source site links it. */
   href: string;
 }
+
+/**
+ * The fields a visit card actually renders.
+ *
+ * Deliberately without `href`. VrCard is a client component, and React
+ * serialises a client component's props into the page so it can hydrate —
+ * which quietly put all sixteen showcase URLs, host and all, into the HTML of
+ * the home page even after nothing rendered them. Passing this projection
+ * instead keeps the scan host out of the document; `href` stays in the data,
+ * server-side, as provenance.
+ */
+export type VrCardListing = Pick<
+  VrListing,
+  "slug" | "title" | "subtitle" | "category" | "thumb" | "spaceId"
+>;

@@ -8,14 +8,22 @@ import { STORES } from "./stores-data";
  * plus the carousel are pinned in N0; five more are pinned in N1, and from
  * inside either space the other level does not exist.
  *
- * Nothing embeds them any more — the 360° tour is gone — but they are kept as
- * the provenance of the roster: every shop in `stores-data.ts` is a pin read
- * out of one of these two spaces, and `vr-data.ts` points here to say what the
- * mall is and is not.
+ * They are embedded again, though not as the old 360° tour: the two shop links
+ * that deep-link into a level now open in the in-app viewer at
+ * `/visite/<space>`, which is what keeps the scan host out of the page. They
+ * remain the provenance of the roster either way — every shop in
+ * `stores-data.ts` is a pin read out of one of these two spaces, and
+ * `vr-data.ts` points here to say what the mall is and is not.
+ *
+ * Both ids changed when the MVR World account moved; the old pair
+ * (iGiPWMPBMdw / UjnosRzGqQH) is dead. Note that the new spaces are titled
+ * "Le Mall Du Carrousel" and "Street & Sweet Market" on the host, not
+ * "Arribat Center" — the scans are of the carrousel level and the market
+ * level, which is what this app has always been a directory of.
  */
 export const MATTERPORT_SPACES = {
-  N0: "iGiPWMPBMdw",
-  N1: "UjnosRzGqQH",
+  N0: "dDRtFhAbS72",
+  N1: "KtAJAdsWjyU",
 } as const;
 
 export const LEVEL_LABELS = {

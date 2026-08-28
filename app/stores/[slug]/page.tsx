@@ -4,7 +4,8 @@ import { use } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { STORES } from "@/app/_lib/stores-data";
-import { LEVEL_LABELS } from "@/app/_lib/constants";
+import { LEVEL_LABELS, MATTERPORT_SPACES } from "@/app/_lib/constants";
+import { rewriteLink } from "@/app/_lib/visite";
 
 export default function StoreDetailPage({
   params,
@@ -147,21 +148,35 @@ export default function StoreDetailPage({
             ))}
           </div>
 
-          {/* The pin's own links — the mall wrote these, not us. */}
+          {/* The pin's own links — the mall wrote these, not us.
+              Two of the fourteen are deep links into a mall level rather than
+              a brand's site; rewriteLink pulls those back to the in-app
+              viewer so the scan host's address never reaches the page. Every
+              other link is a real outbound link and is left untouched. */}
           {store.links.length > 0 && (
             <div className="p-5 rounded-xl border border-brass-line bg-brass-soft flex flex-col gap-2.5">
               <span className="eyebrow">Depuis la fiche du mall</span>
-              {store.links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[12.5px] leading-[1.5] text-ink hover:text-brass transition-colors underline decoration-brass-line underline-offset-4"
-                >
-                  {link.label} →
-                </a>
-              ))}
+              {store.links.map((link) => {
+                const target = rewriteLink(link.href, Object.values(MATTERPORT_SPACES));
+                const className =
+                  "text-[12.5px] leading-[1.5] text-ink hover:text-brass transition-colors underline decoration-brass-line underline-offset-4";
+
+                return target.external ? (
+                  <a
+                    key={link.href}
+                    href={target.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={className}
+                  >
+                    {link.label} →
+                  </a>
+                ) : (
+                  <Link key={link.href} href={target.href} className={className}>
+                    {link.label} →
+                  </Link>
+                );
+              })}
             </div>
           )}
         </aside>

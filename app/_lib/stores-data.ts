@@ -146,7 +146,12 @@ export const STORES: Store[] = [
       // aucune photo sur ce pin
     ],
     links: [
-      { label: "Questions Food", href: "https://my.matterport.com/show/?m=UjnosRzGqQH&ss=15&sr=.12,-1" },
+      // In-app path, not the host URL. These two are the only shop links that
+      // point at a mall level rather than a brand site, and stores-data ships
+      // to the browser (both store pages are client components), so a full
+      // showcase URL here would put the scan host in the JS bundle. Original:
+      // show/?m=KtAJAdsWjyU&ss=15&sr=.12,-1 — the sweep and rotation are kept.
+      { label: "Questions Food", href: "/visite/KtAJAdsWjyU?ss=15&sr=.12%2C-1" },
     ],
   },
   {
@@ -302,7 +307,8 @@ export const STORES: Store[] = [
       // aucune photo sur ce pin
     ],
     links: [
-      { label: "SUMMER MARKET", href: "https://my.matterport.com/show/?m=iGiPWMPBMdw" },
+      // In-app path — see the note on Questions Food above.
+      { label: "SUMMER MARKET", href: "/visite/dDRtFhAbS72" },
     ],
   },
   {

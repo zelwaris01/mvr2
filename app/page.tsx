@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { STORES } from "@/app/_lib/stores-data";
-import { VR_LISTINGS } from "@/app/_lib/vr-data";
+import { VR_CARDS } from "@/app/_lib/vr-data";
 import { TOTAL_PHOTOS, TOTAL_STORES } from "@/app/_lib/constants";
 import { Hero } from "@/app/_components/Hero";
 import { Marquee } from "@/app/_components/Marquee";
@@ -26,7 +26,7 @@ export default function HomePage() {
               { value: TOTAL_STORES, label: "Boutiques" },
               { value: 2, label: "Niveaux scannés" },
               { value: TOTAL_PHOTOS, label: "Photographies" },
-              { value: VR_LISTINGS.length, label: "Visites virtuelles" },
+              { value: VR_CARDS.length, label: "Visites virtuelles" },
             ]}
           />
         </Reveal>
@@ -74,15 +74,15 @@ export default function HomePage() {
 
           <Reveal delay={80}>
             <p className="text-[12.5px] leading-[1.7] text-ink-2 max-w-[620px] text-pretty -mt-1">
-              Hôtels, restaurants, expositions, showrooms et patrimoine :
-              d&apos;autres espaces scannés par MVR World. Chacun ouvre sa
-              visite dans un nouvel onglet — ils ne font pas partie de
-              l&rsquo;Arribat Center.
+              Hôtels, riads, expositions, showrooms et patrimoine :
+              d&apos;autres espaces scannés par MVR World. Chacun s&apos;ouvre
+              ici même, en visite plein écran — ces espaces ne font pas partie
+              de l&rsquo;Arribat Center.
             </p>
           </Reveal>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {VR_LISTINGS.map((listing, i) => (
+            {VR_CARDS.map((listing, i) => (
               <Reveal key={listing.slug} delay={(i % 4) * 70} className="h-full">
                 <VrCard listing={listing} index={i} />
               </Reveal>

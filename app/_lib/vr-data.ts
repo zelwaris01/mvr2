@@ -1,4 +1,4 @@
-import type { VrListing } from "./types";
+import type { VrCardListing, VrListing } from "./types";
 
 /**
  * MVR World's own portfolio of virtual visits.
@@ -25,6 +25,29 @@ import type { VrListing } from "./types";
  * The Restaurants du Monde trio — Deek Duke, Bonking Hall and Anaheim White
  * House — was dropped on request. Their scans still resolve; they were simply
  * cut from the portfolio, so public/vr still holds their three thumbnails.
+ *
+ * ── The account move ──
+ *
+ * The MVR World Matterport account changed, and with it some of the space
+ * ids. Five were supplied and swapped in: the two mall levels (in
+ * `constants.ts`), Futur Media Initiative, Souk & Artisanat and Hilton Car.
+ * Riad Dar Zouhour came back — it was one of the four deleted above and now
+ * resolves under a new id, so it is listed again with a fresh thumbnail.
+ *
+ * Every remaining id was then re-probed against the host, and four more had
+ * died in the move: Yamal Acham Mahaj Riad, Yamal Acham Agdal, 218 Bros and
+ * Exposition PASSERELLES all answer the bare "Matterport 3D Showcase" shell.
+ * They are removed on the same reasoning as the original four — a card that
+ * can only reach an empty page is worse than no card. That emptied the
+ * Restauration category completely, which is why the home page no longer
+ * offers restaurants in its list of what the portfolio holds.
+ *
+ * Two survivors are mis-titled here relative to the host, and are left alone
+ * pending a decision: `hilton-limousine` (6WKPhjeNSbR) is "Hilton Car -
+ * Showroom" and `miro-home` (5HDVxQ6cE6C) is "Hilton Car - Hangar Rabat".
+ * Both resolve, so nothing is broken; the labels came from pairing titles and
+ * links across two separate Wix carousels, which is exactly the step that can
+ * mis-pair.
  */
 export const VR_LISTINGS: VrListing[] = [
   // ── HOSPITALITY ──
@@ -55,46 +78,17 @@ export const VR_LISTINGS: VrListing[] = [
     spaceId: "JEQiQaGFWw4",
     href: "https://my.matterport.com/show?&lang=en-US&m=JEQiQaGFWw4",
   },
-
-  // ── RESTAURATION ──
   {
-    slug: "yamal-acham-mahaj-riad",
-    thumb: "/vr/yamal-acham-mahaj-riad.jpg",
-    title: "Yamal Acham — Mahaj Riad",
-    subtitle: "Restaurant virtuel",
-    category: "Restauration",
-    spaceId: "6tCmh7DLEQF",
-    href: "https://my.matterport.com/show/?m=6tCmh7DLEQF",
-  },
-  {
-    slug: "yamal-acham-agdal",
-    thumb: "/vr/yamal-acham-agdal.jpg",
-    title: "Yamal Acham — Agdal",
-    subtitle: "Restaurant virtuel",
-    category: "Restauration",
-    spaceId: "H8zBKoLDKTf",
-    href: "https://my.matterport.com/show/?m=H8zBKoLDKTf",
-  },
-  {
-    slug: "218-bros",
-    thumb: "/vr/218-bros.jpg",
-    title: "218 Bros",
-    subtitle: "Restaurant virtuel",
-    category: "Restauration",
-    spaceId: "npKtm5h5QbT",
-    href: "https://my.matterport.com/show/?m=npKtm5h5QbT",
+    slug: "riad-dar-zouhour",
+    thumb: "/vr/riad-dar-zouhour.jpg",
+    title: "Riad Dar Zouhour",
+    subtitle: "Riad in VR",
+    category: "Hôtellerie",
+    spaceId: "yM9LAvTsCuR",
+    href: "https://my.matterport.com/show/?m=yM9LAvTsCuR",
   },
 
   // ── ART, EXPO & EVENT ──
-  {
-    slug: "passerelles",
-    thumb: "/vr/passerelles.jpg",
-    title: "Exposition PASSERELLES",
-    subtitle: "Par Hassan Echaïr",
-    category: "Art & Expo",
-    spaceId: "1bXPMHhhfVD",
-    href: "https://my.matterport.com/show/?m=1bXPMHhhfVD",
-  },
   {
     slug: "musee-mohammed-vi",
     thumb: "/vr/musee-mohammed-vi.jpg",
@@ -110,8 +104,8 @@ export const VR_LISTINGS: VrListing[] = [
     title: "Futur Media Initiative",
     subtitle: "Sofitel Jardin des Roses",
     category: "Art & Expo",
-    spaceId: "ZpjE9DgwV5Y",
-    href: "https://my.matterport.com/show/?m=ZpjE9DgwV5Y",
+    spaceId: "KYE264e3sBL",
+    href: "https://my.matterport.com/show/?m=KYE264e3sBL",
   },
 
   // ── SHOWROOM & RETAIL ──
@@ -130,8 +124,8 @@ export const VR_LISTINGS: VrListing[] = [
     title: "Hilton Car",
     subtitle: "Showroom",
     category: "Showroom",
-    spaceId: "78PSs2GReYn",
-    href: "https://my.matterport.com/show/?m=78PSs2GReYn&brand=0",
+    spaceId: "WcCZVDjGXat",
+    href: "https://my.matterport.com/show/?m=WcCZVDjGXat&brand=0",
   },
   {
     slug: "miro-home",
@@ -170,8 +164,8 @@ export const VR_LISTINGS: VrListing[] = [
     title: "Souk & Artisanat",
     subtitle: "Patrimoine marocain",
     category: "Patrimoine",
-    spaceId: "W7z9wdoscy1",
-    href: "https://my.matterport.com/show/?m=W7z9wdoscy1",
+    spaceId: "RPJQMpEQBUm",
+    href: "https://my.matterport.com/show/?m=RPJQMpEQBUm",
   },
   {
     slug: "mosquee-badr",
@@ -198,3 +192,20 @@ export const VR_LISTINGS: VrListing[] = [
  * To refresh: re-download into public/vr and set `thumb` for anything that
  * gained or lost a file.
  */
+
+/**
+ * The listings as the cards receive them — every field except `href`.
+ *
+ * See VrCardListing: this exists so the showcase URLs stay on the server
+ * rather than being serialised into the page as client-component props.
+ */
+export const VR_CARDS: VrCardListing[] = VR_LISTINGS.map(
+  ({ slug, title, subtitle, category, thumb, spaceId }) => ({
+    slug,
+    title,
+    subtitle,
+    category,
+    thumb,
+    spaceId,
+  }),
+);

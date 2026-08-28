@@ -2,26 +2,30 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import type { VrListing } from "@/app/_lib/types";
+import Link from "next/link";
+import type { VrCardListing } from "@/app/_lib/types";
+import { visitePath } from "@/app/_lib/visite";
 
 /**
  * One virtual visit from the MVR World portfolio.
  *
- * A plain anchor, not a Link: these spaces live on Matterport, not in this app,
- * so the card leaves the site and says so by opening a new tab.
+ * A Link, and no new tab. This was an outbound anchor carrying the scan
+ * host's address, which the reader saw on hover and again in the address bar
+ * once the tab opened. It now goes to `/visite/<space>`, where the same scan
+ * is framed inside this app — the visit is unchanged, the route it arrives
+ * through is ours. `listing.href` is kept in the data as provenance and as
+ * what the thumbnail refresh reads; nothing renders it any more.
  *
  * Thumbnails are local files and every listing has one. The onError path stays
  * as a safety net in case a file goes missing — it falls back to a lettered
  * plate, so a broken frame cannot reach the page.
  */
-export function VrCard({ listing, index }: { listing: VrListing; index: number }) {
+export function VrCard({ listing, index }: { listing: VrCardListing; index: number }) {
   const [failed, setFailed] = useState(false);
 
   return (
-    <a
-      href={listing.href}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Link
+      href={visitePath(listing.spaceId)}
       className="group flex flex-col gap-3 h-full"
     >
       <div className="plate sheen lift relative aspect-[4/5] rounded-xl border border-line group-hover:border-brass-line overflow-hidden">
@@ -59,6 +63,6 @@ export function VrCard({ listing, index }: { listing: VrListing; index: number }
           {listing.subtitle}
         </span>
       </div>
-    </a>
+    </Link>
   );
 }
