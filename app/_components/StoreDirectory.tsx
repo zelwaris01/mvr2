@@ -6,6 +6,7 @@ import { STORES } from "@/app/_lib/stores-data";
 import { StoreCard } from "@/app/_components/StoreCard";
 import { SectionTitle } from "@/app/_components/SectionTitle";
 import { Reveal } from "@/app/_components/Reveal";
+import { Tilt } from "@/app/_components/Tilt";
 
 /** The pseudo-category that lifts the filter rather than applying one. */
 const ALL = "Tout";
@@ -134,8 +135,10 @@ export function StoreDirectory({
           // The stagger walks across the row and resets, so a three-up row
           // arrives as a sweep rather than all at once. Mod 3 so the last card
           // of a long list never waits for its turn.
-          <Reveal key={store.slug} delay={(i % 3) * 70} className="h-full">
-            <StoreCard store={store} />
+          <Reveal key={store.slug} delay={(i % 3) * 90} className="h-full">
+            <Tilt>
+              <StoreCard store={store} />
+            </Tilt>
           </Reveal>
         ))}
       </div>

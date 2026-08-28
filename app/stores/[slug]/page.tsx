@@ -8,6 +8,7 @@ import { LEVEL_LABELS, MATTERPORT_SPACES } from "@/app/_lib/constants";
 import { rewriteLink } from "@/app/_lib/visite";
 import { productsFor } from "@/app/_lib/products-demo";
 import { ProductCard } from "@/app/_components/ProductCard";
+import { Tilt } from "@/app/_components/Tilt";
 
 export default function StoreDetailPage({
   params,
@@ -114,12 +115,13 @@ export default function StoreDetailPage({
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {products.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  storeSlug={store.slug}
-                  storeName={store.name}
-                />
+                <Tilt key={product.id} max={4}>
+                  <ProductCard
+                    product={product}
+                    storeSlug={store.slug}
+                    storeName={store.name}
+                  />
+                </Tilt>
               ))}
             </div>
           </div>

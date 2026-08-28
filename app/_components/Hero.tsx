@@ -22,6 +22,7 @@ import { HERO_PHOTO } from "@/app/_lib/constants";
 export function Hero() {
   const frame = useRef<HTMLElement>(null);
   const plate = useRef<HTMLDivElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
   const [lit, setLit] = useState(false);
 
   // One frame after mount, so the transition has a "from" to animate out of.
@@ -67,6 +68,14 @@ export function Hero() {
       // nothing to see, and the transform would only keep growing.
       const y = Math.min(window.scrollY, window.innerHeight);
       el.style.transform = `translate3d(0, ${y * 0.35}px, 0)`;
+
+      // The type recedes faster than the photograph, over the first 70% of a
+      // viewport, so the two planes separate as the hero leaves.
+      const type = copy.current;
+      if (type) {
+        const exit = Math.min(1, window.scrollY / (window.innerHeight * 0.7));
+        type.style.setProperty("--exit", String(exit));
+      }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(apply); };
 
@@ -83,8 +92,8 @@ export function Hero() {
     ({
       opacity: lit ? 1 : 0,
       transform: lit ? "none" : "translateY(22px)",
-      transition: `opacity .85s cubic-bezier(.22,.61,.36,1) ${140 + i * 130}ms,
-                   transform .85s cubic-bezier(.22,.61,.36,1) ${140 + i * 130}ms`,
+      transition: `opacity .9s var(--ease) ${i === 0 ? 120 : 780 + i * 150}ms,
+                   transform .9s var(--ease) ${i === 0 ? 120 : 780 + i * 150}ms`,
     }) as React.CSSProperties;
 
   return (
@@ -123,10 +132,19 @@ export function Hero() {
       <div className="absolute inset-x-0 bottom-0 h-[66%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.97)] via-[rgba(6,5,5,.66)] to-transparent" />
 
       {/* ── 6. Type ── */}
-      <div className="relative h-full max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col justify-end pb-16 md:pb-24">
-        <div style={step(0)} className="flex items-center gap-3.5 mb-5">
-          <span className="h-px w-9 bg-brass-line" />
-          <span className="eyebrow">Arribat Center · Rabat</span>
+      <div
+        ref={copy}
+        className="hero-type relative h-full max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col justify-end pb-16 md:pb-24"
+      >
+        {/* Brass at 11px over a sunlit frame is effectively invisible — the
+            same problem the paragraph had. The rule brightens and the label
+            takes a shadow, which is what makes small type survive a
+            photograph. */}
+        <div style={step(0)} className="flex items-center gap-3.5 mb-6">
+          <span className="h-px w-12 bg-brass" />
+          <span className="eyebrow text-[#e8c98f] [text-shadow:0_1px_14px_rgba(6,5,5,.95)]">
+            Arribat Center · Rabat
+          </span>
         </div>
 
         {/* ── The headline ──
@@ -141,7 +159,7 @@ export function Hero() {
               {lit && (
                 <span
                   className={`line-rise ${i > 0 ? "italic text-shimmer" : ""}`}
-                  style={{ "--d": `${180 + i * 140}ms` } as React.CSSProperties}
+                  style={{ "--d": `${200 + i * 230}ms` } as React.CSSProperties}
                 >
                   {line}
                 </span>
