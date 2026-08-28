@@ -5,6 +5,7 @@ import Image from "next/image";
 import type { Product } from "@/app/_lib/types";
 import { formatPrice } from "@/app/_lib/products-demo";
 import { useCart } from "@/app/_lib/cart";
+import { flyToCart } from "@/app/_lib/fly-to-cart";
 
 /**
  * One product on a boutique page.
@@ -39,6 +40,7 @@ export function ProductCard({
 }) {
   const { add } = useCart();
   const [justAdded, setJustAdded] = useState(false);
+  const plate = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Clear a pending flash on unmount, or filtering the grid while the tick is
@@ -60,6 +62,11 @@ export function ProductCard({
       storeName,
     });
 
+    // Thrown from the plate to the basket button. Decoration only, and it
+    // runs after the state is already committed, so a browser that cannot do
+    // it loses the flourish and nothing else.
+    flyToCart(plate.current);
+
     setJustAdded(true);
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setJustAdded(false), 1300);
@@ -67,7 +74,10 @@ export function ProductCard({
 
   return (
     <article className="group flex flex-col gap-2.5">
-      <div className="plate sheen lift relative aspect-[4/5] rounded-xl border border-line group-hover:border-brass-line overflow-hidden">
+      <div
+        ref={plate}
+        className="plate sheen lift relative aspect-[4/5] rounded-xl border border-line group-hover:border-brass-line overflow-hidden"
+      >
         {product.image ? (
           <Image
             src={product.image}

@@ -74,7 +74,7 @@ export default async function VisitePage({ params, searchParams }: Props) {
   return (
     // Sized against the header the layout already puts above it, so the frame
     // fills what is left of the viewport instead of pushing a scrollbar.
-    <div className="on-dark flex flex-col h-[calc(100dvh-4rem)]">
+    <div className="flex flex-col h-[calc(100dvh-4rem)]">
       {/* ── Chrome ── */}
       <div className="flex items-center justify-between gap-4 px-5 md:px-[34px] py-3.5 border-b border-line bg-bg">
         <div className="flex flex-col gap-1.5 min-w-0">

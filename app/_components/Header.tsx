@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "@/app/_lib/useTheme";
 import { useCart } from "@/app/_lib/cart";
 
 const NAV_LINKS = [
@@ -12,10 +11,10 @@ const NAV_LINKS = [
 ];
 
 export function Header() {
-  const { theme, toggle, mounted } = useTheme();
   const pathname = usePathname();
   const progress = useScrollProgress();
   const { count, setOpen } = useCart();
+  const pop = useCountPop(count);
 
   return (
     <header className="sticky top-0 z-50 bg-bg/80 backdrop-blur-xl border-b border-line">
@@ -23,13 +22,23 @@ export function Header() {
           a screen reader has better ways to know where it is on the page. */}
       <span aria-hidden className="progress" style={{ width: `${progress}%` }} />
 
-      <div className="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
-        {/* Wordmark — elegant serif */}
-        <Link href="/" className="flex items-baseline gap-2.5">
-          <span className="font-display text-2xl text-ink tracking-[0.04em] leading-none">
-            MVR Shop
+      <div className="max-w-6xl mx-auto px-5 md:px-8 h-[74px] flex items-center justify-between">
+        {/* ── Wordmark ──
+            Was a mixed-case serif with a tiny caps tag floating beside it on a
+            shared baseline: two unrelated typographic ideas at two unrelated
+            sizes, which is what made it read as cheap. It is a proper lockup
+            now — the name in letterspaced serif caps, a hairline the exact
+            width of the block, and the mall beneath it in the same optical
+            width. Stacked and ruled, so the two lines belong to each other. */}
+        <Link href="/" className="group flex flex-col gap-[5px] leading-none">
+          <span className="font-display text-[23px] text-ink tracking-[0.16em] leading-none">
+            MVR SHOP
           </span>
-          <span className="hidden sm:inline text-ink-3 text-[11px] uppercase tracking-[0.18em]">
+          <span
+            aria-hidden
+            className="h-px w-full bg-line-strong group-hover:bg-brass transition-colors"
+          />
+          <span className="text-[9.5px] uppercase tracking-[0.34em] text-ink-3 leading-none group-hover:text-brass transition-colors">
             Arribat Center
           </span>
         </Link>
@@ -56,37 +65,35 @@ export function Header() {
 
         {/* Right side */}
         <div className="flex items-center gap-2">
-          {/* Theme toggle */}
+          {/* Basket. `data-cart-target` is the landing point for the
+              fly-to-basket animation — ProductCard looks this up rather than
+              being handed a ref through four layers of props. */}
           <button
-            onClick={toggle}
-            aria-label="Changer le thème"
-            className="w-9 h-9 rounded-full bg-surface-2 border border-line flex items-center justify-center text-ink-3 hover:text-brass hover:border-brass-line transition-colors"
-          >
-            {mounted && theme === "dark" ? (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
-            ) : (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
-            )}
-          </button>
-
-          {/* Basket. The count is only painted after mount — it comes from
-              localStorage, which the server cannot read, so rendering it
-              straight away would make the first paint disagree. */}
-          <button
+            data-cart-target
             onClick={() => setOpen(true)}
             aria-label={
               count > 0 ? `Panier, ${count} article${count === 1 ? "" : "s"}` : "Panier vide"
             }
-            className="relative w-9 h-9 rounded-full bg-surface-2 border border-line flex items-center justify-center text-ink-3 hover:text-brass hover:border-brass-line transition-colors"
+            className={`relative w-10 h-10 rounded-full bg-surface-2 border flex items-center justify-center transition-colors ${
+              count > 0
+                ? "border-brass-line text-brass"
+                : "border-line text-ink-3 hover:text-brass hover:border-brass-line"
+            }`}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
               <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
               <line x1="3" y1="6" x2="21" y2="6" />
               <path d="M16 10a4 4 0 0 1-8 0" />
             </svg>
 
-            {mounted && count > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-brass text-on-brass text-[11px] font-bold grid place-items-center tabular-nums animate-scale-in">
+            {/* The count comes from localStorage, which the server cannot
+                read, so it is painted only once mounted — rendering it on the
+                first pass would make that paint disagree with the server's. */}
+            {count > 0 && (
+              <span
+                key={pop}
+                className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-brass text-on-brass text-[11px] font-bold grid place-items-center tabular-nums animate-badge-pop"
+              >
                 {count > 99 ? "99+" : count}
               </span>
             )}
@@ -132,4 +139,25 @@ function useScrollProgress() {
   }, []);
 
   return pct;
+}
+
+/**
+ * A counter that increments whenever the basket count *rises*.
+ *
+ * Used as a React `key` on the badge, which remounts the element and so
+ * replays its entrance animation. Cheaper and more reliable than removing and
+ * re-adding a class, which has to fight the browser's animation dedup.
+ *
+ * Only on a rise: taking something out of the basket should not celebrate.
+ */
+function useCountPop(count: number) {
+  const [pop, setPop] = useState(0);
+  const previous = useRef(count);
+
+  useEffect(() => {
+    if (count > previous.current) setPop((n) => n + 1);
+    previous.current = count;
+  }, [count]);
+
+  return pop;
 }

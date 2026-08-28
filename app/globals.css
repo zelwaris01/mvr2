@@ -37,30 +37,6 @@
   color-scheme: dark;
 }
 
-[data-theme="light"] {
-  /* ── Light theme — ivory gallery, deep ink, antique gold ── */
-  --bg:          #ece9e2;
-  --surface-1:   #ffffff;
-  --surface-2:   #f4f0e9;
-  --ink:         #14120f;
-  --ink-2:       rgba(20,18,15,.6);
-  --ink-3:       rgba(20,18,15,.42);
-  --line:        rgba(20,18,15,.1);
-  --line-strong: rgba(20,18,15,.2);
-  --brass:       #8a6d3b;
-  --brass-soft:  rgba(138,109,59,.1);
-  --brass-line:  rgba(138,109,59,.4);
-  --clay:        #b4553d;
-  --clay-soft:   rgba(180,85,61,.12);
-  --on-brass:    #f4f0e9;
-  --fill:        #14120f;
-  --on-fill:     #f4f0e9;
-  --card:        rgba(255,255,255,.6);
-  --glow:        rgba(138,109,59,.14);
-  --plate:       linear-gradient(145deg, #e2ddd2, #f7f4ee);
-
-  color-scheme: light;
-}
 
 /* ── Map tokens into Tailwind v4 ── */
 @theme inline {
@@ -85,29 +61,6 @@
   --font-display: var(--font-display);
 }
 
-/* ── Dark ground ──
-   Overlays that sit on live imagery (the Matterport panorama) are always
-   read against a dark scrim, so they pin the dark palette regardless of the
-   page theme. Everything inside keeps using the ordinary token classes. */
-.on-dark {
-  --bg:          #0b0a09;
-  --surface-1:   #14120f;
-  --surface-2:   #1d1a16;
-  --ink:         #f4f0e9;
-  --ink-2:       rgba(244,240,233,.6);
-  --ink-3:       rgba(244,240,233,.45);
-  --line:        rgba(244,240,233,.12);
-  --line-strong: rgba(244,240,233,.26);
-  --brass:       #b08d57;
-  --brass-soft:  rgba(176,141,87,.14);
-  --brass-line:  rgba(176,141,87,.45);
-  --on-brass:    #0b0a09;
-  --fill:        #f4f0e9;
-  --on-fill:     #14120f;
-  --card:        rgba(244,240,233,.06);
-  --glow:        rgba(176,141,87,.18);
-  color: var(--ink);
-}
 
 /* ── Base ── */
 html { scroll-behavior: smooth; }
@@ -629,4 +582,147 @@ body {
 
 .lift {
   transition-property: transform, box-shadow, border-color;
+}
+
+/* ══════════════════════════════════════════
+   CURSORS
+   ══════════════════════════════════════════
+
+   Tailwind v4 dropped the preflight rule that gave buttons a pointer cursor —
+   the reset now leaves them at `default`, which is why every button on the site
+   felt inert: it looked pressable and the cursor said otherwise. Restored
+   explicitly, for everything that actually does something. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href],
+label[for],
+summary,
+select,
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* ══════════════════════════════════════════
+   ELEVATION
+   ══════════════════════════════════════════
+
+   The primary button was a flat ivory pill. Flat is fine on a flat page, but
+   this one sits on a photograph, and anything without a shadow there reads as
+   pasted on rather than placed. Both buttons get depth and a hover that moves:
+   1px of rise is enough to feel, and the shadow grows with it so the rise
+   reads as height rather than as a jump. */
+.btn {
+  position: relative;
+  transform: translateZ(0);
+}
+
+.btn-fill {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 10px 26px -12px rgba(0, 0, 0, 0.75),
+    0 2px 8px -4px rgba(0, 0, 0, 0.5);
+}
+
+.btn-fill:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55) inset,
+    0 16px 34px -12px rgba(176, 141, 87, 0.5),
+    0 3px 10px -4px rgba(0, 0, 0, 0.55);
+}
+
+.btn-fill:active { transform: translateY(0); }
+
+/* The ghost sits on the same photograph and needs its own ground, or the
+   outline alone leaves the label competing with whatever is behind it. */
+.btn-ghost {
+  background: rgba(11, 10, 9, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn-ghost:hover {
+  background: rgba(11, 10, 9, 0.62);
+  transform: translateY(-1px);
+}
+
+.btn-ghost:active { transform: translateY(0); }
+
+/* Type over a photograph. The hero paragraph was ink-2 — 60% ivory — over a
+   bright daylit atrium, which is legible on the dark half of the frame and
+   almost gone on the light half. A shadow costs nothing and makes it hold
+   everywhere, which a colour change alone cannot do over a moving image. */
+.on-photo {
+  color: rgba(244, 240, 233, 0.9);
+  text-shadow: 0 1px 18px rgba(6, 5, 5, 0.85), 0 1px 3px rgba(6, 5, 5, 0.9);
+}
+
+/* ══════════════════════════════════════════
+   ANIMATION
+   ══════════════════════════════════════════ */
+
+/* ── Line reveal ──
+   A line of type rising out of its own clipping box. This is the one that
+   makes a hero feel authored: the words do not fade in from nowhere, they
+   arrive from behind an edge, which reads as physical. Each line needs its own
+   overflow-hidden wrapper, so it is a pair of classes rather than one. */
+.line-clip { overflow: hidden; display: block; }
+
+@keyframes line-rise {
+  from { transform: translateY(105%) rotate(2deg); opacity: 0; }
+  to   { transform: translateY(0) rotate(0); opacity: 1; }
+}
+
+.line-rise {
+  display: block;
+  animation: line-rise 1s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* ── Badge pop ──
+   Overshoots to 1.35 and settles. Keyed off a counter in the header so it
+   replays on every addition. */
+@keyframes badge-pop {
+  0%   { transform: scale(0); opacity: 0; }
+  55%  { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-badge-pop { animation: badge-pop 0.45s var(--ease) both; }
+
+/* ── Fly to basket ──
+   The clone the product card sends across the page. Position and size are set
+   from measured rectangles in JS; this only holds the look. */
+.flyer {
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.8);
+  will-change: transform, opacity;
+}
+
+/* ── Basket ring ──
+   The header button answers the arriving clone with one pulse of brass. */
+@keyframes cart-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(176, 141, 87, 0.55); }
+  100% { box-shadow: 0 0 0 16px rgba(176, 141, 87, 0); }
+}
+
+.cart-ring { animation: cart-ring 0.6s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .line-rise,
+  .animate-badge-pop,
+  .cart-ring { animation: none !important; }
+  .line-rise { transform: none; opacity: 1; }
+  .btn-fill:hover,
+  .btn-ghost:hover { transform: none; }
 }

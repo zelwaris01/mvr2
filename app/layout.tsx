@@ -34,8 +34,6 @@ export const viewport: Viewport = {
   themeColor: "#0b0a09",
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('smartmall_theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})()`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -45,11 +43,7 @@ export default function RootLayout({
     <html
       lang="fr"
       className={`${archivo.variable} ${instrumentSerif.variable} h-full antialiased`}
-      suppressHydrationWarning
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="min-h-full flex flex-col bg-bg text-ink">
         {/* The basket wraps everything: the header counts it, the boutique
             pages fill it, and the drawer is mounted once here rather than

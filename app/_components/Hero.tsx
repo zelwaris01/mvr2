@@ -21,6 +21,7 @@ import { HERO_PHOTO } from "@/app/_lib/constants";
  */
 export function Hero() {
   const frame = useRef<HTMLElement>(null);
+  const plate = useRef<HTMLDivElement>(null);
   const [lit, setLit] = useState(false);
 
   // One frame after mount, so the transition has a "from" to animate out of.
@@ -50,6 +51,33 @@ export function Hero() {
     return () => el.removeEventListener("pointermove", onMove);
   }, []);
 
+  // Scroll parallax. The photograph rises at 35% of the page's speed, so the
+  // hero gains depth as it leaves rather than sliding away as one flat plane.
+  // Written straight to the element: this fires on every scroll frame and a
+  // re-render per frame is the one thing that would make it stutter.
+  useEffect(() => {
+    const el = plate.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      // Clamped at one viewport: past that the hero is off screen, there is
+      // nothing to see, and the transform would only keep growing.
+      const y = Math.min(window.scrollY, window.innerHeight);
+      el.style.transform = `translate3d(0, ${y * 0.35}px, 0)`;
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(apply); };
+
+    apply();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
   // Entrance stagger. Each line waits on the one above it.
   const step = (i: number) =>
     ({
@@ -62,10 +90,11 @@ export function Hero() {
   return (
     <section
       ref={frame}
-      className="on-dark grain relative h-[88vh] min-h-[560px] md:min-h-[680px] max-h-[900px] overflow-hidden"
+      className="grain relative h-[88vh] min-h-[560px] md:min-h-[680px] max-h-[900px] overflow-hidden"
     >
       {/* ── 1. The photograph ── */}
-      <div className="absolute inset-0 ken-burns">
+      <div ref={plate} className="absolute inset-0 will-change-transform">
+        <div className="absolute inset-0 ken-burns">
         <Image
           src={HERO_PHOTO}
           alt="L'atrium de l'Arribat Center : ses deux niveaux, sa pergola et ses palmiers"
@@ -74,6 +103,7 @@ export function Hero() {
           className="object-cover object-[50%_38%]"
           sizes="100vw"
         />
+        </div>
       </div>
 
       {/* ── 2-5. Light and texture ──
@@ -99,18 +129,34 @@ export function Hero() {
           <span className="eyebrow">Arribat Center · Rabat</span>
         </div>
 
-        <h1
-          style={step(1)}
-          className="font-display text-ink text-[56px] leading-[.94] sm:text-[62px] md:text-[88px] lg:text-[104px] tracking-[-.015em] max-w-[15ch]"
-        >
-          Explorez le mall
-          <br />
-          <em className="italic text-shimmer">boutique par boutique</em>
+        {/* ── The headline ──
+            Three lines, each rising out of its own clipping box rather than
+            fading in as one block. The words arrive from behind an edge, which
+            reads as physical instead of as a transition — and it is the single
+            move that makes a hero feel authored. `lit` gates it so the
+            animation starts when React takes over, never before. */}
+        <h1 className="font-display text-ink text-[56px] leading-[.94] sm:text-[62px] md:text-[88px] lg:text-[104px] tracking-[-.015em] max-w-[15ch] drop-shadow-[0_2px_30px_rgba(6,5,5,.6)]">
+          {["Explorez le mall", "boutique par", "boutique"].map((line, i) => (
+            <span key={line + i} className="line-clip">
+              {lit && (
+                <span
+                  className={`line-rise ${i > 0 ? "italic text-shimmer" : ""}`}
+                  style={{ "--d": `${180 + i * 140}ms` } as React.CSSProperties}
+                >
+                  {line}
+                </span>
+              )}
+            </span>
+          ))}
         </h1>
 
+        {/* Lifted off ink-2. At 60% ivory this was legible on the dark half of
+            the atrium and nearly gone on the sunlit half; `.on-photo` raises it
+            to 90% and puts a shadow behind it, which is the only thing that
+            holds over an image that moves. */}
         <p
           style={step(2)}
-          className="mt-6 md:mt-7 text-[17px] md:text-[17px] leading-[1.65] text-ink-2 max-w-[46ch] text-pretty"
+          className="mt-7 md:mt-8 text-[19px] leading-[1.6] on-photo max-w-[44ch] text-pretty"
         >
           Deux niveaux scannés en 3D, chaque enseigne relevée sur son propre
           repère. Ouvrez une boutique pour voir sa vitrine telle qu&apos;elle est.
