@@ -3,35 +3,39 @@ import Image from "next/image";
 import type { Store } from "@/app/_lib/types";
 import { LEVEL_LABELS } from "@/app/_lib/constants";
 import { formatPrice, shelfSummary } from "@/app/_lib/products-demo";
+import { SHOP_HERO } from "@/app/_lib/shop-heroes";
 
 /**
  * One shop in the directory.
  *
- * ── What changed, and why ──
+ * ── Why the image is fitted, not cropped ──
  *
- * The old card was a 132px letterbox, a serif name, a photo count and a strip
- * of three thumbnails. It was neat and it said nothing: "4 photos" is a fact
- * about our scan, not a reason to open a shop. It read as basic because it
- * was — a database row with a border.
+ * The cards looked pixelated, and there were two reasons. The first was the
+ * source: they used `gallery[0]`, which is usually the brand's logo as stored
+ * on the pin, and some of those are tiny — DUO ZOU LU's was 239 × 82 stretched
+ * across a 450px card. `shop-heroes.ts` fixes that by picking the best frame
+ * each shop actually has.
  *
- * This one is built the other way round, from what a shopper is deciding:
+ * The second is that `object-cover` cannot win here. These frames are logos,
+ * banners and portraits — 4:5, 1:1, 11:1 — and a 4:3 card can only crop them,
+ * which cuts the edges off a logo, or scale them up, which is what softened
+ * them. So the image is `object-contain`: the whole frame, at its own aspect,
+ * fitted inside the card and never enlarged past what the file holds.
  *
- *   · the photograph is the card, at 4:3 and full-bleed rather than inset in
- *     padding, with the name set over it. A shopfront is the thing worth
- *     looking at, so it gets the room;
- *   · the facts underneath are the shelf, not the scan — how many articles,
- *     and the cheapest one. That is what "dès 149 DH" is doing there;
- *   · a reduction on the shelf surfaces here as a clay flag, so the directory
- *     shows where the sales are without being opened;
- *   · the three thumbnails are gone. They were a second, smaller gallery
- *     competing with the main image for the same glance.
+ * Fitting leaves space around the image, and empty space would look like a
+ * mistake. The gap is filled with the same photograph again — cover-cropped,
+ * heavily blurred and dimmed — so every card is full edge to edge and the
+ * surround always agrees with the subject's own colours. The backdrop is
+ * requested at 48px wide, because it is blurred beyond recognition and asking
+ * for more would be paying for detail nobody can see.
  *
- * The height is fixed by the 4:3 plate plus a single-line footer, so a grid of
- * these lines up whatever the name length — the same discipline the product
- * cards use.
+ * The height is fixed by the 4:3 plate plus a one-line footer, so a grid lines
+ * up whatever the name length — the discipline the product cards use.
  */
 export function StoreCard({ store }: { store: Store }) {
-  const heroImage = store.gallery[0];
+  // The measured pick, falling back to the pin's own first frame if a shop is
+  // ever added to the roster before the heroes are regenerated.
+  const hero = SHOP_HERO[store.slug] ?? store.gallery[0];
   const shelf = shelfSummary(store);
 
   return (
@@ -39,29 +43,41 @@ export function StoreCard({ store }: { store: Store }) {
       href={`/stores/${store.slug}`}
       className="card card-link lift group flex flex-col h-full overflow-hidden"
     >
-      {/* ── The shopfront ── */}
-      <div className="plate sheen relative aspect-[4/3] w-full">
-        {heroImage ? (
-          <Image
-            src={heroImage}
-            alt={store.name}
-            fill
-            className="object-cover opacity-80 group-hover:opacity-100 group-hover:scale-[1.05] transition-all duration-500"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
+      <div className="sheen relative aspect-[4/3] w-full bg-surface-1">
+        {hero ? (
+          <>
+            {/* Backdrop — the same frame, unrecognisable on purpose. */}
+            <Image
+              src={hero}
+              alt=""
+              aria-hidden
+              fill
+              quality={75}
+              className="object-cover scale-125 blur-2xl opacity-40 saturate-150"
+              sizes="48px"
+            />
+
+            {/* Subject — whole, at its own aspect, never upscaled. */}
+            <Image
+              src={hero}
+              alt={store.name}
+              fill
+              quality={90}
+              className="object-contain p-4 pb-14 drop-shadow-[0_8px_24px_rgba(0,0,0,.45)] group-hover:scale-[1.03] transition-transform duration-500"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            />
+          </>
         ) : (
-          <div className="absolute inset-0 grid place-items-center bg-surface-2">
+          <div className="absolute inset-0 grid place-items-center">
             <span className="font-display text-[44px] leading-none text-brass">
               {store.name.charAt(0)}
             </span>
           </div>
         )}
 
-        <div className="brass-glow" />
-
-        {/* Scrim under the name only — enough for the type, not so much that
-            it dims the photograph it is sitting on. */}
-        <div className="absolute inset-x-0 bottom-0 h-[62%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.92)] via-[rgba(6,5,5,.45)] to-transparent" />
+        {/* Scrim under the name only — enough for the type to read, not so
+            much that it dims the picture it sits on. */}
+        <div className="absolute inset-x-0 bottom-0 h-[52%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.94)] via-[rgba(6,5,5,.5)] to-transparent" />
 
         <span className="absolute left-3 top-3 tag">{store.category}</span>
 
@@ -81,8 +97,6 @@ export function StoreCard({ store }: { store: Store }) {
             </span>
           </div>
 
-          {/* Slides in on hover on a pointer device; always visible otherwise,
-              since a touch screen never gets the hover. */}
           <span
             aria-hidden
             className="hidden sm:grid w-8 h-8 rounded-full border border-[rgba(244,240,233,.3)] place-items-center text-[#f4f0e9] text-[13px] flex-shrink-0 opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"

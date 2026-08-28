@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { STORES } from "@/app/_lib/stores-data";
 import { VR_CARDS } from "@/app/_lib/vr-data";
 import {
   BRANDED_STORES,
@@ -11,7 +10,7 @@ import { Hero } from "@/app/_components/Hero";
 import { Marquee } from "@/app/_components/Marquee";
 import { StatBand } from "@/app/_components/StatBand";
 import { Reveal } from "@/app/_components/Reveal";
-import { StoreCard } from "@/app/_components/StoreCard";
+import { StoreDirectory } from "@/app/_components/StoreDirectory";
 import { VrCard } from "@/app/_components/VrCard";
 import { SectionTitle } from "@/app/_components/SectionTitle";
 
@@ -36,36 +35,14 @@ export default function HomePage() {
           />
         </Reveal>
 
-        {/* ── Directory ── */}
+        {/* ── Directory ──
+            The same filtered grid the directory page renders. It used to be a
+            flat list of all fifteen behind a dead "Tout 15" pill and a link
+            reading "Filtrer par catégorie" that only led somewhere else to do
+            the filtering. Now the landing page filters in place, and "Tout
+            voir" is the pill that leads to the full directory. */}
         <section className="flex flex-col gap-6 md:gap-[26px]">
-          <Reveal>
-            <SectionTitle
-              eyebrow="Arribat Center · Rez-de-chaussée & 1er étage"
-              action={
-                <div className="flex gap-1.5">
-                  <span className="pill pill-on">Tout {TOTAL_STORES}</span>
-                  <Link href="/stores" className="pill pill-off">
-                    Filtrer par catégorie
-                  </Link>
-                </div>
-              }
-            >
-              Les boutiques du mall
-            </SectionTitle>
-          </Reveal>
-
-          {/* Three up, matching /stores: the cards are 4:3 photographs now
-              and a quarter of 1440px is too small for one to carry a name. */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
-            {STORES.map((store, i) => (
-              // The stagger walks across the row and resets, so a four-up row
-              // arrives as a sweep rather than three cards at once. Taken mod 3
-              // so a fifteenth card never waits 15 × 70ms for its turn.
-              <Reveal key={store.slug} delay={(i % 3) * 70} className="h-full">
-                <StoreCard store={store} />
-              </Reveal>
-            ))}
-          </div>
+          <StoreDirectory title="Les boutiques du mall" allHref="/stores" />
         </section>
 
         {/* ── Virtual visits: the MVR World portfolio ── */}
