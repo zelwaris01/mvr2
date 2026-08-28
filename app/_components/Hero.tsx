@@ -93,7 +93,7 @@ export function Hero() {
       <div className="absolute inset-x-0 bottom-0 h-[66%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.97)] via-[rgba(6,5,5,.66)] to-transparent" />
 
       {/* ── 6. Type ── */}
-      <div className="relative h-full max-w-[1440px] mx-auto px-5 md:px-[34px] flex flex-col justify-end pb-12 md:pb-16">
+      <div className="relative h-full max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col justify-end pb-16 md:pb-24">
         <div style={step(0)} className="flex items-center gap-3.5 mb-5">
           <span className="h-px w-9 bg-brass-line" />
           <span className="eyebrow">Arribat Center · Rabat</span>
@@ -101,7 +101,7 @@ export function Hero() {
 
         <h1
           style={step(1)}
-          className="font-display text-ink text-[46px] leading-[.94] sm:text-[62px] md:text-[88px] lg:text-[104px] tracking-[-.015em] max-w-[15ch]"
+          className="font-display text-ink text-[56px] leading-[.94] sm:text-[62px] md:text-[88px] lg:text-[104px] tracking-[-.015em] max-w-[15ch]"
         >
           Explorez le mall
           <br />
@@ -110,7 +110,7 @@ export function Hero() {
 
         <p
           style={step(2)}
-          className="mt-6 md:mt-7 text-[13.5px] md:text-[15px] leading-[1.65] text-ink-2 max-w-[46ch] text-pretty"
+          className="mt-6 md:mt-7 text-[17px] md:text-[17px] leading-[1.65] text-ink-2 max-w-[46ch] text-pretty"
         >
           Deux niveaux scannés en 3D, chaque enseigne relevée sur son propre
           repère. Ouvrez une boutique pour voir sa vitrine telle qu&apos;elle est.

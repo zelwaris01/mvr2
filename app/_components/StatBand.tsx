@@ -43,11 +43,11 @@ export function StatBand({ stats }: { stats: Stat[] }) {
     >
       {stats.map((s, i) => (
         <div key={s.label} className="flex flex-col gap-2">
-          <span className="font-display text-brass text-[38px] md:text-[52px] leading-none tabular-nums">
+          <span className="font-display text-brass text-[44px] md:text-[64px] leading-none tabular-nums">
             <Ticker to={s.value} run={run} delay={i * 90} />
             {s.suffix}
           </span>
-          <span className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-ink-3">
+          <span className="text-[13px] font-medium uppercase tracking-[0.14em] text-ink-3">
             {s.label}
           </span>
         </div>

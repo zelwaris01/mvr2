@@ -79,7 +79,7 @@ export default async function VisitePage({ params, searchParams }: Props) {
       <div className="flex items-center justify-between gap-4 px-5 md:px-[34px] py-3.5 border-b border-line bg-bg">
         <div className="flex flex-col gap-1.5 min-w-0">
           <span className="eyebrow truncate">{subtitle}</span>
-          <h1 className="font-display text-ink text-[19px] md:text-[23px] leading-none truncate">
+          <h1 className="font-display text-ink text-[21px] md:text-[24px] leading-none truncate">
             {title}
           </h1>
         </div>

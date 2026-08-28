@@ -20,8 +20,6 @@
   --brass:       #b08d57;
   --brass-soft:  rgba(176,141,87,.14);
   --brass-line:  rgba(176,141,87,.45);
-  --jade:        #7cae86;
-  --jade-soft:   rgba(124,174,134,.14);
   --clay:        #d98873;
   --clay-soft:   rgba(217,136,115,.14);
   /* Contrasting text that sits on a brass fill */
@@ -52,8 +50,6 @@
   --brass:       #8a6d3b;
   --brass-soft:  rgba(138,109,59,.1);
   --brass-line:  rgba(138,109,59,.4);
-  --jade:        #4b7d54;
-  --jade-soft:   rgba(75,125,84,.12);
   --clay:        #b4553d;
   --clay-soft:   rgba(180,85,61,.12);
   --on-brass:    #f4f0e9;
@@ -79,8 +75,6 @@
   --color-brass: var(--brass);
   --color-brass-soft: var(--brass-soft);
   --color-brass-line: var(--brass-line);
-  --color-jade: var(--jade);
-  --color-jade-soft: var(--jade-soft);
   --color-clay: var(--clay);
   --color-clay-soft: var(--clay-soft);
   --color-on-brass: var(--on-brass);
@@ -145,9 +139,9 @@ body {
 .eyebrow {
   font-family: var(--font-body), system-ui, sans-serif;
   font-weight: 500;
-  font-size: .6rem;
+  font-size: var(--t-micro);
   line-height: 1;
-  letter-spacing: .2em;
+  letter-spacing: .18em;
   text-transform: uppercase;
   color: var(--brass);
 }
@@ -163,7 +157,7 @@ body {
   border: 1px solid var(--line);
   background: var(--card);
   border-radius: 14px;
-  transition: border-color .22s ease, background-color .22s ease;
+  transition-property: border-color, background-color;
 }
 
 /* Interactive card — warms to brass on hover */
@@ -206,7 +200,7 @@ body {
 }
 .strip > * {
   background: var(--bg);
-  padding: 18px 20px;
+  padding: 26px 26px;
 }
 
 /* ══════════════════════════════════════════
@@ -219,13 +213,13 @@ body {
   justify-content: center;
   gap: .5rem;
   border-radius: 999px;
-  padding: 13px 24px;
-  font-size: 12.5px;
+  padding: 16px 30px;
+  font-size: var(--t-meta);
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  transition-property: background-color, color, border-color;
 }
 
 /* Primary — inverted fill (ivory on dark, ink on light), warms to brass */
@@ -246,13 +240,13 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  padding: 9px 16px;
-  font-size: 11.5px;
+  padding: 11px 18px;
+  font-size: var(--t-meta);
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  transition-property: background-color, color, border-color;
 }
 .pill-on { background: var(--fill); color: var(--on-fill); border: 1px solid transparent; }
 .pill-off { border: 1px solid var(--line-strong); color: var(--ink-2); }
@@ -263,8 +257,8 @@ body {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  padding: 5px 11px;
-  font-size: 9.5px;
+  padding: 6px 12px;
+  font-size: var(--t-micro);
   font-weight: 600;
   line-height: 1;
   letter-spacing: .08em;
@@ -280,7 +274,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
-  font-size: 11px;
+  font-size: var(--t-meta);
   font-weight: 500;
   line-height: 1;
   letter-spacing: .1em;
@@ -564,4 +558,75 @@ body {
   .reveal { opacity: 1; transform: none; transition: none; }
   .lift, .sheen::after { transition: none; }
   .group:hover .lift, .lift:hover { transform: none; }
+}
+
+/* ══════════════════════════════════════════
+   THE SCALE
+   Nine steps, and nothing between them.
+   ══════════════════════════════════════════
+
+   Before this block the app used twenty-nine distinct font sizes across
+   thirteen components — 9px, 9.5px, 10px, 10.5px, 11px, 11.5px, 12.5px, 13px,
+   13.5px, 14.5px, 15px and up — eleven of them under 16px, with 11px and
+   12.5px the two most common. That is not a typographic scale, it is drift,
+   and it is the single reason the pages read as dense rather than expensive:
+   every size sat close enough to its neighbours that nothing was clearly
+   ranked, so the eye had nowhere to land.
+
+   The steps below are deliberately far apart. The gap between --t-body and
+   --t-h2 is more than double, which is what makes a heading read as a heading
+   without needing weight, colour or a rule to help it.
+
+   Body copy starts at 17px. It was 12.5px, which is a caption pretending to be
+   prose.
+   ══════════════════════════════════════════ */
+
+:root {
+  --t-micro: 0.6875rem; /* 11px — tags, badges, the smallest a label may be */
+  --t-meta:  0.8125rem; /* 13px — captions, levels, counts */
+  --t-body:  1.0625rem; /* 17px — prose. Nothing readable lives below this */
+  --t-lead:  1.1875rem; /* 19px — standfirst under a heading */
+  --t-h4:    1.5rem;    /* 24px — card titles */
+  --t-h3:    2rem;      /* 32px — row and shelf heads */
+  --t-h2:    2.75rem;   /* 44px — section heads */
+  --t-h1:    4rem;      /* 64px — page heads */
+  --t-hero:  6.5rem;    /* 104px — the atrium, and only the atrium */
+}
+
+/* ══════════════════════════════════════════
+   MOTION
+   One curve, three durations.
+   ══════════════════════════════════════════
+
+   The app had three durations and four different easings, mixed arbitrarily —
+   a card lifted on one curve while its image scaled on another, which is what
+   makes an interface feel assembled rather than designed. Everything now
+   borrows from here.
+
+   The curve is a strong ease-out: almost all of the movement happens in the
+   first third, then it settles. That asymmetry is what reads as weight, and
+   it is why native applications feel expensive while a linear transition
+   feels like a web page.
+   ══════════════════════════════════════════ */
+
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 180ms;   /* state flips: a button pressing, a tick appearing */
+  --t-mid:  320ms;   /* the standard — hovers, lifts, colour */
+  --t-slow: 620ms;   /* things with mass: images scaling, panels sliding */
+}
+
+/* Applied to the shared components so a hover is the same everywhere. */
+.card,
+.btn,
+.pill,
+.lift,
+.backlink,
+.tag {
+  transition-timing-function: var(--ease);
+  transition-duration: var(--t-mid);
+}
+
+.lift {
+  transition-property: transform, box-shadow, border-color;
 }

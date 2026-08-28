@@ -29,7 +29,7 @@ export function Header() {
           <span className="font-display text-2xl text-ink tracking-[0.04em] leading-none">
             MVR Shop
           </span>
-          <span className="hidden sm:inline text-ink-3 text-[10px] uppercase tracking-[0.18em]">
+          <span className="hidden sm:inline text-ink-3 text-[11px] uppercase tracking-[0.18em]">
             Arribat Center
           </span>
         </Link>
@@ -42,7 +42,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-4 py-2 rounded-full text-[11.5px] font-medium tracking-wide transition-colors border ${
+                className={`px-4 py-2 rounded-full text-[13px] font-medium tracking-wide transition-colors border ${
                   active
                     ? "text-brass bg-brass-soft border-brass-line"
                     : "text-ink-2 border-line hover:text-ink hover:bg-surface-2 hover:border-line-strong"
@@ -86,7 +86,7 @@ export function Header() {
             </svg>
 
             {mounted && count > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-brass text-on-brass text-[9.5px] font-bold grid place-items-center tabular-nums animate-scale-in">
+              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-brass text-on-brass text-[11px] font-bold grid place-items-center tabular-nums animate-scale-in">
                 {count > 99 ? "99+" : count}
               </span>
             )}

@@ -15,11 +15,11 @@ export function SectionTitle({
 }) {
   return (
     <div
-      className={`flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b border-line pb-5 ${className}`}
+      className={`flex flex-wrap items-end justify-between gap-x-10 gap-y-5 border-b border-line pb-7 ${className}`}
     >
       <div className="flex flex-col gap-2.5">
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
-        <h2 className="font-display text-ink text-[26px] md:text-[38px] leading-none">
+        <h2 className="font-display text-ink text-[32px] md:text-[44px] leading-none">
           {children}
         </h2>
       </div>

@@ -63,13 +63,13 @@ export function StoreCard({ store }: { store: Store }) {
               alt={store.name}
               fill
               quality={90}
-              className="object-contain p-4 pb-14 drop-shadow-[0_8px_24px_rgba(0,0,0,.45)] group-hover:scale-[1.03] transition-transform duration-500"
+              className="object-contain p-4 pb-14 drop-shadow-[0_8px_24px_rgba(0,0,0,.45)] group-hover:scale-[1.03] transition-transform duration-[620ms] ease-[cubic-bezier(.16,1,.3,1)]"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             />
           </>
         ) : (
           <div className="absolute inset-0 grid place-items-center">
-            <span className="font-display text-[44px] leading-none text-brass">
+            <span className="font-display text-[56px] leading-none text-brass">
               {store.name.charAt(0)}
             </span>
           </div>
@@ -82,24 +82,24 @@ export function StoreCard({ store }: { store: Store }) {
         <span className="absolute left-3 top-3 tag">{store.category}</span>
 
         {shelf.bestDiscount > 0 && (
-          <span className="absolute right-3 top-3 rounded-full bg-clay text-bg text-[9.5px] font-bold leading-none px-2 py-1.5 tabular-nums">
+          <span className="absolute right-3 top-3 rounded-full bg-clay text-bg text-[11px] font-bold leading-none px-2 py-1.5 tabular-nums">
             JUSQU&apos;À −{shelf.bestDiscount}%
           </span>
         )}
 
         <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3">
           <div className="flex flex-col gap-1.5 min-w-0">
-            <span className="font-display text-[21px] leading-none text-[#f4f0e9] truncate">
+            <span className="font-display text-[24px] leading-none text-[#f4f0e9] truncate">
               {store.name}
             </span>
-            <span className="text-[10px] uppercase tracking-[0.14em] text-[rgba(244,240,233,.62)] leading-none">
+            <span className="text-[11px] uppercase tracking-[0.14em] text-[rgba(244,240,233,.62)] leading-none">
               {LEVEL_LABELS[store.level]}
             </span>
           </div>
 
           <span
             aria-hidden
-            className="hidden sm:grid w-8 h-8 rounded-full border border-[rgba(244,240,233,.3)] place-items-center text-[#f4f0e9] text-[13px] flex-shrink-0 opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"
+            className="hidden sm:grid w-8 h-8 rounded-full border border-[rgba(244,240,233,.3)] place-items-center text-[#f4f0e9] text-[13px] flex-shrink-0 opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)]"
           >
             →
           </span>
@@ -108,13 +108,13 @@ export function StoreCard({ store }: { store: Store }) {
 
       {/* ── The shelf, in one line ── */}
       <div className="flex items-baseline justify-between gap-3 px-4 py-3.5">
-        <span className="text-[12.5px] text-ink-2 leading-none">
+        <span className="text-[17px] text-ink-2 leading-none">
           <span className="text-ink-3">dès </span>
           <span className="font-semibold text-brass tabular-nums">
             {formatPrice(shelf.from)}
           </span>
         </span>
-        <span className="text-[11px] text-ink-3 leading-none tabular-nums">
+        <span className="text-[13px] text-ink-3 leading-none tabular-nums">
           {shelf.count} articles
         </span>
       </div>

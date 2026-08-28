@@ -24,7 +24,7 @@ export function CartDrawer() {
       <div
         onClick={() => setOpen(false)}
         aria-hidden
-        className={`fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm transition-opacity duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)] ${
           open ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
       />
@@ -32,7 +32,7 @@ export function CartDrawer() {
       <aside
         aria-label="Panier"
         aria-hidden={!open}
-        className={`fixed right-0 top-0 z-[61] h-full w-full sm:w-[420px] flex flex-col bg-bg border-l border-line transition-transform duration-300 ease-[cubic-bezier(.22,.61,.36,1)] ${
+        className={`fixed right-0 top-0 z-[61] h-full w-full sm:w-[420px] flex flex-col bg-bg border-l border-line transition-transform duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)] ease-[cubic-bezier(.22,.61,.36,1)] ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -40,7 +40,7 @@ export function CartDrawer() {
         <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-line flex-shrink-0">
           <div className="flex flex-col gap-1.5">
             <span className="eyebrow">Panier</span>
-            <span className="font-display text-[21px] leading-none text-ink">
+            <span className="font-display text-[24px] leading-none text-ink">
               {count} article{count === 1 ? "" : "s"}
             </span>
           </div>
@@ -60,7 +60,7 @@ export function CartDrawer() {
         {lines.length === 0 ? (
           <div className="flex-1 grid place-items-center px-8 text-center">
             <div className="flex flex-col gap-4 items-center">
-              <p className="font-display text-[20px] leading-tight text-ink-2">
+              <p className="font-display text-[24px] leading-tight text-ink-2">
                 Votre panier est vide
               </p>
               <Link
@@ -87,7 +87,7 @@ export function CartDrawer() {
                     />
                   ) : (
                     <div className="absolute inset-0 grid place-items-center bg-surface-2">
-                      <span className="font-display text-[17px] text-brass leading-none">
+                      <span className="font-display text-[21px] text-brass leading-none">
                         {line.storeName.charAt(0)}
                       </span>
                     </div>
@@ -95,10 +95,10 @@ export function CartDrawer() {
                 </div>
 
                 <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-                  <span className="font-display text-[14.5px] leading-none text-ink truncate">
+                  <span className="font-display text-[17px] leading-none text-ink truncate">
                     {line.name}
                   </span>
-                  <span className="text-[10.5px] uppercase tracking-[0.1em] text-ink-3 leading-none truncate">
+                  <span className="text-[13px] uppercase tracking-[0.1em] text-ink-3 leading-none truncate">
                     {line.storeName}
                   </span>
 
@@ -113,7 +113,7 @@ export function CartDrawer() {
                       >
                         −
                       </button>
-                      <span className="text-[12.5px] text-ink tabular-nums w-4 text-center">
+                      <span className="text-[17px] text-ink tabular-nums w-4 text-center">
                         {line.qty}
                       </span>
                       <button
@@ -125,7 +125,7 @@ export function CartDrawer() {
                       </button>
                     </div>
 
-                    <span className="text-[12.5px] font-semibold text-brass tabular-nums">
+                    <span className="text-[17px] font-semibold text-brass tabular-nums">
                       {formatPrice(line.price * line.qty)}
                     </span>
                   </div>
@@ -150,15 +150,15 @@ export function CartDrawer() {
         {lines.length > 0 && (
           <div className="border-t border-line px-5 py-4 flex flex-col gap-3.5 flex-shrink-0">
             <div className="flex items-baseline justify-between">
-              <span className="text-[11px] uppercase tracking-[0.14em] text-ink-3">
+              <span className="text-[13px] uppercase tracking-[0.14em] text-ink-3">
                 Total
               </span>
-              <span className="font-display text-[26px] leading-none text-ink tabular-nums">
+              <span className="font-display text-[32px] leading-none text-ink tabular-nums">
                 {formatPrice(total)}
               </span>
             </div>
 
-            <p className="text-[10.5px] leading-[1.5] text-ink-3">
+            <p className="text-[13px] leading-[1.5] text-ink-3">
               Panier de démonstration : les articles et les prix sont des
               exemples, et aucune commande n&apos;est transmise.
             </p>

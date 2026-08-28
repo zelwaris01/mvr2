@@ -82,7 +82,7 @@ export function StoreDirectory({
 
   const count = (cat: string) => (
     <span
-      className={`text-[9.5px] tabular-nums ${
+      className={`text-[11px] tabular-nums ${
         filter === cat ? "opacity-60" : "opacity-45"
       }`}
     >
@@ -142,7 +142,7 @@ export function StoreDirectory({
 
       {shown.length === 0 && (
         <div className="text-center py-24">
-          <p className="font-display text-[22px] text-ink-2">
+          <p className="font-display text-[24px] text-ink-2">
             Aucune boutique dans cette catégorie
           </p>
           <button

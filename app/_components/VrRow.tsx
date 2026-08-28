@@ -63,10 +63,10 @@ export function VrRow({
           {String(order).padStart(2, "0")}
         </span>
         <span aria-hidden className="h-px w-5 bg-brass-line flex-shrink-0" />
-        <h3 className="font-display text-[20px] md:text-[25px] leading-none text-ink truncate">
+        <h3 className="font-display text-[24px] md:text-[32px] leading-none text-ink truncate">
           {category}
         </h3>
-        <span className="text-[10.5px] uppercase tracking-[0.14em] text-ink-3 tabular-nums flex-shrink-0">
+        <span className="text-[13px] uppercase tracking-[0.14em] text-ink-3 tabular-nums flex-shrink-0">
           {listings.length} espace{listings.length === 1 ? "" : "s"}
         </span>
       </div>

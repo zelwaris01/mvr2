@@ -32,7 +32,7 @@ export function Marquee({ stores }: { stores: Store[] }) {
                 <Link
                   href={`/stores/${store.slug}`}
                   tabIndex={copy === 1 ? -1 : undefined}
-                  className="font-display text-[26px] md:text-[38px] leading-none text-ink-3 hover:text-brass transition-colors px-6 md:px-9 whitespace-nowrap"
+                  className="font-display text-[32px] md:text-[44px] leading-none text-ink-3 hover:text-brass transition-colors px-6 md:px-9 whitespace-nowrap"
                 >
                   {store.name}
                 </Link>

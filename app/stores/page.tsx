@@ -14,7 +14,7 @@ import { StoreDirectory } from "@/app/_components/StoreDirectory";
  */
 export default function StoresPage() {
   return (
-    <div className="max-w-[1440px] mx-auto px-5 md:px-[34px] pt-10 md:pt-14 pb-16 md:pb-24 flex flex-col gap-6 md:gap-[26px] animate-fade-up">
+    <div className="max-w-[1440px] mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-24 md:pb-32 flex flex-col gap-10 md:gap-14 animate-fade-up">
       <StoreDirectory title="Le répertoire des maisons" />
     </div>
   );

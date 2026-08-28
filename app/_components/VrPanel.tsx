@@ -39,7 +39,7 @@ export function VrPanel({
     >
       {failed ? (
         <div className="absolute inset-0 grid place-items-center bg-surface-2">
-          <span className="font-display text-[34px] leading-none text-brass">
+          <span className="font-display text-[40px] leading-none text-brass">
             {listing.title.charAt(0)}
           </span>
         </div>
@@ -50,7 +50,7 @@ export function VrPanel({
           fill
           quality={90}
           onError={() => setFailed(true)}
-          className="object-cover group-hover:scale-[1.04] transition-transform duration-500"
+          className="object-cover group-hover:scale-[1.04] transition-transform duration-[620ms] ease-[cubic-bezier(.16,1,.3,1)]"
           sizes={
             feature
               ? "(max-width: 768px) 100vw, 50vw"
@@ -85,13 +85,13 @@ export function VrPanel({
           <span
             className={
               feature
-                ? "font-display text-[23px] md:text-[30px] leading-[1.04] text-[#f4f0e9] text-balance"
-                : "font-display text-[15px] leading-[1.15] text-[#f4f0e9] truncate"
+                ? "font-display text-[24px] md:text-[40px] leading-[1.04] text-[#f4f0e9] text-balance"
+                : "font-display text-[17px] leading-[1.15] text-[#f4f0e9] truncate"
             }
           >
             {listing.title}
           </span>
-          <span className="text-[9.5px] md:text-[10px] uppercase tracking-[0.14em] text-[rgba(244,240,233,.62)] leading-none truncate">
+          <span className="text-[11px] uppercase tracking-[0.14em] text-[rgba(244,240,233,.62)] leading-none truncate">
             {listing.subtitle}
           </span>
         </div>
@@ -99,7 +99,7 @@ export function VrPanel({
         {feature && (
           <span
             aria-hidden
-            className="hidden sm:grid w-9 h-9 rounded-full border border-[rgba(244,240,233,.32)] place-items-center text-[#f4f0e9] text-[13px] flex-shrink-0 transition-all duration-300 group-hover:bg-[#f4f0e9] group-hover:text-[#14120f] group-hover:border-[#f4f0e9]"
+            className="hidden sm:grid w-9 h-9 rounded-full border border-[rgba(244,240,233,.32)] place-items-center text-[#f4f0e9] text-[13px] flex-shrink-0 transition-all duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:bg-[#f4f0e9] group-hover:text-[#14120f] group-hover:border-[#f4f0e9]"
           >
             →
           </span>
