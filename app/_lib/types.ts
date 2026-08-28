@@ -70,3 +70,27 @@ export type VrCardListing = Pick<
   VrListing,
   "slug" | "title" | "subtitle" | "category" | "thumb" | "spaceId"
 >;
+
+// ---- Products (placeholder — see products-demo.ts) ----
+
+/**
+ * One product on a boutique page.
+ *
+ * Invented, every one of them. The type lives here with the real ones because
+ * the cards are ordinary components, but the data behind it is set dressing —
+ * `products-demo.ts` explains what that means and how to make it real.
+ */
+export interface Product {
+  id: string;
+  name: string;
+  /** The line under the name: material, size, count — whatever fits. */
+  variant: string;
+  /** Dirhams, whole. Formatted for display by formatPrice. */
+  price: number;
+  /**
+   * Borrowed from the shop's own gallery, so the shelf looks like the shop.
+   * Undefined for the two pins that carry no photography, where the card
+   * falls back to a lettered plate.
+   */
+  image?: string;
+}

@@ -6,6 +6,8 @@ import Link from "next/link";
 import { STORES } from "@/app/_lib/stores-data";
 import { LEVEL_LABELS, MATTERPORT_SPACES } from "@/app/_lib/constants";
 import { rewriteLink } from "@/app/_lib/visite";
+import { productsFor } from "@/app/_lib/products-demo";
+import { ProductCard } from "@/app/_components/ProductCard";
 
 export default function StoreDetailPage({
   params,
@@ -26,6 +28,8 @@ export default function StoreDetailPage({
       </div>
     );
   }
+
+  const products = productsFor(store);
 
   const stats = [
     { value: String(store.gallery.length), label: "photos du modèle" },
@@ -87,6 +91,36 @@ export default function StoreDetailPage({
                 <span className="text-[10.5px] text-ink-3 leading-none">{stat.label}</span>
               </div>
             ))}
+          </div>
+
+          {/* ── The shelf ──
+              Placeholder products. The eyebrow says so, and it says so because
+              a price on a mall's own page is a commercial claim: nothing here
+              was supplied or approved by the shop. See products-demo.ts. */}
+          <div className="flex flex-col gap-5 md:gap-6">
+            <div className="flex items-end justify-between gap-4">
+              <div className="flex flex-col gap-2.5">
+                <span className="eyebrow eyebrow-muted">
+                  Sélection · exemples
+                </span>
+                <h2 className="font-display text-[26px] leading-none text-ink">
+                  La sélection
+                </h2>
+              </div>
+              <span className="text-[11px] uppercase tracking-[0.1em] text-ink-3 text-right">
+                {products.length} articles
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+              {products.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  fallbackLetter={store.name.charAt(0)}
+                />
+              ))}
+            </div>
           </div>
 
           {/* ── Collection ── */}
