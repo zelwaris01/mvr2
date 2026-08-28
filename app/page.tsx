@@ -11,7 +11,7 @@ import { Marquee } from "@/app/_components/Marquee";
 import { StatBand } from "@/app/_components/StatBand";
 import { Reveal } from "@/app/_components/Reveal";
 import { StoreDirectory } from "@/app/_components/StoreDirectory";
-import { VrShelf } from "@/app/_components/VrShelf";
+import { VrRow } from "@/app/_components/VrRow";
 import { SectionTitle } from "@/app/_components/SectionTitle";
 
 export default function HomePage() {
@@ -65,13 +65,13 @@ export default function HomePage() {
             </p>
           </Reveal>
 
-          {/* One slider per category rather than one grid of thirteen. The
-              shelves arrive in the order vr-data groups them, each staggered
-              behind the one above so the section unfolds on scroll. */}
+          {/* One row per category: a feature panel and the rest as tiles. Each
+              row fills exactly, whether the category holds two spaces or
+              four — see VrRow for the span arithmetic. */}
           <div className="flex flex-col gap-9 md:gap-11">
             {VR_SHELVES.map((shelf, i) => (
               <Reveal key={shelf.category} delay={i * 60}>
-                <VrShelf
+                <VrRow
                   category={shelf.category}
                   listings={shelf.listings}
                   order={i + 1}
