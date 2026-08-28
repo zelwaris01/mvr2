@@ -11,7 +11,7 @@ export interface StoreLink {
 }
 
 /**
- * Which scan a shop sits in. Smart Mall is not one multi-storey model but two
+ * Which scan a shop sits in. Arribat Center is not one multi-storey model but two
  * separate ones, so the level is a property of the shop, not of a floor index.
  */
 export type MallLevel = "N0" | "N1";
@@ -38,7 +38,7 @@ export interface Store {
  * A Matterport space published by MVR World, outside this mall.
  *
  * Deliberately not a Store: it has no pin and no level, because it is not
- * part of Anfa Place. It is a link out to another visit.
+ * part of Arribat Center. It is a link out to another visit.
  */
 export interface VrListing {
   slug: string;

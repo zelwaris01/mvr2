@@ -28,7 +28,7 @@ export default function StoresPage() {
   return (
     <div className="max-w-[1440px] mx-auto px-5 md:px-[34px] pt-10 md:pt-14 pb-16 md:pb-24 flex flex-col gap-6 md:gap-[26px] animate-fade-up">
       <SectionTitle
-        eyebrow={`Anfa Place · ${STORES.length} boutiques`}
+        eyebrow={`Arribat Center · ${STORES.length} boutiques`}
         action={
           <div className="flex gap-1.5 overflow-x-auto hide-scrollbar -mx-1 px-1 py-1">
             {CATEGORIES.map((cat) => (

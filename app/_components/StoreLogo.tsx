@@ -1,5 +1,5 @@
 /**
- * Meridian initial plate.
+ * MVR Shop initial plate.
  *
  * A shop's mark is its initials in Instrument Serif on the inverted fill —
  * the same plate the design uses on store cards and boutique heroes.

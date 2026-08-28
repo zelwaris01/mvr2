@@ -1,5 +1,5 @@
 /**
- * Meridian section head — brass eyebrow, serif display title, optional
+ * MVR Shop section head — brass eyebrow, serif display title, optional
  * right-hand action slot, closed by a hairline rule.
  */
 export function SectionTitle({

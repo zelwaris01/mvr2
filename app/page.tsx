@@ -18,7 +18,7 @@ export default function HomePage() {
             the mall itself rather than a logo or a campaign banner. */}
         <Image
           src="/shops/faces/01.jpg"
-          alt="Une devanture d'Anfa Place"
+          alt="Une devanture de l’Arribat Center"
           fill
           priority
           className="object-cover"
@@ -33,7 +33,7 @@ export default function HomePage() {
         <div className="absolute inset-x-0 bottom-0 pt-16 pb-7 px-5 md:px-[34px] flex flex-col gap-5 pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.94)] via-[rgba(6,5,5,.7)] to-transparent">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="flex flex-col gap-2">
-              <span className="eyebrow">Anfa Place · Casablanca</span>
+              <span className="eyebrow">Arribat Center · Casablanca</span>
               <h1 className="font-display text-ink text-[34px] md:text-[46px] leading-[1.02] max-w-xl">
                 Explorez le mall
                 <br />
@@ -96,7 +96,7 @@ export default function HomePage() {
         {/* ── Directory ── */}
         <section className="flex flex-col gap-6 md:gap-[26px]">
           <SectionTitle
-            eyebrow="Anfa Place · Rez-de-chaussée & 1er étage"
+            eyebrow="Arribat Center · Rez-de-chaussée & 1er étage"
             action={
               <div className="flex gap-1.5">
                 <span className="pill pill-on">Tout {TOTAL_STORES}</span>
@@ -137,7 +137,7 @@ export default function HomePage() {
           <p className="text-[12.5px] leading-[1.7] text-ink-2 max-w-[620px] text-pretty -mt-1">
             Hôtels, restaurants, expositions, showrooms et patrimoine : d&apos;autres
             espaces scannés par MVR World. Chacun ouvre sa visite Matterport dans
-            un nouvel onglet — ils ne font pas partie d&apos;Anfa Place.
+            un nouvel onglet — ils ne font pas partie de l&rsquo;Arribat Center.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -151,10 +151,10 @@ export default function HomePage() {
         <footer className="flex flex-wrap items-center justify-between gap-6 pt-8 pb-12 border-t border-line">
           <div className="flex flex-col gap-2">
             <span className="font-display text-2xl leading-none text-ink tracking-[0.04em]">
-              Meridian
+              MVR Shop
             </span>
             <span className="text-[11px] text-ink-3 leading-none">
-              Anfa Place · Casablanca — ouvert tous les jours 10:00 — 22:00
+              Arribat Center · Casablanca — ouvert tous les jours 10:00 — 22:00
             </span>
           </div>
           <nav className="flex gap-6 text-[11px] font-medium uppercase tracking-[0.1em] text-ink-3">

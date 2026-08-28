@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ══════════════════════════════════════════
-   MERIDIAN THEME TOKENS
+   MVR SHOP THEME TOKENS
    A luxury, editorial mall experience.
    Dark ("Night Concierge") = default.
    Light ("Gallery Bone") = ivory gallery.
@@ -26,7 +26,7 @@
   --clay-soft:   rgba(217,136,115,.14);
   /* Contrasting text that sits on a brass fill */
   --on-brass:    #0b0a09;
-  /* Inverted fill — the ivory "primary" button of the Meridian kit */
+  /* Inverted fill — the ivory "primary" button of the MVR Shop kit */
   --fill:        #f4f0e9;
   --on-fill:     #14120f;
   /* Barely-there card wash sitting on --bg */
@@ -130,7 +130,7 @@ body {
 /* ══════════════════════════════════════════
    TYPOGRAPHY
    Instrument Serif is *opt-in* via .font-display, never blanket-applied
-   to headings — Meridian sets small labels in Archivo 600 and reserves
+   to headings — MVR Shop sets small labels in Archivo 600 and reserves
    the serif for display sizes (17px and up).
    ══════════════════════════════════════════ */
 .font-display {
@@ -141,7 +141,7 @@ body {
 
 .tabular-nums { font-variant-numeric: tabular-nums; }
 
-/* Uppercase letter-spaced eyebrow label — a Meridian signature */
+/* Uppercase letter-spaced eyebrow label — an MVR Shop signature */
 .eyebrow {
   font-family: var(--font-body), system-ui, sans-serif;
   font-weight: 500;

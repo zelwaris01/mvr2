@@ -5,7 +5,7 @@ import type { VrListing } from "./types";
  *
  * Lifted from nafiejalal.wixsite.com/foodandbooking, where these are published
  * as the company's showcase — hotels, restaurants, exhibitions, showrooms,
- * heritage sites. They are NOT part of Anfa Place: the mall is the two scans in
+ * heritage sites. They are NOT part of Arribat Center: the mall is the two scans in
  * `constants.ts`, and these are other spaces entirely, which is why they live
  * in their own section and open in a new tab rather than joining the
  * directory.
@@ -21,6 +21,10 @@ import type { VrListing } from "./types";
  * model is deleted, not just its thumbnail, so the card could only ever have
  * sent a visitor to an empty page. They were also the only four entries without
  * a thumbnail, which is why every listing below now carries one.
+ *
+ * The Restaurants du Monde trio — Deek Duke, Bonking Hall and Anaheim White
+ * House — was dropped on request. Their scans still resolve; they were simply
+ * cut from the portfolio, so public/vr still holds their three thumbnails.
  */
 export const VR_LISTINGS: VrListing[] = [
   // ── HOSPITALITY ──
@@ -177,35 +181,6 @@ export const VR_LISTINGS: VrListing[] = [
     category: "Patrimoine",
     spaceId: "RBE27na67vF",
     href: "https://my.matterport.com/show?1&lang=fr&m=RBE27na67vF",
-  },
-
-  // ── RESTAURANTS DU MONDE ──
-  {
-    slug: "deek-duke",
-    thumb: "/vr/deek-duke.jpg",
-    title: "Deek Duke",
-    subtitle: "Restaurants du Monde",
-    category: "Restaurants du Monde",
-    spaceId: "TCjD42HTjRo",
-    href: "https://my.matterport.com/show?play=1&lang=en-US&m=TCjD42HTjRo",
-  },
-  {
-    slug: "bonking-hall",
-    thumb: "/vr/bonking-hall.jpg",
-    title: "Bonking Hall",
-    subtitle: "Restaurants du Monde",
-    category: "Restaurants du Monde",
-    spaceId: "UEpDGP5575W",
-    href: "https://my.matterport.com/show?play=1&lang=fr&m=UEpDGP5575W",
-  },
-  {
-    slug: "anaheim-white-house",
-    thumb: "/vr/anaheim-white-house.jpg",
-    title: "Anaheim White House",
-    subtitle: "Restaurants du Monde",
-    category: "Restaurants du Monde",
-    spaceId: "H3MjxnRLTpW",
-    href: "https://my.matterport.com/show?play=1&lang=en-US&m=H3MjxnRLTpW",
   },
 ];
 

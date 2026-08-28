@@ -19,10 +19,10 @@ export function Header() {
         {/* Wordmark — elegant serif */}
         <Link href="/" className="flex items-baseline gap-2.5">
           <span className="font-display text-2xl text-ink tracking-[0.04em] leading-none">
-            Meridian
+            MVR Shop
           </span>
           <span className="hidden sm:inline text-ink-3 text-[10px] uppercase tracking-[0.18em]">
-            Anfa Place
+            Arribat Center
           </span>
         </Link>
 

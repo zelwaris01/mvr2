@@ -20,9 +20,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Smart Mall — Digital Experience",
+  title: "MVR Shop",
   description:
-    "Le répertoire des boutiques d'Anfa Place, et les visites virtuelles signées MVR World.",
+    "Le répertoire des boutiques de l’Arribat Center, et les visites virtuelles signées MVR World.",
 };
 
 export const viewport: Viewport = {

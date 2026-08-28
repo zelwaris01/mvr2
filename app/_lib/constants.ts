@@ -3,7 +3,7 @@ import { STORES } from "./stores-data";
 /**
  * The mall's two scans.
  *
- * Smart Mall is not one multi-storey Matterport model — it is two separate
+ * Arribat Center is not one multi-storey Matterport model — it is two separate
  * spaces, one per level, each with its own sweeps and its own pins. Nine shops
  * plus the carousel are pinned in N0; five more are pinned in N1, and from
  * inside either space the other level does not exist.
