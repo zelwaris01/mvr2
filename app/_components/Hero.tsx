@@ -169,16 +169,26 @@ export function Hero() {
           ))}
         </h1>
 
-        {/* Lifted off ink-2. At 60% ivory this was legible on the dark half of
-            the atrium and nearly gone on the sunlit half; `.on-photo` raises it
-            to 90% and puts a shadow behind it, which is the only thing that
-            holds over an image that moves. */}
+        {/* Four beats, not a sentence — so the words carry and the rules
+            between them do not. The separators inherit `.on-photo`s colour and
+            shadow at 45%: a fixed dim ink would be the same mistake the eyebrow
+            made, invisible on the sunlit half of the atrium. They are decorative
+            punctuation, so they are hidden from the a11y tree and the words are
+            read as the list they are. */}
         <p
           style={step(2)}
-          className="mt-7 md:mt-8 text-[19px] leading-[1.6] on-photo max-w-[44ch] text-pretty"
+          className="mt-7 md:mt-8 text-[19px] leading-[1.6] tracking-[0.02em] on-photo max-w-[44ch] text-pretty"
         >
-          Deux niveaux scannés en 3D, chaque enseigne relevée sur son propre
-          repère. Ouvrez une boutique pour voir sa vitrine telle qu&apos;elle est.
+          {["Explorez", "Découvrez", "Répondez", "Gagnez"].map((word, i) => (
+            <span key={word}>
+              {i > 0 && (
+                <span aria-hidden className="mx-2 opacity-45">
+                  —
+                </span>
+              )}
+              {word}
+            </span>
+          ))}
         </p>
 
         <div style={step(3)} className="mt-8 flex flex-wrap items-center gap-3">
