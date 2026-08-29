@@ -131,13 +131,15 @@ export function Hero() {
       />
 
       {/* ── 3. Type ──
-          flex-1, so it takes whatever the strip below leaves and pins its
-          content to the bottom of that: the headline sits just above the strip
-          at every height, rather than floating at a fixed offset from a bottom
-          edge that has moved. */}
+          Centred in what the strip leaves, not pinned to the bottom of it.
+          Bottom-pinned with 96px of top padding, the block sat low and left a
+          third of the left column as empty black above the headline — dead
+          space on the one side of the frame that has no picture to show. The
+          padding is now only what keeps the type off the header and the strip;
+          the centring does the placing. */}
       <div
         ref={copy}
-        className="hero-type relative flex-1 w-full max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col justify-end pt-24 pb-10 md:pb-14"
+        className="hero-type relative flex-1 w-full max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col justify-center py-10 md:py-12"
       >
         {/* ── The headline ──
             Two voices: the roman line states where you are, the italic gold

@@ -5,9 +5,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/app/_lib/cart";
 
+/**
+ * The three destinations.
+ *
+ * "Visites virtuelles" is an anchor, because that is what it is — the visits
+ * live in a section of the home page, not on a route of their own — but it
+ * lights up on `/visite/...` all the same: while you are inside a visit, the
+ * nav should say which part of the site you are in, and the section the link
+ * scrolls to is that part.
+ */
 const NAV_LINKS = [
-  { href: "/", label: "Accueil" },
-  { href: "/stores", label: "Boutiques" },
+  { href: "/", label: "Accueil", match: (p: string) => p === "/" },
+  { href: "/stores", label: "Boutiques", match: (p: string) => p.startsWith("/stores") },
+  {
+    href: "/#visites",
+    label: "Visites virtuelles",
+    match: (p: string) => p.startsWith("/visite/"),
+  },
 ];
 
 export function Header() {
@@ -22,7 +36,10 @@ export function Header() {
           a screen reader has better ways to know where it is on the page. */}
       <span aria-hidden className="progress" style={{ width: `${progress}%` }} />
 
-      <div className="max-w-6xl mx-auto px-5 md:px-8 h-[74px] flex items-center justify-between">
+      {/* Three columns, so the nav is centred on the header rather than on
+          whatever is left after the wordmark — the two side columns are equal
+          fractions and the nav sits between them at true centre. */}
+      <div className="max-w-6xl mx-auto px-5 md:px-8 h-[74px] grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
         {/* ── Wordmark ──
             The name in letterspaced serif caps, a hairline the exact width of
             the block, and the studio beneath it in the same optical width.
@@ -45,18 +62,22 @@ export function Header() {
           </span>
         </Link>
 
-        {/* Desktop pill nav */}
-        <nav className="hidden md:flex items-center gap-1.5">
+        {/* Desktop pill nav. The active one is a solid brass pill and the
+            rest are bare text — one thing is marked, and marking it is the
+            whole job. Every item carrying an outline was three boxes competing
+            to say which was current. */}
+        <nav className="hidden md:flex items-center justify-center gap-1">
           {NAV_LINKS.map((link) => {
-            const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+            const active = link.match(pathname);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-4 py-2 rounded-full text-[13px] font-medium tracking-wide transition-colors border ${
+                aria-current={active ? "page" : undefined}
+                className={`px-4 py-2 rounded-full text-[13px] font-medium tracking-wide whitespace-nowrap transition-colors ${
                   active
-                    ? "text-brass bg-brass-soft border-brass-line"
-                    : "text-ink-2 border-line hover:text-ink hover:bg-surface-2 hover:border-line-strong"
+                    ? "bg-brass text-on-brass"
+                    : "text-ink-2 hover:text-ink hover:bg-surface-2"
                 }`}
               >
                 {link.label}
@@ -66,7 +87,7 @@ export function Header() {
         </nav>
 
         {/* Right side */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
           {/* Basket. `data-cart-target` is the landing point for the
               fly-to-basket animation — ProductCard looks this up rather than
               being handed a ref through four layers of props. */}

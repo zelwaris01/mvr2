@@ -18,22 +18,31 @@ import { SectionTitle } from "@/app/_components/SectionTitle";
  * labelled by what each level is. LEVEL_LABELS still carries the floors for
  * the /visite route, where the level is the point.
  *
+ * "Food Court" is left in English on purpose. It is the term the thing is
+ * signed with — a hall of counters around shared seating — and it is what
+ * Moroccan malls put on the wall. French has an official equivalent, "aire de
+ * restauration", coined for exactly this and used in Canadian signage; it is
+ * not what anyone says here. "Espace Restauration" was neither: a literal
+ * assembly that reads as a canteen rather than the thing it names.
+ *
+ * Order is deliberate too. The first entry is the one that loads.
+ *
  * Built here, in a server component, so that `spaces.ts` — which knows the
  * scan host and the allowlist — is never reachable from the client bundle.
  * Only the finished addresses cross into MallVisit.
  */
 const MALL_LEVELS = [
   {
+    id: MATTERPORT_SPACES.N1,
+    label: "Food Court",
+    src: embedUrl(MATTERPORT_SPACES.N1),
+    icon: "restauration" as const,
+  },
+  {
     id: MATTERPORT_SPACES.N0,
     label: "Espace Shopping",
     src: embedUrl(MATTERPORT_SPACES.N0),
     icon: "shopping" as const,
-  },
-  {
-    id: MATTERPORT_SPACES.N1,
-    label: "Espace Restauration",
-    src: embedUrl(MATTERPORT_SPACES.N1),
-    icon: "restauration" as const,
   },
 ];
 
