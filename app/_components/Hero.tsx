@@ -81,9 +81,20 @@ export function Hero() {
 
   return (
     <section
-      className="relative min-h-[88vh] md:min-h-[720px] overflow-hidden"
+      className="relative min-h-[78vh] md:min-h-[min(67vw,96vh)] overflow-hidden"
     >
-      {/* ── 1. The photograph ── */}
+      {/* ── 1. The image ──
+          The band's height is the crop. A 3:2 image in a 2:1 box loses a
+          quarter of its height before anything else happens, and the Ken
+          Burns push was taking another 18% on top of that — between them you
+          were seeing about the middle 60%, which cut the top of the arch and
+          the lit floor at once.
+
+          So the band chases the image's own ratio instead of a fixed height:
+          67vw is the height a full-width 3:2 frame wants, capped at 96vh so
+          it can never grow past the screen. On a phone it goes the other way
+          — a tall box against a landscape image crops the sides, not the top,
+          so the portrait height comes down instead of up. */}
       <div ref={plate} className="absolute inset-0 will-change-transform">
         <div className="absolute inset-0 ken-burns">
         <Image

@@ -285,10 +285,15 @@ body {
 
 /* ── Ken Burns ──
    A 32s push-in on the hero plate. Long enough that it reads as depth
-   rather than as an animation, and `alternate` means it never snaps back. */
+   rather than as an animation, and `alternate` means it never snaps back.
+
+   It used to run 1.06 -> 1.18, which is a lot of zoom to spend on an image
+   whose framing is the point: at the far end it was cropping a further 18%
+   off a frame that was already cropped by the band. Now it starts at true
+   scale and pushes 5% — still depth, no longer a second crop. */
 @keyframes ken-burns {
-  from { transform: scale(1.06) translate3d(0, 0, 0); }
-  to   { transform: scale(1.18) translate3d(-1.5%, -1.5%, 0); }
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to   { transform: scale(1.05) translate3d(-1%, -1%, 0); }
 }
 .ken-burns { animation: ken-burns 32s ease-in-out infinite alternate; }
 
@@ -455,7 +460,7 @@ body {
   .marquee-track,
   .cue::after { animation: none !important; }
 
-  .ken-burns { transform: scale(1.08); }
+  .ken-burns { transform: scale(1.02); }
   .text-shimmer { background-position: 50% center; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .lift, .sheen::after { transition: none; }
