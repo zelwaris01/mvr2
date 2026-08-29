@@ -180,7 +180,7 @@ export const VR_LISTINGS: VrListing[] = [
     thumb: "/vr/souk-es-sabbate.jpg",
     title: "Souk Es Sabbate",
     subtitle: "Patrimoine marocain",
-    category: "Patrimoine",
+    category: "Patrimoine Culturel",
     spaceId: "RPJQMpEQBUm",
     href: "https://my.matterport.com/show/?m=RPJQMpEQBUm",
   },
@@ -189,7 +189,7 @@ export const VR_LISTINGS: VrListing[] = [
     thumb: "/vr/mosquee-badr.jpg",
     title: "Mosquée Badr",
     subtitle: "Mosquée virtuelle",
-    category: "Patrimoine",
+    category: "Patrimoine Culturel",
     spaceId: "RBE27na67vF",
     href: "https://my.matterport.com/show/?m=RBE27na67vF",
   },
@@ -237,8 +237,8 @@ export const VR_CARDS: VrCardListing[] = VR_LISTINGS.map(
  *
  * Order is first appearance in VR_LISTINGS, not alphabetical, so the sections
  * arrive in the order the file already groups them in: Hôtellerie, Art & Expo,
- * Showroom, Immobilier, Patrimoine. Derived, so adding a listing to a section
- * above puts it in the right shelf with nothing else to change.
+ * Showroom, Immobilier, Patrimoine Culturel. Derived, so adding a listing to a
+ * section above puts it in the right shelf with nothing else to change.
  */
 export const VR_SHELVES: { category: string; listings: VrCardListing[] }[] =
   VR_CARDS.reduce<{ category: string; listings: VrCardListing[] }[]>(
