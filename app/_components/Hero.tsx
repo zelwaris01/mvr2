@@ -105,7 +105,7 @@ export function Hero() {
         <div className="absolute inset-0 ken-burns">
         <Image
           src={HERO_PHOTO}
-          alt="L'atrium de l'Arribat Center : ses deux niveaux, sa pergola et ses palmiers"
+          alt="Un visiteur casqué en réalité virtuelle, main tendue vers un motif lumineux, devant une porte marocaine en zellige ouverte sur une ville au crépuscule"
           fill
           preload
           className="object-cover object-[50%_38%]"

@@ -42,29 +42,34 @@ export const LEVEL_LABELS = {
 export const TOTAL_STORES = STORES.length;
 
 /**
- * The hero photograph — the Arribat Center atrium.
+ * The hero image — the mall as a virtual visit.
  *
- * The mall itself, at last: both levels, the pergola, the palms and the
- * shopfronts in one wide daylit frame. It replaces a tight crop of the FACES
- * shopfront, which was the closest thing in the library and was never the
- * building — the shop folders are brand logos, campaign banners and pin
- * crops, and `public/vr` is other buildings entirely.
+ * Not a photograph any more. It is an illustration: a visitor in a headset
+ * reaching into a lit pattern, framed by a zellige doorway that opens onto a
+ * city at dusk. Supplied by MVR World, which is what makes it usable here —
+ * the frame it replaced was a documentary shot of the building, and this one
+ * is a picture of what the site actually offers, which is the visit rather
+ * than the architecture.
  *
- * Provenance: "Arribat Center" by Taha ahh, via Wikimedia Commons, released
- * CC0 — public domain, no attribution required and no share-alike to
- * propagate, which is why this one was taken over the two CC BY-SA frames
- * of the same building sitting beside it in the same category.
- *   https://commons.wikimedia.org/wiki/File:Arribat_Center.jpg
+ * It replaces "Arribat Center" by Taha ahh (Wikimedia Commons, CC0). That
+ * licence note goes with the file it described; nothing in the tree still
+ * carries that image.
  *
- * Self-hosted rather than hotlinked, for the same reason the shop
- * photography is: an origin we do not control is an origin that can move,
- * rate-limit or expire. The 8012 x 4508 original was resampled to 2400 wide
- * and re-encoded as progressive mozjpeg q82 — 8.9MB down to 647KB — and its
- * EXIF orientation was baked in and the metadata dropped.
+ * Self-hosted rather than hotlinked, for the same reason the shop photography
+ * is: an origin we do not control is an origin that can move, rate-limit or
+ * expire. The 1536 x 1024 source was flattened onto the page ground — it was
+ * a PNG with an alpha channel and JPEG has none, so a transparent pixel had
+ * to land on something — then re-encoded as progressive mozjpeg q82, 3.8MB
+ * down to 395KB, metadata dropped.
+ *
+ * Note the width. This one is 1536, not the 2400 the old frame carried, so a
+ * wide display upscales it. It was kept at native width because resampling up
+ * adds no detail — but a larger master, if one exists, is a straight
+ * improvement here.
  *
  * To replace it: overwrite `public/arribat/hero.jpg`. Landscape, 2400px wide
- * or more; the Hero crops to `object-cover` and the type occupies the lower
- * third, so keep the interesting part above the middle.
+ * or more; the Hero crops to `object-cover` at `object-[50%_38%]` and the
+ * type occupies the lower third, so keep the subject just above the middle.
  */
 export const HERO_PHOTO = "/arribat/hero.jpg";
 
