@@ -1,12 +1,39 @@
 import Link from "next/link";
 import { VR_SHELVES } from "@/app/_lib/vr-data";
-import { BRANDED_STORES } from "@/app/_lib/constants";
+import { BRANDED_STORES, MATTERPORT_SPACES } from "@/app/_lib/constants";
+import { embedUrl } from "@/app/_lib/spaces";
 import { Hero } from "@/app/_components/Hero";
 import { Marquee } from "@/app/_components/Marquee";
 import { Reveal } from "@/app/_components/Reveal";
+import { MallVisit } from "@/app/_components/MallVisit";
 import { StoreDirectory } from "@/app/_components/StoreDirectory";
 import { VrRow } from "@/app/_components/VrRow";
 import { SectionTitle } from "@/app/_components/SectionTitle";
+
+/**
+ * The mall's two levels, named for what is in them.
+ *
+ * The scans are one per floor, but "rez-de-chaussée" and "premier étage" tell
+ * a visitor where to stand, not what they will find — so the switch is
+ * labelled by what each level is. LEVEL_LABELS still carries the floors for
+ * the /visite route, where the level is the point.
+ *
+ * Built here, in a server component, so that `spaces.ts` — which knows the
+ * scan host and the allowlist — is never reachable from the client bundle.
+ * Only the finished addresses cross into MallVisit.
+ */
+const MALL_LEVELS = [
+  {
+    id: MATTERPORT_SPACES.N0,
+    label: "Espace Shopping",
+    src: embedUrl(MATTERPORT_SPACES.N0),
+  },
+  {
+    id: MATTERPORT_SPACES.N1,
+    label: "Espace Restauration",
+    src: embedUrl(MATTERPORT_SPACES.N1),
+  },
+];
 
 export default function HomePage() {
   return (
@@ -17,6 +44,22 @@ export default function HomePage() {
       <Marquee stores={BRANDED_STORES} />
 
       <div className="max-w-[1440px] mx-auto px-6 md:px-10 pt-20 md:pt-[120px] flex flex-col gap-24 md:gap-[132px]">
+        {/* ── The mall itself, in 3D ──
+            One frame with a switch, in the slot the counter row used to sit
+            in. The two mall scans were only reachable by leaving the page
+            before this — from a shop's deep link, or from the hero button. */}
+        <section className="flex flex-col gap-10 md:gap-14">
+          <Reveal>
+            <SectionTitle eyebrow="Visite 3D">
+              Le mall, niveau par niveau
+            </SectionTitle>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <MallVisit levels={MALL_LEVELS} />
+          </Reveal>
+        </section>
+
         {/* ── Directory ──
             The same filtered grid the directory page renders. It used to be a
             flat list of all fifteen behind a dead "Tout 15" pill and a link
