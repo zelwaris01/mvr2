@@ -92,8 +92,8 @@ export function Hero() {
     ({
       opacity: lit ? 1 : 0,
       transform: lit ? "none" : "translateY(22px)",
-      transition: `opacity .9s var(--ease) ${i === 0 ? 120 : 780 + i * 150}ms,
-                   transform .9s var(--ease) ${i === 0 ? 120 : 780 + i * 150}ms`,
+      transition: `opacity .9s var(--ease) ${780 + i * 150}ms,
+                   transform .9s var(--ease) ${780 + i * 150}ms`,
     }) as React.CSSProperties;
 
   return (
@@ -143,17 +143,6 @@ export function Hero() {
         ref={copy}
         className="hero-type relative max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col justify-end pt-20 md:pt-24 pb-16 md:pb-24"
       >
-        {/* Brass at 11px over a sunlit frame is effectively invisible — the
-            same problem the paragraph had. The rule brightens and the label
-            takes a shadow, which is what makes small type survive a
-            photograph. */}
-        <div style={step(0)} className="flex items-center gap-3.5 mb-6">
-          <span className="h-px w-12 bg-brass" />
-          <span className="eyebrow text-[#e8c98f] [text-shadow:0_1px_14px_rgba(6,5,5,.95)]">
-            Arribat Center · Rabat
-          </span>
-        </div>
-
         {/* ── The headline ──
             Three lines, each rising out of its own clipping box rather than
             fading in as one block. The words arrive from behind an edge, which
