@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { VR_LISTINGS } from "@/app/_lib/vr-data";
 import { MATTERPORT_SPACES, LEVEL_LABELS } from "@/app/_lib/constants";
 import { embedUrl, isKnownSpace } from "@/app/_lib/spaces";
+import { VrFrame } from "@/app/_components/VrFrame";
 
 type Props = {
   params: Promise<{ space: string }>;
@@ -90,16 +91,14 @@ export default async function VisitePage({ params, searchParams }: Props) {
       </div>
 
       {/* ── The visit ──
-          `allow-scripts` and `allow-same-origin` are what a WebGL player
-          needs; `allow-popups` is deliberately absent so the frame cannot
-          open a tab of its own and undo the point of this route. */}
-      <iframe
+          Through VrFrame, like every other embed: it carries the sandbox and
+          the band that covers the player's own logo. Eager here — this route
+          is the visit, so there is nothing to defer it behind. */}
+      <VrFrame
         src={embedUrl(space, { ss, sr })}
         title={title}
-        allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope"
-        sandbox="allow-scripts allow-same-origin allow-forms"
         loading="eager"
-        className="flex-1 w-full border-0 bg-surface-1"
+        className="flex-1 w-full"
       />
     </div>
   );

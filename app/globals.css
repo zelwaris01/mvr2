@@ -283,6 +283,30 @@ body {
    so a reader who turns motion off loses the show, never the content.
    ══════════════════════════════════════════ */
 
+/* ── VR frame mask ──
+   The band that covers the player's logo. It is opaque for the first ~46px,
+   which is what the mark actually occupies, and only then starts to fall
+   away — a gradient that begins fading immediately leaves a white logo
+   perfectly readable through it over a bright sky, which is the frame the
+   food-court scan happens to open on.
+
+   pointer-events: none is load-bearing. Without it this band would swallow
+   every drag that starts in the top of the frame, and the top of the frame is
+   where you grab a scan to look up. */
+.vr-mask {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 112px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 5, 5, .97) 0%,
+    rgba(6, 5, 5, .95) 41%,
+    rgba(6, 5, 5, .62) 66%,
+    rgba(6, 5, 5, 0) 100%
+  );
+}
+
 /* ── Ken Burns ──
    A 32s push-in on the hero plate. Long enough that it reads as depth
    rather than as an animation, and `alternate` means it never snaps back.

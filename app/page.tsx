@@ -27,11 +27,13 @@ const MALL_LEVELS = [
     id: MATTERPORT_SPACES.N0,
     label: "Espace Shopping",
     src: embedUrl(MATTERPORT_SPACES.N0),
+    icon: "shopping" as const,
   },
   {
     id: MATTERPORT_SPACES.N1,
     label: "Espace Restauration",
     src: embedUrl(MATTERPORT_SPACES.N1),
+    icon: "restauration" as const,
   },
 ];
 
