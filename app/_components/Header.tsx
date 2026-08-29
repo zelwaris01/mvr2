@@ -26,20 +26,22 @@ const NAV_LINKS = [
 
 export function Header() {
   const pathname = usePathname();
-  const progress = useScrollProgress();
+  const bar = useRef<HTMLSpanElement>(null);
   const { count, setOpen } = useCart();
   const pop = useCountPop(count);
+
+  useScrollProgress(bar);
 
   return (
     <header className="sticky top-0 z-50 bg-bg/80 backdrop-blur-xl border-b border-line">
       {/* Reading progress. Decorative, so it is hidden from the a11y tree —
           a screen reader has better ways to know where it is on the page. */}
-      <span aria-hidden className="progress" style={{ width: `${progress}%` }} />
+      <span ref={bar} aria-hidden className="progress" />
 
       {/* Three columns, so the nav is centred on the header rather than on
           whatever is left after the wordmark — the two side columns are equal
           fractions and the nav sits between them at true centre. */}
-      <div className="max-w-6xl mx-auto px-5 md:px-8 h-[74px] grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 h-[calc(var(--header-h)-1px)] grid grid-cols-[auto_1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
         {/* ── Wordmark ──
             The name in letterspaced serif caps, a hairline the exact width of
             the block, and the studio beneath it in the same optical width.
@@ -137,23 +139,44 @@ export function Header() {
 }
 
 /**
- * How far down the page the reader is, 0–100.
+ * Drives the reading-progress bar. Writes to the node; returns nothing.
  *
- * Read inside a rAF so a fast scroll coalesces into one measurement per frame
- * instead of one per event, and guarded against a page shorter than the
- * viewport, where the denominator is zero and the bar would otherwise be NaN.
+ * This used to keep the position in React state and hand it back as a width
+ * percentage, and it was why the page juddered on every scroll. Three faults,
+ * all in one hairline:
+ *
+ *   1. setState on every scroll frame re-rendered the whole header each
+ *      frame - and this header is sticky with a backdrop-blur, one of the
+ *      most expensive things a browser can be asked to repaint. That cost
+ *      landed on the scroll itself, so the whole page felt like it stuttered.
+ *
+ *   2. It animated width, which is laid out and painted every frame. A
+ *      transform is composited: the same picture, none of the work.
+ *
+ *   3. Worst of the three, .progress also carried a 120ms width transition.
+ *      A 120ms transition on a value rewritten every 16ms never arrives -
+ *      each frame retargets it mid-flight, so the bar lurched instead of
+ *      tracking. That visible wobble in the gold line was two animation
+ *      systems fighting over one property.
+ *
+ * Now: no state, no transition, no layout. The position is written straight
+ * to the element as a scaleX inside the rAF, which is the rule the hero
+ * parallax already follows and for the same reason. Still one measurement per
+ * frame, and still guarded against a page shorter than the viewport, where
+ * the denominator is zero.
  */
-function useScrollProgress() {
-  const [pct, setPct] = useState(0);
-
+function useScrollProgress(ref: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
     let raf = 0;
 
     const measure = () => {
       raf = 0;
+      const el = ref.current;
+      if (!el) return;
       const doc = document.documentElement;
       const scrollable = doc.scrollHeight - doc.clientHeight;
-      setPct(scrollable > 0 ? (doc.scrollTop / scrollable) * 100 : 0);
+      const ratio = scrollable > 0 ? doc.scrollTop / scrollable : 0;
+      el.style.transform = `scaleX(${ratio})`;
     };
 
     const onScroll = () => {
@@ -168,9 +191,7 @@ function useScrollProgress() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
-
-  return pct;
+  }, [ref]);
 }
 
 /**

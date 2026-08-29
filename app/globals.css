@@ -17,6 +17,16 @@
   --ink-3:       rgba(244,240,233,.4);
   --line:        rgba(244,240,233,.12);
   --line-strong: rgba(244,240,233,.22);
+  /* The header's own height, including its bottom hairline. Named here
+     because two files have to agree on it: the header sets it, and the visit
+     route subtracts it to fill exactly the rest of the viewport. They did not
+     agree - the route subtracted 4rem from a 75px header - and those 11px of
+     overflow were enough to make the page scrollable inside a full-screen
+     visit. The player then scrolled itself into view, the page scrolled back,
+     and with scroll-behavior: smooth each nudge became an animated bounce:
+     the visit juddered up and down and never stopped. */
+  --header-h:    75px;
+
   --brass:       #b08d57;
   --brass-soft:  rgba(176,141,87,.14);
   --brass-line:  rgba(176,141,87,.45);
@@ -470,9 +480,16 @@ body {
 .progress {
   position: absolute;
   left: 0; bottom: -1px;
+  width: 100%;
   height: 1.5px;
   background: linear-gradient(90deg, var(--brass), #f0dcb4);
-  transition: width .12s linear;
+
+  /* Scaled, never sized - and deliberately with no transition. The value is
+     rewritten every frame, so a transition would spend its whole life chasing
+     a target that has already moved. See useScrollProgress. */
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
 }
 
 /* ── Motion off ──

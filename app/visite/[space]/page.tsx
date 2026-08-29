@@ -75,8 +75,14 @@ export default async function VisitePage({ params, searchParams }: Props) {
 
   return (
     // Sized against the header the layout already puts above it, so the frame
-    // fills what is left of the viewport instead of pushing a scrollbar.
-    <div className="flex flex-col h-[calc(100dvh-4rem)]">
+    // fills exactly what is left of the viewport.
+    //
+    // This subtracted a hardcoded 4rem while the header measured 75px, and
+    // those 11px were the whole bug: the page could scroll inside a
+    // full-screen visit, the player scrolled itself into view, the page came
+    // back, and scroll-behavior: smooth turned every nudge into an animated
+    // bounce that never settled.
+    <div className="flex flex-col h-[calc(100dvh-var(--header-h))]">
       {/* ── Chrome ── */}
       <div className="flex items-center justify-between gap-4 px-5 md:px-[34px] py-3.5 border-b border-line bg-bg">
         <div className="flex flex-col gap-1.5 min-w-0">
