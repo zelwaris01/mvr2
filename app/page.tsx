@@ -58,7 +58,7 @@ export default function HomePage() {
             One frame with a switch, in the slot the counter row used to sit
             in. The two mall scans were only reachable by leaving the page
             before this — from a shop's deep link, or from the hero button. */}
-        <section className="flex flex-col gap-10 md:gap-14">
+        <section id="visite-mall" className="flex flex-col gap-10 md:gap-14 scroll-mt-28">
           <Reveal>
             <SectionTitle eyebrow="Visite 3D">
               Le mall, niveau par niveau

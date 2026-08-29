@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/app/_lib/cart";
+import { scrollToHash } from "@/app/_lib/hash-scroll";
 
 /**
  * The three destinations.
@@ -87,6 +88,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
+                  onClick={(e) => scrollToHash(e, link.href, pathname)}
                   className={`px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide whitespace-nowrap transition-colors ${
                     active
                       ? "bg-brass text-on-brass"
