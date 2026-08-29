@@ -22,9 +22,16 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "MVR Shop",
+  /* The full name is "MVR Shop Arribat Center", signed "by MVR World" — the
+     same lockup the header and the footer carry. Declared as a template so a
+     child segment only has to name itself: the mall is appended for it, and
+     no page re-types the suffix. */
+  title: {
+    default: "MVR Shop Arribat Center — by MVR World",
+    template: "%s — MVR Shop Arribat Center",
+  },
   description:
-    "Le répertoire des boutiques de l’Arribat Center, et les visites virtuelles signées MVR World.",
+    "MVR Shop Arribat Center, par MVR World : le répertoire des boutiques de l’Arribat Center et leurs visites virtuelles.",
 };
 
 export const viewport: Viewport = {

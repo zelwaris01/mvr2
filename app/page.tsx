@@ -85,10 +85,13 @@ export default function HomePage() {
         <footer className="flex flex-wrap items-center justify-between gap-6 pt-14 pb-20 border-t border-line">
           <div className="flex flex-col gap-2">
             <span className="font-display text-2xl leading-none text-ink tracking-[0.04em]">
-              MVR Shop
+              MVR Shop Arribat Center
+            </span>
+            <span className="text-[10.5px] uppercase tracking-[0.3em] text-ink-3 leading-none">
+              by MVR World
             </span>
             <span className="text-[13px] text-ink-3 leading-none">
-              Arribat Center · Rabat — ouvert tous les jours 10:00 — 22:00
+              Rabat — ouvert tous les jours 10:00 — 22:00
             </span>
           </div>
           <nav className="flex gap-6 text-[13px] font-medium uppercase tracking-[0.1em] text-ink-3">
