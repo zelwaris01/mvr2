@@ -1,14 +1,8 @@
 import Link from "next/link";
-import { VR_CARDS, VR_SHELVES } from "@/app/_lib/vr-data";
-import {
-  BRANDED_STORES,
-  TOTAL_LEVELS,
-  TOTAL_PHOTOS,
-  TOTAL_STORES,
-} from "@/app/_lib/constants";
+import { VR_SHELVES } from "@/app/_lib/vr-data";
+import { BRANDED_STORES } from "@/app/_lib/constants";
 import { Hero } from "@/app/_components/Hero";
 import { Marquee } from "@/app/_components/Marquee";
-import { StatBand } from "@/app/_components/StatBand";
 import { Reveal } from "@/app/_components/Reveal";
 import { StoreDirectory } from "@/app/_components/StoreDirectory";
 import { VrRow } from "@/app/_components/VrRow";
@@ -23,18 +17,6 @@ export default function HomePage() {
       <Marquee stores={BRANDED_STORES} />
 
       <div className="max-w-[1440px] mx-auto px-6 md:px-10 pt-20 md:pt-[120px] flex flex-col gap-24 md:gap-[132px]">
-        {/* ── The count ── */}
-        <Reveal>
-          <StatBand
-            stats={[
-              { value: TOTAL_STORES, label: "Enseignes & espaces" },
-              { value: TOTAL_LEVELS, label: "Niveaux scannés" },
-              { value: TOTAL_PHOTOS, label: "Photographies" },
-              { value: VR_CARDS.length, label: "Visites virtuelles" },
-            ]}
-          />
-        </Reveal>
-
         {/* ── Directory ──
             The same filtered grid the directory page renders. It used to be a
             flat list of all fifteen behind a dead "Tout 15" pill and a link
