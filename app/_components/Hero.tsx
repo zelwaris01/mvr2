@@ -8,23 +8,29 @@ import { HERO_PHOTO, MATTERPORT_SPACES } from "@/app/_lib/constants";
 /**
  * The atrium.
  *
- * Three layers now, back to front: the image on a 32s Ken Burns push, two
- * very faint brass auroras, and the type.
+ * A split, not an overlay. The type holds the left of the frame on near-solid
+ * ground and the image holds the right, with one horizontal blend carrying you
+ * between them. That settles an argument this component kept having with
+ * itself: a scrim spread evenly over the whole image made the type merely
+ * legible and the picture merely dull, everywhere at once. Concentrated on one
+ * side, the same ink buys a headline you can actually read *and* a right half
+ * at full colour.
  *
- * It used to be six. Film grain, ivory light shafts and a pointer-tracked
- * spotlight all went, and they went for one reason: every one of them was
- * white. Laid over a dark blue frame, white at any opacity does not read as
- * texture, it reads as haze — it lifts the blacks and pulls the saturation
- * straight out of the blues that are the reason this image was chosen. There
- * is nothing to tune there; a milky veil at 4% is still a milky veil. The
- * effects were dialled in over a flat daylit photograph that needed the help.
- * This image does not.
+ * Three layers, back to front: the image on a 32s Ken Burns push, two very
+ * faint brass auroras, and the type. It used to be six — film grain, ivory
+ * light shafts and a pointer-tracked spotlight are gone, and they went for one
+ * reason: every one of them was white, and white over a dark blue frame does
+ * not read as texture, it reads as haze.
  *
  * A client component for the scroll parallax and the entrance stagger, the
  * latter driven from state rather than a CSS delay so the copy is never
  * invisible if hydration is slow — it starts hidden only *after* React takes
  * over.
  */
+
+/** The four beats, as the strip reads them out. */
+const BEATS = ["Explorez", "Découvrez", "Répondez", "Gagnez"];
+
 export function Hero() {
   const plate = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
@@ -81,79 +87,72 @@ export function Hero() {
     }) as React.CSSProperties;
 
   return (
-    <section
-      className="relative min-h-[78vh] md:min-h-[min(67vw,96vh)] overflow-hidden"
-    >
+    <section className="relative flex flex-col min-h-[86vh] md:min-h-[min(62vw,92vh)] overflow-hidden bg-bg">
       {/* ── 1. The image ──
           The band's height is the crop. A 3:2 image in a 2:1 box loses a
-          quarter of its height before anything else happens, and the Ken
-          Burns push was taking another 18% on top of that — between them you
-          were seeing about the middle 60%, which cut the top of the arch and
-          the lit floor at once.
-
-          So the band chases the image's own ratio instead of a fixed height:
-          67vw is the height a full-width 3:2 frame wants, capped at 96vh so
-          it can never grow past the screen. On a phone it goes the other way
-          — a tall box against a landscape image crops the sides, not the top,
-          so the portrait height comes down instead of up. */}
+          quarter of its height before anything else happens, so the band
+          chases the image's own ratio rather than a fixed height: 62vw is near
+          what a full-width 3:2 frame wants, capped at 92vh so it can never
+          grow past the screen. On a phone it goes the other way — a tall box
+          against a landscape image crops the sides, not the top, so the
+          portrait height comes down instead of up. */}
       <div ref={plate} className="absolute inset-0 will-change-transform">
         <div className="absolute inset-0 ken-burns">
-        <Image
-          src={HERO_PHOTO}
-          alt="Un visiteur casqué en réalité virtuelle, main tendue vers un motif lumineux, devant une porte marocaine en zellige ouverte sur une ville au crépuscule"
-          fill
-          preload
-          className="object-cover object-[50%_38%]"
-          sizes="100vw"
-        />
+          <Image
+            src={HERO_PHOTO}
+            alt="Un visiteur casqué en réalité virtuelle, main tendue vers un motif lumineux, devant une porte marocaine en zellige ouverte sur une ville au crépuscule"
+            fill
+            preload
+            className="object-cover object-[50%_38%]"
+            sizes="100vw"
+          />
         </div>
       </div>
 
-      {/* ── 2-5. Light and texture ──
-          Tuned light, and re-tuned for the image underneath it. The values
-          here were set against a bright daylit atrium, where the job was to
-          take the glare off. This frame is the opposite: it arrives already
-          dark, and its blues and zellige reds are the reason it was chosen,
-          so every scrim that was doing useful work on the photograph was
-          just draining colour out of this one. The flat scrim is now a
-          whisper — legibility is left to the two gradients that sit under
-          the type, and everywhere else the picture is allowed to be the
-          picture. */}
-      <div className="absolute inset-0 bg-[rgba(6,5,5,.08)]" />
       <div className="aurora" />
 
-      {/* Copy ground. Over the aurora, not under it, so the headline's
-          contrast does not change as that drifts past. Left-side only,
-          because the type is left-aligned and the right half of the frame —
-          the doorway, the lit city behind it — should stay bright. */}
-      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(100deg,rgba(6,5,5,.62)_0%,rgba(6,5,5,.44)_26%,rgba(6,5,5,.16)_52%,transparent_72%)]" />
+      {/* ── 2. The blend ──
+          Two of them, because the split only exists on a wide screen. Above md
+          the type sits beside the image and the ink runs left to right: solid
+          under the headline, gone by 71%, and everything past that is the
+          picture at full strength — which is the entire point of concentrating
+          it rather than spreading it.
 
-      {/* Vignette — pulls the eye to the middle without dimming the frame. */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(120%_95%_at_50%_34%,transparent_50%,rgba(6,5,5,.32))]" />
+          Below md there is no beside. The type sits on top of the image, so
+          the ink runs bottom to top instead and the frame keeps its colour in
+          the upper half, where nothing is written. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none md:hidden bg-[linear-gradient(0deg,rgba(11,10,9,.96)_0%,rgba(11,10,9,.9)_34%,rgba(11,10,9,.5)_58%,rgba(11,10,9,.12)_78%,transparent_100%)]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none hidden md:block bg-[linear-gradient(90deg,rgba(11,10,9,.99)_0%,rgba(11,10,9,.97)_22%,rgba(11,10,9,.86)_36%,rgba(11,10,9,.46)_49%,rgba(11,10,9,.12)_61%,transparent_71%)]"
+      />
 
-      {/* The foot. Still the layer that makes the type readable, but it was
-          opaque black at the bottom edge — it ate the lit floor pattern
-          entirely. Shallower and lighter: enough shadow to sit type on, not
-          enough to erase what is under it. */}
-      <div className="absolute inset-x-0 bottom-0 h-[56%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.74)] via-[rgba(6,5,5,.32)] to-transparent" />
-
-      {/* ── 6. Type ── */}
+      {/* ── 3. Type ──
+          flex-1, so it takes whatever the strip below leaves and pins its
+          content to the bottom of that: the headline sits just above the strip
+          at every height, rather than floating at a fixed offset from a bottom
+          edge that has moved. */}
       <div
         ref={copy}
-        className="hero-type relative max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col justify-end pt-20 md:pt-24 pb-16 md:pb-24"
+        className="hero-type relative flex-1 w-full max-w-[1440px] mx-auto px-6 md:px-10 flex flex-col justify-end pt-24 pb-10 md:pb-14"
       >
         {/* ── The headline ──
-            Three lines, each rising out of its own clipping box rather than
-            fading in as one block. The words arrive from behind an edge, which
-            reads as physical instead of as a transition — and it is the single
-            move that makes a hero feel authored. `lit` gates it so the
-            animation starts when React takes over, never before. */}
-        <h1 className="font-display text-ink text-[56px] leading-[.94] sm:text-[62px] md:text-[88px] lg:text-[104px] tracking-[-.015em] max-w-[15ch] drop-shadow-[0_2px_30px_rgba(6,5,5,.6)]">
-          {/* Two slots, one phrase: "B Clic Hanta Fl Boutique" is 24
-              characters and the measure is 15ch, so as a single entry it would
-              wrap *inside* one .line-clip — and that box is overflow:hidden,
-              which would shear the second visual line and rise both as one
-              block. Split at the natural break, it keeps a line per box. */}
+            Two voices: the roman line states where you are, the italic gold
+            lines are the promise. Each rises out of its own clipping box
+            rather than fading in as one block — the words arrive from behind
+            an edge, which reads as physical instead of as a transition. `lit`
+            gates it so the animation starts when React takes over, never
+            before.
+
+            "B Clic Hanta Fl Boutique" is 24 characters against a measure of
+            about 15, and every entry is its own overflow:hidden box — as one
+            entry it would wrap inside that box, shearing the second visual
+            line and rising both as one block. Split at the natural break, it
+            stays one line per box. */}
+        <h1 className="font-display text-ink text-[46px] leading-[.98] sm:text-[56px] md:text-[68px] lg:text-[82px] tracking-[-.015em] max-w-[13ch] md:max-w-[15ch] drop-shadow-[0_2px_30px_rgba(6,5,5,.6)]">
           {["Explorez le mall", "B Clic Hanta", "Fl Boutique"].map((line, i) => (
             <span key={line + i} className="line-clip">
               {lit && (
@@ -168,57 +167,60 @@ export function Hero() {
           ))}
         </h1>
 
-        {/* Four beats, not a sentence — so the words carry and the rules
-            between them do not. The separators inherit `.on-photo`s colour and
-            shadow at 45%: a fixed dim ink would be the same mistake the eyebrow
-            made, invisible on the sunlit half of the atrium. They are decorative
-            punctuation, so they are hidden from the a11y tree and the words are
-            read as the list they are. */}
-        <p
-          style={step(2)}
-          className="mt-7 md:mt-8 text-[19px] leading-[1.6] tracking-[0.02em] on-photo max-w-[44ch] text-pretty"
-        >
-          {["Explorez", "Découvrez", "Répondez", "Gagnez"].map((word, i) => (
-            <span key={word}>
-              {i > 0 && (
-                <span aria-hidden className="mx-2 opacity-45">
-                  —
-                </span>
-              )}
-              {/* Alternating ivory and gold, so the four beats read as two
-                  pairs rather than one grey run.
-
-                  The gold is #e8c98f, not the brass token. --brass is #b08d57,
-                  which is mixed for ink on the page ground; over a photograph
-                  it goes muddy at this size, and this line sits on the image.
-                  The lighter tint is the one that survives there. Colour is
-                  the only thing that changes — the shadow comes down from
-                  .on-photo on the paragraph and carries either way. */}
-              <span className={i % 2 ? "text-[#e8c98f]" : undefined}>
-                {word}
-              </span>
-            </span>
-          ))}
-        </p>
-
-        {/* The button names the mall's own visit, so it has to go to the
-            mall's own visit. It used to jump to #visites, and that section is
-            the MVR World portfolio — hotels, riads, showrooms — whose own copy
-            says in as many words that those spaces are not part of Arribat
-            Center. Under this label that link would have been wrong.
-
-            N0 is the ground floor, the level the carousel is pinned in, and
-            the id comes from the space table rather than being typed here:
-            both ids changed once already when the MVR World account moved. */}
-        <div style={step(3)} className="mt-8 flex flex-wrap items-center gap-3">
-          <Link href={`/visite/${MATTERPORT_SPACES.N0}`} className="btn btn-ghost">
+        {/* Solid brass, and the only button here. It was a ghost standing
+            alone, which is the one thing a secondary style cannot do — with
+            nothing beside it to be secondary to, it just read as a weak
+            primary. btn-brass rather than btn-fill: --fill is ivory, and an
+            ivory button on this frame is the same white-on-blue problem the
+            scrim layers had. */}
+        <div style={step(2)} className="mt-9 md:mt-10 flex flex-wrap items-center gap-3">
+          <Link
+            href={`/visite/${MATTERPORT_SPACES.N0}`}
+            className="btn btn-brass group/cta"
+          >
             Voir la visite virtuelle du mall
+            <span
+              aria-hidden
+              className="inline-block transition-transform duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover/cta:translate-x-1"
+            >
+              →
+            </span>
           </Link>
         </div>
+      </div>
 
-        <div style={step(4)} className="hidden md:flex justify-center mt-10">
-          <span className="cue" aria-hidden />
-        </div>
+      {/* ── 4. The strip ──
+          The same four beats, numbered and ruled into cells. They were an
+          inline run of words with dashes between them, which asked the reader
+          to take them as a sequence on the strength of three em-dashes.
+          Numbered cells say it outright — and a foot to the frame is what
+          stops the hero dissolving into the ribbon below it.
+
+          Two by two on a phone: four cells across a 390px screen leaves each
+          about 90px, which is narrower than "Découvrez" wants to be. */}
+      <div
+        style={step(3)}
+        className="relative border-t border-[rgba(244,240,233,.14)] bg-[rgba(6,5,5,.82)] backdrop-blur-md"
+      >
+        <ol className="w-full max-w-[1440px] mx-auto px-6 md:px-10 grid grid-cols-2 md:grid-cols-4">
+          {BEATS.map((beat, i) => (
+            <li
+              key={beat}
+              className={`py-4 md:py-5 md:pr-6 flex flex-col gap-2 border-[rgba(244,240,233,.14)] ${
+                i % 2 === 1 ? "pl-5 border-l md:pl-6" : "md:pl-6 md:border-l"
+              } ${i < 2 ? "border-b md:border-b-0" : ""} ${
+                i === 0 ? "md:pl-0 md:border-l-0" : ""
+              }`}
+            >
+              <span className="text-[10px] tracking-[0.22em] text-brass tabular-nums leading-none">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="text-[14px] md:text-[15px] text-ink leading-none">
+                {beat}
+              </span>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
