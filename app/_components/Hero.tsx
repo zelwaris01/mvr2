@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { HERO_PHOTO } from "@/app/_lib/constants";
 
@@ -192,9 +191,6 @@ export function Hero() {
         </p>
 
         <div style={step(3)} className="mt-8 flex flex-wrap items-center gap-3">
-          <Link href="/stores" className="btn btn-fill">
-            Voir les boutiques
-          </Link>
           <a href="#visites" className="btn btn-ghost">
             Les visites virtuelles
           </a>
