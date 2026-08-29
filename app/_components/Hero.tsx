@@ -185,7 +185,18 @@ export function Hero() {
                   —
                 </span>
               )}
-              {word}
+              {/* Alternating ivory and gold, so the four beats read as two
+                  pairs rather than one grey run.
+
+                  The gold is #e8c98f, not the brass token. --brass is #b08d57,
+                  which is mixed for ink on the page ground; over a photograph
+                  it goes muddy at this size, and this line sits on the image.
+                  The lighter tint is the one that survives there. Colour is
+                  the only thing that changes — the shadow comes down from
+                  .on-photo on the paragraph and carries either way. */}
+              <span className={i % 2 ? "text-[#e8c98f]" : undefined}>
+                {word}
+              </span>
             </span>
           ))}
         </p>
