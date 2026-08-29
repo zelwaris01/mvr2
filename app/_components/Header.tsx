@@ -24,25 +24,23 @@ export function Header() {
 
       <div className="max-w-6xl mx-auto px-5 md:px-8 h-[74px] flex items-center justify-between">
         {/* ── Wordmark ──
-            The full name is MVR SHOP ARRIBAT CENTER, and the studio signs it:
-            by MVR World. Three parts, not three unrelated sizes — the name
-            reads as one block, "MVR SHOP" in letterspaced serif caps over the
-            mall in small caps at the same optical width, then a hairline the
-            exact width of that block, then the signature beneath the rule.
-            The rule is what separates the mall from the house that scanned
-            it; everything above it is the name. */}
-        <Link href="/" className="group flex flex-col gap-1 leading-none">
-          <span className="font-display text-[21px] sm:text-[23px] text-ink tracking-[0.16em] leading-none">
+            The name in letterspaced serif caps, a hairline the exact width of
+            the block, and the studio beneath it in the same optical width.
+            Stacked and ruled, so the two lines belong to each other.
+
+            The line under the rule used to name the mall. It names MVR World
+            instead: the building is stated everywhere on the page already —
+            the hero, the footer, the directory — and a wordmark that repeats
+            it says nothing, where the signature says who made this. */}
+        <Link href="/" className="group flex flex-col gap-[5px] leading-none">
+          <span className="font-display text-[23px] text-ink tracking-[0.16em] leading-none">
             MVR SHOP
-          </span>
-          <span className="text-[10px] sm:text-[10.5px] uppercase tracking-[0.3em] text-ink-2 leading-none group-hover:text-ink transition-colors">
-            Arribat Center
           </span>
           <span
             aria-hidden
             className="h-px w-full bg-line-strong group-hover:bg-brass transition-colors"
           />
-          <span className="text-[8.5px] sm:text-[9px] uppercase tracking-[0.34em] text-ink-3 leading-none group-hover:text-brass transition-colors">
+          <span className="text-[9.5px] uppercase tracking-[0.34em] text-ink-3 leading-none group-hover:text-brass transition-colors">
             by MVR World
           </span>
         </Link>

@@ -24,18 +24,11 @@ type Props = {
  * empty frame.
  */
 
-/**
- * What this space is called, for the header and the tab title.
- *
- * `mall` marks the two levels of Arribat Center itself, as opposed to a
- * listing from the portfolio. The tab title needs it: the site is called MVR
- * Shop Arribat Center, so a mall level titled "Arribat Center" would name the
- * building twice once the layout template appends the suffix.
- */
+/** What this space is called, for the header and the tab title. */
 function describe(space: string) {
   const listing = VR_LISTINGS.find((l) => l.spaceId === space);
   if (listing) {
-    return { title: listing.title, subtitle: listing.subtitle, mall: false };
+    return { title: listing.title, subtitle: listing.subtitle };
   }
 
   // Not in the portfolio, so it is one of the two mall levels.
@@ -44,19 +37,18 @@ function describe(space: string) {
   >).find((k) => MATTERPORT_SPACES[k] === space);
 
   return level
-    ? { title: "Arribat Center", subtitle: LEVEL_LABELS[level], mall: true }
-    : { title: "Visite", subtitle: "", mall: false };
+    ? { title: "Arribat Center", subtitle: LEVEL_LABELS[level] }
+    : { title: "Visite", subtitle: "" };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { space } = await params;
   if (!isKnownSpace(space)) return { title: "Visite introuvable" };
 
-  const { title, subtitle, mall } = describe(space);
+  const { title, subtitle } = describe(space);
   return {
-    // The root layout appends "— MVR Shop Arribat Center", so a level of the
-    // mall names only the level.
-    title: mall && subtitle ? subtitle : title,
+    // The root layout appends "— MVR Shop".
+    title,
     description: subtitle,
   };
 }
