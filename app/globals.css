@@ -197,6 +197,18 @@ body {
 .btn-brass { background: var(--brass); color: var(--on-brass); }
 .btn-brass:hover { background: var(--fill); color: var(--on-fill); }
 
+/* Accent — brass outline on nothing.
+   Squared off rather than the 999px every other button carries: a capsule
+   that size reads as a lozenge, and against a photograph an unfilled one
+   needs a corner to look deliberate. */
+.btn-brass-line {
+  border: 1px solid var(--brass);
+  color: var(--brass);
+  background: transparent;
+  border-radius: 8px;
+}
+.btn-brass-line:hover { background: var(--brass-soft); border-color: var(--brass); }
+
 /* Filter / segment pill */
 .pill {
   display: inline-flex;
@@ -318,6 +330,30 @@ body {
     rgba(6, 5, 5, .55) 74%,
     rgba(6, 5, 5, 0) 100%
   );
+}
+
+/* ── Zellige ground ──
+   The dark half of the hero, given something to be.
+
+   Two diagonal rules crossing at 45 degrees on a 58px pitch: the diamond
+   lattice a zellige panel is set out on before any tile is cut. Drawn in
+   brass at 7%, which is under the threshold where you would call it a
+   pattern - you notice the surface is not flat and you do not notice why.
+   That restraint is the point. A legible geometric print behind a serif
+   headline is two things competing, and the picture next to it is already
+   carrying real zellige at full strength.
+
+   Gradients rather than an image: it is four lines of CSS against a network
+   request, it is resolution-free, and it costs nothing to tune.
+
+   The mask is what keeps it to the dark side. It fades out before the image
+   begins, so the lattice never crawls over the photograph. */
+.zellige {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(176,141,87,.07) 0 1px, transparent 1px 58px),
+    repeating-linear-gradient(-45deg, rgba(176,141,87,.07) 0 1px, transparent 1px 58px);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 26%, transparent 54%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 26%, transparent 54%);
 }
 
 /* ── Ken Burns ──

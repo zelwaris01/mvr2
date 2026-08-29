@@ -73,28 +73,31 @@ export function Header() {
           </span>
         </Link>
 
-        {/* Desktop pill nav. The active one is a solid brass pill and the
-            rest are bare text — one thing is marked, and marking it is the
-            whole job. Every item carrying an outline was three boxes competing
-            to say which was current. */}
-        <nav className="hidden md:flex items-center justify-center gap-1">
-          {NAV_LINKS.map((link) => {
-            const active = link.match(pathname);
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={active ? "page" : undefined}
-                className={`px-4 py-2 rounded-full text-[13px] font-medium tracking-wide whitespace-nowrap transition-colors ${
-                  active
-                    ? "bg-brass text-on-brass"
-                    : "text-ink-2 hover:text-ink hover:bg-surface-2"
-                }`}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+        {/* Desktop nav. One capsule holding all three, with the current page
+            as a filled pill inside it — the track says these are the same kind
+            of thing and one of them is where you are. Before, the items floated
+            free and only the active one had a shape, which read as a stray
+            button rather than a selection. */}
+        <nav className="hidden md:flex items-center justify-center">
+          <div className="flex items-center gap-1 p-1 rounded-full border border-line bg-surface-2/70 backdrop-blur-md">
+            {NAV_LINKS.map((link) => {
+              const active = link.match(pathname);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`px-4 py-1.5 rounded-full text-[13px] font-medium tracking-wide whitespace-nowrap transition-colors ${
+                    active
+                      ? "bg-brass text-on-brass"
+                      : "text-ink-2 hover:text-ink"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </div>
         </nav>
 
         {/* Right side */}

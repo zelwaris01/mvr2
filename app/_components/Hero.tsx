@@ -148,6 +148,15 @@ export function Hero() {
         className="absolute inset-0 pointer-events-none hidden md:block bg-[linear-gradient(90deg,rgba(11,10,9,.99)_0%,rgba(11,10,9,.97)_22%,rgba(11,10,9,.86)_36%,rgba(11,10,9,.46)_49%,rgba(11,10,9,.12)_61%,transparent_71%)]"
       />
 
+      {/* ── 2b. The ground ──
+          Painted over the blend, not under it: the blend is near-opaque on
+          the left, so a lattice beneath it would be ink on ink. Its own mask
+          stops it before the picture starts. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 pointer-events-none hidden md:block zellige"
+      />
+
       {/* ── 3. Type ──
           Centred in what the strip leaves, not pinned to the bottom of it.
           Bottom-pinned with 96px of top padding, the block sat low and left a
@@ -187,16 +196,14 @@ export function Hero() {
           ))}
         </h1>
 
-        {/* Solid brass, and the only button here. It was a ghost standing
-            alone, which is the one thing a secondary style cannot do — with
-            nothing beside it to be secondary to, it just read as a weak
-            primary. btn-brass rather than btn-fill: --fill is ivory, and an
-            ivory button on this frame is the same white-on-blue problem the
-            scrim layers had. */}
+        {/* Brass on nothing: gold rule, gold type, no fill, and a corner
+            radius instead of the full capsule. Filled, it was a slab of gold
+            sitting on the picture; outlined, the image reads through it and
+            the button still carries the one accent this kit has. */}
         <div style={step(2)} className="mt-9 md:mt-10 flex flex-wrap items-center gap-3">
           <Link
             href={`/visite/${MATTERPORT_SPACES.N0}`}
-            className="btn btn-brass group/cta"
+            className="btn btn-brass-line group/cta"
           >
             Voir la visite virtuelle du mall
             <span
