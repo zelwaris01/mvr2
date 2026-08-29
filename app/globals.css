@@ -320,7 +320,7 @@ body {
    scale and pushes 5% — still depth, no longer a second crop. */
 @keyframes ken-burns {
   from { transform: scale(1) translate3d(0, 0, 0); }
-  to   { transform: scale(1.05) translate3d(-1%, -1%, 0); }
+  to   { transform: scale(1.03) translate3d(-.6%, -.6%, 0); }
 }
 .ken-burns { animation: ken-burns 32s ease-in-out infinite alternate; }
 

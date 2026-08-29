@@ -87,16 +87,34 @@ export function Hero() {
     }) as React.CSSProperties;
 
   return (
-    <section className="relative flex flex-col min-h-[86vh] md:min-h-[min(62vw,92vh)] overflow-hidden bg-bg">
+    <section className="relative flex flex-col min-h-[86vh] md:min-h-[min(52vw,88vh)] overflow-hidden bg-bg">
       {/* ── 1. The image ──
-          The band's height is the crop. A 3:2 image in a 2:1 box loses a
-          quarter of its height before anything else happens, so the band
-          chases the image's own ratio rather than a fixed height: 62vw is near
-          what a full-width 3:2 frame wants, capped at 92vh so it can never
-          grow past the screen. On a phone it goes the other way — a tall box
-          against a landscape image crops the sides, not the top, so the
-          portrait height comes down instead of up. */}
-      <div ref={plate} className="absolute inset-0 will-change-transform">
+          Above md the plate is not the section. It is pinned to the right
+          edge, given the section's full height, and shaped 3:2 — the image's
+          own ratio — so its width follows from its height. object-cover in a
+          box that already matches the source crops nothing, and the picture
+          is finally whole.
+
+          That is the fix for a hero that felt zoomed. Stretched across the
+          full width, the plate was whatever ratio the viewport happened to
+          be: on a 1920x724 laptop that is 2.65:1 against a 1.5:1 image, and
+          cover answered by throwing away 43% of its height. No object-position
+          rescues that — the box was simply the wrong shape. Chasing the ratio
+          with the band's height could not work either, because a full-width
+          3:2 frame at 1920 wants to be 1280px tall and no hero may be.
+
+          What is left of the section to the left of the plate is page ground,
+          which is exactly the split this hero wants: type on ink, image whole.
+          On a narrow laptop the plate grows wider than the space and runs off
+          the left edge under the blend, which is the right thing to lose.
+
+          Below md there is no split — the plate fills the section and the
+          sides crop, since a portrait box against a landscape image has to
+          give up something. */}
+      <div
+        ref={plate}
+        className="absolute inset-0 md:left-auto md:right-0 md:w-auto md:aspect-[3/2] will-change-transform"
+      >
         <div className="absolute inset-0 ken-burns">
           <Image
             src={HERO_PHOTO}
@@ -104,7 +122,7 @@ export function Hero() {
             fill
             preload
             className="object-cover object-[50%_38%]"
-            sizes="100vw"
+            sizes="(max-width: 768px) 100vw, 62vw"
           />
         </div>
       </div>
