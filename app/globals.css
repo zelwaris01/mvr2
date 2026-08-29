@@ -292,7 +292,7 @@ body {
   position: absolute;
   inset: -50%;
   pointer-events: none;
-  opacity: .16;
+  opacity: .1;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
   animation: grain-drift 5s steps(5) infinite;
 }
@@ -315,8 +315,11 @@ body {
 .ken-burns { animation: ken-burns 32s ease-in-out infinite alternate; }
 
 /* ── Aurora ──
-   Two brass blobs on opposing drifts. This is the light in the room: it
-   gives the flat photograph a moving warm source it does not itself have. */
+   Two brass blobs on opposing drifts. This was the light in the room, back
+   when the hero was a flat photograph with no source of its own. The image
+   underneath now brings its own light, and a warm wash at the old strength
+   only greyed out its blues — so these are held down to a drift you feel
+   rather than a cast you see. */
 @keyframes aurora-a {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50%      { transform: translate3d(6%, -4%, 0) scale(1.18); }
@@ -337,12 +340,12 @@ body {
 }
 .aurora::before {
   left: 4%; top: -18%;
-  background: radial-gradient(circle, rgba(176,141,87,.5), transparent 66%);
+  background: radial-gradient(circle, rgba(176,141,87,.22), transparent 66%);
   animation: aurora-a 19s ease-in-out infinite;
 }
 .aurora::after {
   right: -6%; bottom: -22%;
-  background: radial-gradient(circle, rgba(217,136,115,.34), transparent 66%);
+  background: radial-gradient(circle, rgba(217,136,115,.16), transparent 66%);
   animation: aurora-b 24s ease-in-out infinite;
 }
 

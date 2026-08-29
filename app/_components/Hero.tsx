@@ -7,11 +7,15 @@ import { HERO_PHOTO } from "@/app/_lib/constants";
 /**
  * The atrium.
  *
- * Six layers, back to front: the photograph on a 32s Ken Burns push, two
- * drifting brass auroras standing in for a warm light source the flat frame
- * does not have, slow light shafts, film grain, a spotlight that tracks the
+ * Six layers, back to front: the image on a 32s Ken Burns push, two drifting
+ * brass auroras, slow light shafts, film grain, a spotlight that tracks the
  * pointer, and the type. Only the last one carries information; the rest is
  * there to make the page feel like a room instead of a list.
+ *
+ * Everything between the image and the type is deliberately faint. The five
+ * effects were dialled in over a flat daylit photograph that needed help; the
+ * image here arrives with its own colour and its own light, so the stack's
+ * job is now to seat the type and otherwise stay out of the way.
  *
  * A client component for two reasons: the pointer spotlight, and the entrance
  * stagger, which is driven from state rather than a CSS delay so the copy is
@@ -115,13 +119,16 @@ export function Hero() {
       </div>
 
       {/* ── 2-5. Light and texture ──
-          Tuned light. These values were first set against a dim shopfront
-          crop and were far too heavy once the real photograph arrived: the
-          atrium is a bright daylit frame, and burying it defeats the point of
-          having it. The flat scrim only takes the edge off; the work of
-          making the type readable is left to the bottom gradient, which is
-          where the type actually sits. */}
-      <div className="absolute inset-0 bg-[rgba(6,5,5,.26)]" />
+          Tuned light, and re-tuned for the image underneath it. The values
+          here were set against a bright daylit atrium, where the job was to
+          take the glare off. This frame is the opposite: it arrives already
+          dark, and its blues and zellige reds are the reason it was chosen,
+          so every scrim that was doing useful work on the photograph was
+          just draining colour out of this one. The flat scrim is now a
+          whisper — legibility is left to the two gradients that sit under
+          the type, and everywhere else the picture is allowed to be the
+          picture. */}
+      <div className="absolute inset-0 bg-[rgba(6,5,5,.08)]" />
       <div className="aurora" />
       <div className="shafts" />
       <div className="spotlight" />
@@ -131,11 +138,16 @@ export function Hero() {
           without this the headline's contrast changes as they pass. Left-side
           only, because the type is left-aligned and the right half of the
           atrium should stay bright. */}
-      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(100deg,rgba(6,5,5,.92)_0%,rgba(6,5,5,.78)_28%,rgba(6,5,5,.35)_55%,transparent_78%)]" />
+      <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(100deg,rgba(6,5,5,.62)_0%,rgba(6,5,5,.44)_26%,rgba(6,5,5,.16)_52%,transparent_72%)]" />
 
       {/* Vignette — pulls the eye to the middle without dimming the frame. */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(120%_95%_at_50%_34%,transparent_44%,rgba(6,5,5,.6))]" />
-      <div className="absolute inset-x-0 bottom-0 h-[66%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.97)] via-[rgba(6,5,5,.66)] to-transparent" />
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(120%_95%_at_50%_34%,transparent_50%,rgba(6,5,5,.32))]" />
+
+      {/* The foot. Still the layer that makes the type readable, but it was
+          opaque black at the bottom edge — it ate the lit floor pattern
+          entirely. Shallower and lighter: enough shadow to sit type on, not
+          enough to erase what is under it. */}
+      <div className="absolute inset-x-0 bottom-0 h-[56%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.74)] via-[rgba(6,5,5,.32)] to-transparent" />
 
       {/* ── 6. Type ── */}
       <div
