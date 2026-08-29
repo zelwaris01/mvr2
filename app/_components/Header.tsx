@@ -48,8 +48,17 @@ export function Header() {
             The line under the rule used to name the mall. It names MVR World
             instead: the building is stated everywhere on the page already —
             the hero, the footer, the directory — and a wordmark that repeats
-            it says nothing, where the signature says who made this. */}
-        <Link href="/" className="group flex flex-col gap-[5px] leading-none">
+            it says nothing, where the signature says who made this.
+
+            justify-self-start is load-bearing. This is a grid cell, and a grid
+            item stretches to fill its column unless told not to. Left to
+            stretch, the lockup took the whole left third of the header — and
+            the hairline is `w-full` by design, so that it always matches the
+            text above it, which meant it drew itself clean across the page. */}
+        <Link
+          href="/"
+          className="group justify-self-start inline-flex flex-col gap-[5px] leading-none"
+        >
           <span className="font-display text-[23px] text-ink tracking-[0.16em] leading-none">
             MVR SHOP
           </span>
