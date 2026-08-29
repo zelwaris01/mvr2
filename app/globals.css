@@ -283,28 +283,6 @@ body {
    so a reader who turns motion off loses the show, never the content.
    ══════════════════════════════════════════ */
 
-/* ── Film grain ──
-   One inline feTurbulence tile, not a downloaded texture. It sits at very
-   low opacity over the hero photograph and kills the banding that a wide
-   dark gradient shows on an 8-bit panel. */
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: -50%;
-  pointer-events: none;
-  opacity: .1;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-  animation: grain-drift 5s steps(5) infinite;
-}
-
-@keyframes grain-drift {
-  0%   { transform: translate3d(0, 0, 0); }
-  25%  { transform: translate3d(-3%, 2%, 0); }
-  50%  { transform: translate3d(2%, -3%, 0); }
-  75%  { transform: translate3d(-2%, -2%, 0); }
-  100% { transform: translate3d(0, 0, 0); }
-}
-
 /* ── Ken Burns ──
    A 32s push-in on the hero plate. Long enough that it reads as depth
    rather than as an animation, and `alternate` means it never snaps back. */
@@ -340,50 +318,14 @@ body {
 }
 .aurora::before {
   left: 4%; top: -18%;
-  background: radial-gradient(circle, rgba(176,141,87,.22), transparent 66%);
+  background: radial-gradient(circle, rgba(176,141,87,.12), transparent 66%);
   animation: aurora-a 19s ease-in-out infinite;
 }
 .aurora::after {
   right: -6%; bottom: -22%;
-  background: radial-gradient(circle, rgba(217,136,115,.16), transparent 66%);
+  background: radial-gradient(circle, rgba(217,136,115,.08), transparent 66%);
   animation: aurora-b 24s ease-in-out infinite;
 }
-
-/* ── Cursor spotlight ──
-   Driven by --mx/--my, written on pointermove by the Hero. Defaults to
-   dead centre so it looks deliberate before the pointer ever arrives, and
-   on touch — where those variables are never written — it stays there. */
-.spotlight {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(244,240,233,.08),
-    transparent 70%
-  );
-}
-
-/* ── Light shafts ──
-   Two slow skewed sweeps, like sun through an atrium roof. */
-@keyframes shaft {
-  0%   { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
-  12%  { opacity: .5; }
-  88%  { opacity: .5; }
-  100% { transform: translateX(320%) skewX(-18deg); opacity: 0; }
-}
-.shafts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.shafts::before,
-.shafts::after {
-  content: "";
-  position: absolute;
-  top: -30%;
-  height: 160%;
-  width: 14%;
-  background: linear-gradient(90deg, transparent, rgba(244,240,233,.05), transparent);
-  animation: shaft 17s ease-in-out infinite;
-}
-.shafts::after { width: 7%; animation-duration: 23s; animation-delay: -9s; }
 
 /* ── Brass shimmer text ──
    A moving highlight through a brass gradient. Reserved for one word in
@@ -507,16 +449,12 @@ body {
    reduced-motion reader gets the composed frame rather than an empty one. */
 @media (prefers-reduced-motion: reduce) {
   .ken-burns,
-  .grain::after,
   .aurora::before,
   .aurora::after,
-  .shafts::before,
-  .shafts::after,
   .text-shimmer,
   .marquee-track,
   .cue::after { animation: none !important; }
 
-  .shafts::before, .shafts::after { opacity: 0; }
   .ken-burns { transform: scale(1.08); }
   .text-shimmer { background-position: 50% center; }
   .reveal { opacity: 1; transform: none; transition: none; }

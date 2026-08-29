@@ -7,23 +7,24 @@ import { HERO_PHOTO } from "@/app/_lib/constants";
 /**
  * The atrium.
  *
- * Six layers, back to front: the image on a 32s Ken Burns push, two drifting
- * brass auroras, slow light shafts, film grain, a spotlight that tracks the
- * pointer, and the type. Only the last one carries information; the rest is
- * there to make the page feel like a room instead of a list.
+ * Three layers now, back to front: the image on a 32s Ken Burns push, two
+ * very faint brass auroras, and the type.
  *
- * Everything between the image and the type is deliberately faint. The five
- * effects were dialled in over a flat daylit photograph that needed help; the
- * image here arrives with its own colour and its own light, so the stack's
- * job is now to seat the type and otherwise stay out of the way.
+ * It used to be six. Film grain, ivory light shafts and a pointer-tracked
+ * spotlight all went, and they went for one reason: every one of them was
+ * white. Laid over a dark blue frame, white at any opacity does not read as
+ * texture, it reads as haze — it lifts the blacks and pulls the saturation
+ * straight out of the blues that are the reason this image was chosen. There
+ * is nothing to tune there; a milky veil at 4% is still a milky veil. The
+ * effects were dialled in over a flat daylit photograph that needed the help.
+ * This image does not.
  *
- * A client component for two reasons: the pointer spotlight, and the entrance
- * stagger, which is driven from state rather than a CSS delay so the copy is
- * never invisible if hydration is slow — it starts hidden only *after* React
- * takes over.
+ * A client component for the scroll parallax and the entrance stagger, the
+ * latter driven from state rather than a CSS delay so the copy is never
+ * invisible if hydration is slow — it starts hidden only *after* React takes
+ * over.
  */
 export function Hero() {
-  const frame = useRef<HTMLElement>(null);
   const plate = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const [lit, setLit] = useState(false);
@@ -32,27 +33,6 @@ export function Hero() {
   useEffect(() => {
     const id = requestAnimationFrame(() => setLit(true));
     return () => cancelAnimationFrame(id);
-  }, []);
-
-  // The spotlight reads --mx/--my off this element. Written straight to the
-  // style rather than through state: this fires on every pointer move, and a
-  // re-render per move would be the one janky thing on the page.
-  useEffect(() => {
-    const el = frame.current;
-    if (!el) return;
-
-    const onMove = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
-      el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
-    };
-
-    // Fine pointers only. On touch the vars are never written and the
-    // spotlight keeps its centred default, which is the intended still.
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-
-    el.addEventListener("pointermove", onMove);
-    return () => el.removeEventListener("pointermove", onMove);
   }, []);
 
   // Scroll parallax. The photograph rises at 35% of the page's speed, so the
@@ -101,8 +81,7 @@ export function Hero() {
 
   return (
     <section
-      ref={frame}
-      className="grain relative min-h-[88vh] md:min-h-[720px] overflow-hidden"
+      className="relative min-h-[88vh] md:min-h-[720px] overflow-hidden"
     >
       {/* ── 1. The photograph ── */}
       <div ref={plate} className="absolute inset-0 will-change-transform">
@@ -130,14 +109,11 @@ export function Hero() {
           picture. */}
       <div className="absolute inset-0 bg-[rgba(6,5,5,.08)]" />
       <div className="aurora" />
-      <div className="shafts" />
-      <div className="spotlight" />
 
-      {/* Copy ground. Over the moving light, not under it — that is the whole
-          point: the shafts and the spotlight drift across the frame, and
-          without this the headline's contrast changes as they pass. Left-side
-          only, because the type is left-aligned and the right half of the
-          atrium should stay bright. */}
+      {/* Copy ground. Over the aurora, not under it, so the headline's
+          contrast does not change as that drifts past. Left-side only,
+          because the type is left-aligned and the right half of the frame —
+          the doorway, the lit city behind it — should stay bright. */}
       <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(100deg,rgba(6,5,5,.62)_0%,rgba(6,5,5,.44)_26%,rgba(6,5,5,.16)_52%,transparent_72%)]" />
 
       {/* Vignette — pulls the eye to the middle without dimming the frame. */}
