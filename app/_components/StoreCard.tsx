@@ -39,85 +39,92 @@ export function StoreCard({ store }: { store: Store }) {
   const shelf = shelfSummary(store);
 
   return (
-    <Link
-      href={`/stores/${store.slug}`}
-      className="card card-link lift group flex flex-col h-full overflow-hidden"
-    >
-      <div className="sheen relative aspect-[4/3] w-full bg-surface-1">
-        {hero ? (
-          <>
-            {/* Backdrop — the same frame, unrecognisable on purpose. */}
-            <Image
-              src={hero}
-              alt=""
-              aria-hidden
-              fill
-              quality={75}
-              className="object-cover scale-125 blur-2xl opacity-40 saturate-150"
-              sizes="48px"
-            />
+    // The group is the wrapper, not the card. The card lifts 12px on hover,
+    // and a hover target that moves out from under the pointer un-hovers
+    // itself, drops back, re-hovers and oscillates — a 12px band along the
+    // bottom edge where the card vibrates. The wrapper stays put and owns the
+    // hover, so the state cannot flicker no matter how far the card travels.
+    <div className="group relative h-full">
+      <Link
+        href={`/stores/${store.slug}`}
+        className="card card-link lift flex flex-col h-full overflow-hidden"
+      >
+        <div className="sheen relative aspect-[4/3] w-full bg-surface-1">
+          {hero ? (
+            <>
+              {/* Backdrop — the same frame, unrecognisable on purpose. */}
+              <Image
+                src={hero}
+                alt=""
+                aria-hidden
+                fill
+                quality={75}
+                className="object-cover scale-125 blur-2xl opacity-40 saturate-150"
+                sizes="48px"
+              />
 
-            {/* Subject — whole, at its own aspect, never upscaled. */}
-            <Image
-              src={hero}
-              alt={store.name}
-              fill
-              quality={90}
-              className="object-contain p-4 pb-14 drop-shadow-[0_8px_24px_rgba(0,0,0,.45)] group-hover:scale-[1.03] transition-transform duration-[620ms] ease-[cubic-bezier(.16,1,.3,1)]"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            />
-          </>
-        ) : (
-          <div className="absolute inset-0 grid place-items-center">
-            <span className="font-display text-[56px] leading-none text-brass">
-              {store.name.charAt(0)}
-            </span>
-          </div>
-        )}
+              {/* Subject — whole, at its own aspect, never upscaled. */}
+              <Image
+                src={hero}
+                alt={store.name}
+                fill
+                quality={90}
+                className="object-contain p-4 pb-14 drop-shadow-[0_8px_24px_rgba(0,0,0,.45)] group-hover:scale-[1.03] transition-transform duration-[620ms] ease-[cubic-bezier(.16,1,.3,1)]"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
+            </>
+          ) : (
+            <div className="absolute inset-0 grid place-items-center">
+              <span className="font-display text-[56px] leading-none text-brass">
+                {store.name.charAt(0)}
+              </span>
+            </div>
+          )}
 
-        {/* Scrim under the name only — enough for the type to read, not so
+          {/* Scrim under the name only — enough for the type to read, not so
             much that it dims the picture it sits on. */}
-        <div className="absolute inset-x-0 bottom-0 h-[52%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.94)] via-[rgba(6,5,5,.5)] to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-[52%] pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.94)] via-[rgba(6,5,5,.5)] to-transparent" />
 
-        <span className="absolute left-3 top-3 tag">{store.category}</span>
+          <span className="absolute left-3 top-3 tag">{store.category}</span>
 
-        {shelf.bestDiscount > 0 && (
-          <span className="absolute right-3 top-3 rounded-full bg-clay text-bg text-[11px] font-bold leading-none px-2 py-1.5 tabular-nums">
-            JUSQU&apos;À −{shelf.bestDiscount}%
-          </span>
-        )}
-
-        <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3">
-          <div className="flex flex-col gap-1.5 min-w-0">
-            <span className="font-display text-[24px] leading-none text-[#f4f0e9] truncate">
-              {store.name}
+          {shelf.bestDiscount > 0 && (
+            <span className="absolute right-3 top-3 rounded-full bg-clay text-bg text-[11px] font-bold leading-none px-2 py-1.5 tabular-nums">
+              JUSQU&apos;À −{shelf.bestDiscount}%
             </span>
-            <span className="text-[11px] uppercase tracking-[0.14em] text-[rgba(244,240,233,.62)] leading-none">
-              {LEVEL_LABELS[store.level]}
+          )}
+
+          <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3">
+            <div className="flex flex-col gap-1.5 min-w-0">
+              <span className="font-display text-[24px] leading-none text-[#f4f0e9] truncate">
+                {store.name}
+              </span>
+              <span className="text-[11px] uppercase tracking-[0.14em] text-[rgba(244,240,233,.62)] leading-none">
+                {LEVEL_LABELS[store.level]}
+              </span>
+            </div>
+
+            <span
+              aria-hidden
+              className="hidden sm:grid w-8 h-8 rounded-full border border-[rgba(244,240,233,.3)] place-items-center text-[#f4f0e9] text-[13px] flex-shrink-0 opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)]"
+            >
+              →
             </span>
           </div>
+        </div>
 
-          <span
-            aria-hidden
-            className="hidden sm:grid w-8 h-8 rounded-full border border-[rgba(244,240,233,.3)] place-items-center text-[#f4f0e9] text-[13px] flex-shrink-0 opacity-0 translate-x-1.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)]"
-          >
-            →
+        {/* ── The shelf, in one line ── */}
+        <div className="flex items-baseline justify-between gap-3 px-4 py-3.5">
+          <span className="text-[17px] text-ink-2 leading-none">
+            <span className="text-ink-3">dès </span>
+            <span className="font-semibold text-brass tabular-nums">
+              {formatPrice(shelf.from)}
+            </span>
+          </span>
+          <span className="text-[13px] text-ink-3 leading-none tabular-nums">
+            {shelf.count} articles
           </span>
         </div>
-      </div>
-
-      {/* ── The shelf, in one line ── */}
-      <div className="flex items-baseline justify-between gap-3 px-4 py-3.5">
-        <span className="text-[17px] text-ink-2 leading-none">
-          <span className="text-ink-3">dès </span>
-          <span className="font-semibold text-brass tabular-nums">
-            {formatPrice(shelf.from)}
-          </span>
-        </span>
-        <span className="text-[13px] text-ink-3 leading-none tabular-nums">
-          {shelf.count} articles
-        </span>
-      </div>
-    </Link>
+      </Link>
+    </div>
   );
 }

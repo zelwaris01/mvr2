@@ -33,78 +33,84 @@ export function VrPanel({
   const [failed, setFailed] = useState(false);
 
   return (
-    <Link
-      href={visitePath(listing.spaceId)}
-      className="plate sheen lift group relative block h-full overflow-hidden rounded-xl border border-line hover:border-brass-line"
-    >
-      {failed ? (
-        <div className="absolute inset-0 grid place-items-center bg-surface-2">
-          <span className="font-display text-[40px] leading-none text-brass">
-            {listing.title.charAt(0)}
-          </span>
-        </div>
-      ) : (
-        <Image
-          src={listing.thumb}
-          alt={listing.title}
-          fill
-          quality={90}
-          onError={() => setFailed(true)}
-          className="object-cover group-hover:scale-[1.04] transition-transform duration-[620ms] ease-[cubic-bezier(.16,1,.3,1)]"
-          sizes={
-            feature
-              ? "(max-width: 768px) 100vw, 50vw"
-              : "(max-width: 768px) 100vw, 25vw"
-          }
-        />
-      )}
-
-      <div className="brass-glow" />
-
-      {/* Scrim. Deeper under a feature because it carries more type. */}
-      <div
-        className={`absolute inset-0 pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.94)] to-transparent ${
-          feature ? "via-[rgba(6,5,5,.34)] via-55%" : "via-[rgba(6,5,5,.3)] via-70%"
-        }`}
-      />
-
-      <span className="absolute left-3 top-3 tag tabular-nums">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-
-      {feature && (
-        <span className="absolute right-3 top-3 tag">{listing.category}</span>
-      )}
-
-      <div
-        className={`absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 ${
-          feature ? "p-5 md:p-6" : "p-3.5"
-        }`}
+    // The group is the wrapper, not the panel — see StoreCard. A panel that
+    // lifts out from under the pointer un-hovers itself and shakes.
+    <div className="group relative h-full">
+      <Link
+        href={visitePath(listing.spaceId)}
+        className="plate sheen lift relative block h-full overflow-hidden rounded-xl border border-line group-hover:border-brass-line"
       >
-        <div className="flex flex-col gap-2 min-w-0">
-          <span
-            className={
+        {failed ? (
+          <div className="absolute inset-0 grid place-items-center bg-surface-2">
+            <span className="font-display text-[40px] leading-none text-brass">
+              {listing.title.charAt(0)}
+            </span>
+          </div>
+        ) : (
+          <Image
+            src={listing.thumb}
+            alt={listing.title}
+            fill
+            quality={90}
+            onError={() => setFailed(true)}
+            className="object-cover group-hover:scale-[1.04] transition-transform duration-[620ms] ease-[cubic-bezier(.16,1,.3,1)]"
+            sizes={
               feature
-                ? "font-display text-[24px] md:text-[40px] leading-[1.04] text-[#f4f0e9] text-balance"
-                : "font-display text-[17px] leading-[1.15] text-[#f4f0e9] truncate"
+                ? "(max-width: 768px) 100vw, 50vw"
+                : "(max-width: 768px) 100vw, 25vw"
             }
-          >
-            {listing.title}
-          </span>
-          <span className="text-[11px] uppercase tracking-[0.14em] text-[rgba(244,240,233,.62)] leading-none truncate">
-            {listing.subtitle}
-          </span>
-        </div>
+          />
+        )}
+
+        <div className="brass-glow" />
+
+        {/* Scrim. Deeper under a feature because it carries more type. */}
+        <div
+          className={`absolute inset-0 pointer-events-none bg-gradient-to-t from-[rgba(6,5,5,.94)] to-transparent ${
+            feature
+              ? "via-[rgba(6,5,5,.34)] via-55%"
+              : "via-[rgba(6,5,5,.3)] via-70%"
+          }`}
+        />
+
+        <span className="absolute left-3 top-3 tag tabular-nums">
+          {String(index + 1).padStart(2, "0")}
+        </span>
 
         {feature && (
-          <span
-            aria-hidden
-            className="hidden sm:grid w-9 h-9 rounded-full border border-[rgba(244,240,233,.32)] place-items-center text-[#f4f0e9] text-[13px] flex-shrink-0 transition-all duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:bg-[#f4f0e9] group-hover:text-[#14120f] group-hover:border-[#f4f0e9]"
-          >
-            →
-          </span>
+          <span className="absolute right-3 top-3 tag">{listing.category}</span>
         )}
-      </div>
-    </Link>
+
+        <div
+          className={`absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 ${
+            feature ? "p-5 md:p-6" : "p-3.5"
+          }`}
+        >
+          <div className="flex flex-col gap-2 min-w-0">
+            <span
+              className={
+                feature
+                  ? "font-display text-[24px] md:text-[40px] leading-[1.04] text-[#f4f0e9] text-balance"
+                  : "font-display text-[17px] leading-[1.15] text-[#f4f0e9] truncate"
+              }
+            >
+              {listing.title}
+            </span>
+            <span className="text-[11px] uppercase tracking-[0.14em] text-[rgba(244,240,233,.62)] leading-none truncate">
+              {listing.subtitle}
+            </span>
+          </div>
+
+          {feature && (
+            <span
+              aria-hidden
+              className="hidden sm:grid w-9 h-9 rounded-full border border-[rgba(244,240,233,.32)] place-items-center text-[#f4f0e9] text-[13px] flex-shrink-0 transition-all duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:bg-[#f4f0e9] group-hover:text-[#14120f] group-hover:border-[#f4f0e9]"
+            >
+              →
+            </span>
+          )}
+        </div>
+      </Link>
+    </div>
   );
 }

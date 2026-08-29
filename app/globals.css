@@ -284,11 +284,14 @@ body {
    ══════════════════════════════════════════ */
 
 /* ── VR frame mask ──
-   The band that covers the player's logo. It is opaque for the first ~46px,
-   which is what the mark actually occupies, and only then starts to fall
-   away — a gradient that begins fading immediately leaves a white logo
-   perfectly readable through it over a bright sky, which is the frame the
-   food-court scan happens to open on.
+   The band that covers the player's logo.
+
+   It was .97 at the top falling away from 41%, and the logo still read
+   through it: 3% of white on near-black is not nothing, and the mark sits
+   lower in the frame than the first measurement assumed, out where the ramp
+   had already given up half its ink. So the band is fully opaque — alpha 1,
+   not .97 — and holds that for 72px before it starts to go, over a total of
+   150px. Nothing shows through alpha 1; there is no tuning left to do.
 
    pointer-events: none is load-bearing. Without it this band would swallow
    every drag that starts in the top of the frame, and the top of the frame is
@@ -296,13 +299,13 @@ body {
 .vr-mask {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 112px;
+  height: 150px;
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(6, 5, 5, .97) 0%,
-    rgba(6, 5, 5, .95) 41%,
-    rgba(6, 5, 5, .62) 66%,
+    rgb(6, 5, 5) 0%,
+    rgb(6, 5, 5) 48%,
+    rgba(6, 5, 5, .55) 74%,
     rgba(6, 5, 5, 0) 100%
   );
 }
