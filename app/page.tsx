@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { VR_SHELVES } from "@/app/_lib/vr-data";
 import { BRANDED_STORES, MATTERPORT_SPACES } from "@/app/_lib/constants";
 import { embedUrl } from "@/app/_lib/spaces";
@@ -117,7 +116,12 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── Footer ── */}
+        {/* ── Footer ──
+            The lockup, then how to reach MVR World. Both lines are live: an
+            address you can only read is an address you have to retype, and on
+            a phone the number should dial. The standfirst that used to sit
+            here gave the mall’s address and opening hours, which is the one
+            thing this footer was never asked for. */}
         <footer className="flex flex-wrap items-center justify-between gap-6 pt-14 pb-20 border-t border-line">
           <div className="flex flex-col gap-2">
             <span className="font-display text-2xl leading-none text-ink tracking-[0.04em]">
@@ -126,15 +130,24 @@ export default function HomePage() {
             <span className="text-[10.5px] uppercase tracking-[0.3em] text-ink-3 leading-none">
               by MVR World
             </span>
-            <span className="text-[13px] text-ink-3 leading-none">
-              Arribat Center · Rabat — ouvert tous les jours 10:00 — 22:00
-            </span>
           </div>
-          <nav className="flex gap-6 text-[13px] font-medium uppercase tracking-[0.1em] text-ink-3">
-            <Link href="/stores" className="hover:text-brass transition-colors">
-              Boutiques
-            </Link>
-          </nav>
+
+          <div className="flex flex-col gap-2 text-[13px] text-ink-3 leading-none">
+            <a
+              href="mailto:moroccanvr@gmail.com"
+              className="hover:text-brass transition-colors"
+            >
+              moroccanvr@gmail.com
+            </a>
+            {/* The href is dialable digits; the label is the readable
+                grouping. A tel: with spaces in it is not guaranteed to. */}
+            <a
+              href="tel:+212619350497"
+              className="hover:text-brass transition-colors tabular-nums"
+            >
+              +212 619 350 497
+            </a>
+          </div>
         </footer>
       </div>
     </div>
