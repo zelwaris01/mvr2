@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { HERO_PHOTO } from "@/app/_lib/constants";
+import Link from "next/link";
+import { HERO_PHOTO, MATTERPORT_SPACES } from "@/app/_lib/constants";
 
 /**
  * The atrium.
@@ -189,10 +190,19 @@ export function Hero() {
           ))}
         </p>
 
+        {/* The button names the mall's own visit, so it has to go to the
+            mall's own visit. It used to jump to #visites, and that section is
+            the MVR World portfolio — hotels, riads, showrooms — whose own copy
+            says in as many words that those spaces are not part of Arribat
+            Center. Under this label that link would have been wrong.
+
+            N0 is the ground floor, the level the carousel is pinned in, and
+            the id comes from the space table rather than being typed here:
+            both ids changed once already when the MVR World account moved. */}
         <div style={step(3)} className="mt-8 flex flex-wrap items-center gap-3">
-          <a href="#visites" className="btn btn-ghost">
-            Les visites virtuelles
-          </a>
+          <Link href={`/visite/${MATTERPORT_SPACES.N0}`} className="btn btn-ghost">
+            Voir la visite virtuelle du mall
+          </Link>
         </div>
 
         <div style={step(4)} className="hidden md:flex justify-center mt-10">
