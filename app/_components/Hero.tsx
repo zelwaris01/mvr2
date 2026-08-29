@@ -150,7 +150,12 @@ export function Hero() {
             move that makes a hero feel authored. `lit` gates it so the
             animation starts when React takes over, never before. */}
         <h1 className="font-display text-ink text-[56px] leading-[.94] sm:text-[62px] md:text-[88px] lg:text-[104px] tracking-[-.015em] max-w-[15ch] drop-shadow-[0_2px_30px_rgba(6,5,5,.6)]">
-          {["Explorez le mall", "boutique par", "boutique"].map((line, i) => (
+          {/* Two slots, one phrase: "B Clic Hanta Fl Boutique" is 24
+              characters and the measure is 15ch, so as a single entry it would
+              wrap *inside* one .line-clip — and that box is overflow:hidden,
+              which would shear the second visual line and rise both as one
+              block. Split at the natural break, it keeps a line per box. */}
+          {["Explorez le mall", "B Clic Hanta", "Fl Boutique"].map((line, i) => (
             <span key={line + i} className="line-clip">
               {lit && (
                 <span
