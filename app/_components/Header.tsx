@@ -20,7 +20,7 @@ const NAV_LINKS = [
   { href: "/stores", label: "Boutiques", match: (p: string) => p.startsWith("/stores") },
   {
     href: "/#visites",
-    label: "Visites virtuelles",
+    label: "Explorer +",
     match: (p: string) => p.startsWith("/visite/"),
   },
 ];
