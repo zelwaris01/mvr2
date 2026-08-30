@@ -163,9 +163,16 @@ export function CartDrawer() {
               exemples, et aucune commande n&apos;est transmise.
             </p>
 
-            <button onClick={clear} className="btn btn-ghost w-full">
-              Vider le panier
-            </button>
+            <div className="flex gap-2">
+              <button onClick={clear} className="btn btn-ghost flex-1">
+                Vider le panier
+              </button>
+              {/* Inert on purpose. No checkout exists, and the note above says
+                  so — this is the shape of the action, not the action. */}
+              <button type="button" className="btn btn-brass flex-1">
+                Achetez
+              </button>
+            </div>
           </div>
         )}
       </aside>
