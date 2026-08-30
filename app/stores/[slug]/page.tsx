@@ -32,13 +32,6 @@ export default function StoreDetailPage({
 
   const products = productsFor(store);
 
-  const stats = [
-    { value: String(store.gallery.length), label: "photos du modèle" },
-    { value: store.category, label: "catégorie" },
-    { value: String(store.links.length), label: "liens de la fiche" },
-    { value: store.level, label: LEVEL_LABELS[store.level], accent: true },
-  ];
-
   return (
     <div className="max-w-[1360px] mx-auto px-6 md:px-10 pt-12 md:pt-16 pb-24 md:pb-32 animate-fade-up">
       <Link href="/stores" className="backlink mb-6 md:mb-[26px]">
@@ -76,22 +69,6 @@ export default function StoreDetailPage({
                 </h1>
               </div>
             </div>
-          </div>
-
-          {/* ── Stat strip ── */}
-          <div className="strip grid-cols-2 md:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col gap-1.5">
-                <span
-                  className={`font-display text-[32px] leading-none ${
-                    stat.accent ? "text-brass" : "text-ink"
-                  }`}
-                >
-                  {stat.value}
-                </span>
-                <span className="text-[13px] text-ink-3 leading-none">{stat.label}</span>
-              </div>
-            ))}
           </div>
 
           {/* ── The shelf ──
