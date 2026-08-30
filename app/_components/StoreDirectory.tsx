@@ -17,11 +17,9 @@ const ALL = "Tout";
  * Lingerie, Animation or Événement, so four real shops were unreachable by
  * filter. Tag a shop in Workshop and its category appears here on its own.
  *
- * Real categories first, `Tout` last. It used to lead the row and be the
- * default, which made the filter look like decoration: the page already showed
- * everything, so the only thing a pill could do was subtract. Opening on a
- * category means the row is doing something the moment the page loads, and
- * seeing everything is a deliberate choice at the end of it.
+ * Real categories first, `Tout` last — its position in the row, not its
+ * standing as a default. Which of them opens is the caller's to say: see
+ * `openOnAll`.
  */
 const CATEGORIES = [
   ...[...new Set(STORES.map((s) => s.category))].sort((a, b) =>
@@ -38,12 +36,14 @@ function countIn(cat: string): number {
 }
 
 /**
- * Where it opens: the category holding the most shops.
+ * The fallback opening category: the one holding the most shops.
  *
  * Derived rather than named, so it cannot rot as the roster changes, and the
  * busiest category means the first screen arrives full instead of showing a
  * lone card. Ties break alphabetically, which keeps the choice stable between
  * builds rather than depending on the order shops happen to be written in.
+ *
+ * Only used where the caller has not asked to open on everything.
  */
 const DEFAULT_CATEGORY = [...new Set(STORES.map((s) => s.category))]
   .map((cat) => ({ cat, n: countIn(cat) }))
@@ -56,21 +56,33 @@ const DEFAULT_CATEGORY = [...new Set(STORES.map((s) => s.category))]
  * dead "Tout 15" pill beside a link, the directory had the working filter, and
  * only one of them ever got a fix.
  *
- * The single difference is what "Tout voir" does. Give it `allHref` — the home
- * page does — and it becomes a link out to the full directory, which is the
- * behaviour asked for: filter in place on the landing page, or click through
- * to see everything. Leave it off, as the directory page does, and it filters
- * in place like every other pill, because there is nowhere further to go.
+ * `allHref` is what "Tout voir" does. Given one, the pill becomes a link out
+ * to the full directory; without it, it clears the filter in place like every
+ * other pill.
+ *
+ * `openOnAll` is where the grid starts. It used to open on the busiest
+ * category everywhere, on the reasoning that a filter row which changes
+ * nothing on arrival looks like decoration. The landing page wants the
+ * opposite: every shop on screen first, and the pills there to narrow it.
+ *
+ * The two do not combine. A grid that opens on everything needs "Tout voir"
+ * to be the way back to everything, and a link cannot be that — narrow to a
+ * category and the only pill that would restore the full set navigates away
+ * instead. So the landing page now passes `openOnAll` and no `allHref`.
  */
 export function StoreDirectory({
   title,
   allHref,
+  openOnAll = false,
 }: {
   title: string;
   /** When set, "Tout voir" navigates here instead of clearing the filter. */
   allHref?: string;
+  /** Open showing every shop rather than the busiest category. */
+  openOnAll?: boolean;
 }) {
-  const [filter, setFilter] = useState(DEFAULT_CATEGORY);
+  const opening = openOnAll ? ALL : DEFAULT_CATEGORY;
+  const [filter, setFilter] = useState(opening);
 
   const shown = useMemo(
     () =>
@@ -149,10 +161,10 @@ export function StoreDirectory({
             Aucune boutique dans cette catégorie
           </p>
           <button
-            onClick={() => setFilter(DEFAULT_CATEGORY)}
+            onClick={() => setFilter(opening)}
             className="btn btn-ghost mt-6"
           >
-            Revenir à {DEFAULT_CATEGORY}
+            Revenir à {opening === ALL ? "toutes les boutiques" : opening}
           </button>
         </div>
       )}

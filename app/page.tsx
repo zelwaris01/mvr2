@@ -77,7 +77,12 @@ export default function HomePage() {
             the filtering. Now the landing page filters in place, and "Tout
             voir" is the pill that leads to the full directory. */}
         <section className="flex flex-col gap-10 md:gap-14">
-          <StoreDirectory title="Les boutiques du mall" allHref="/stores" />
+          {/* Opens on every shop, and no allHref: with the grid already
+              showing everything, "Tout voir" has to be the pill that clears a
+              filter, not a link off the page. As a link it was a one-way door
+              — narrow to a category and there was no way back to all of them.
+              The full directory is still a click away in the header. */}
+          <StoreDirectory title="Les boutiques du mall" openOnAll />
         </section>
 
         {/* ── Virtual visits: the MVR World portfolio ── */}
