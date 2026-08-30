@@ -5,6 +5,7 @@ import { Hero } from "@/app/_components/Hero";
 import { Marquee } from "@/app/_components/Marquee";
 import { Reveal } from "@/app/_components/Reveal";
 import { MallVisit } from "@/app/_components/MallVisit";
+import { T } from "@/app/_lib/i18n";
 import { StoreDirectory } from "@/app/_components/StoreDirectory";
 import { VrRow } from "@/app/_components/VrRow";
 import { SectionTitle } from "@/app/_components/SectionTitle";
@@ -33,13 +34,13 @@ import { SectionTitle } from "@/app/_components/SectionTitle";
 const MALL_LEVELS = [
   {
     id: MATTERPORT_SPACES.N0,
-    label: "Espace Shopping",
+    labelKey: "mall.shopping",
     src: embedUrl(MATTERPORT_SPACES.N0),
     icon: "shopping" as const,
   },
   {
     id: MATTERPORT_SPACES.N1,
-    label: "Food Court",
+    labelKey: "mall.food",
     src: embedUrl(MATTERPORT_SPACES.N1),
     icon: "restauration" as const,
   },
@@ -60,8 +61,8 @@ export default function HomePage() {
             before this — from a shop's deep link, or from the hero button. */}
         <section id="visite-mall" className="flex flex-col gap-10 md:gap-14 scroll-mt-28">
           <Reveal>
-            <SectionTitle eyebrow="Visite 3D">
-              Le mall, niveau par niveau
+            <SectionTitle eyebrow={<T k="mall.eyebrow" />}>
+              <T k="mall.title" />
             </SectionTitle>
           </Reveal>
 
@@ -82,7 +83,7 @@ export default function HomePage() {
               filter, not a link off the page. As a link it was a one-way door
               — narrow to a category and there was no way back to all of them.
               The full directory is still a click away in the header. */}
-          <StoreDirectory title="Les Boutiques" openOnAll />
+          <StoreDirectory title={<T k="dir.title" />} openOnAll />
         </section>
 
         {/* ── Virtual visits: the MVR World portfolio ── */}
@@ -91,8 +92,8 @@ export default function HomePage() {
           className="flex flex-col gap-10 md:gap-14 scroll-mt-28"
         >
           <Reveal>
-            <SectionTitle eyebrow="MVR World">
-              Les visites virtuelles
+            <SectionTitle eyebrow={<T k="visits.eyebrow" />}>
+              <T k="visits.title" />
             </SectionTitle>
           </Reveal>
 

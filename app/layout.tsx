@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/app/_components/Header";
 import { BottomNav } from "@/app/_components/BottomNav";
 import { CartProvider } from "@/app/_lib/cart";
+import { LocaleProvider } from "@/app/_lib/i18n";
 import { CartDrawer } from "@/app/_components/CartDrawer";
 
 const archivo = Archivo({
@@ -54,12 +55,14 @@ export default function RootLayout({
         {/* The basket wraps everything: the header counts it, the boutique
             pages fill it, and the drawer is mounted once here rather than
             once per page. */}
-        <CartProvider>
-          <Header />
-          <main className="flex-1 pb-20 md:pb-0">{children}</main>
-          <BottomNav />
-          <CartDrawer />
-        </CartProvider>
+        <LocaleProvider>
+          <CartProvider>
+            <Header />
+            <main className="flex-1 pb-20 md:pb-0">{children}</main>
+            <BottomNav />
+            <CartDrawer />
+          </CartProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

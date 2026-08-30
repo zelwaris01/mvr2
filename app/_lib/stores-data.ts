@@ -42,6 +42,8 @@ export const STORES: Store[] = [
     category: "Alimentation",
     description:
       "Enseigne du premier étage. Commande en ligne sur annakhil.alti.ma.",
+    descriptionEn:
+      "First-floor store. Order online at annakhil.alti.ma.",
     gallery: [
       "/shops/alti/01.jpg",
       "/shops/alti/02.jpg",
@@ -61,6 +63,8 @@ export const STORES: Store[] = [
     category: "Boutique",
     description:
       "Enseigne du rez-de-chaussée. Boutique en ligne sur duozoulu.ma.",
+    descriptionEn:
+      "Ground-floor store. Shop online at duozoulu.ma.",
     gallery: [
       "/shops/duo-zou-lu/01.jpg",
       "/shops/duo-zou-lu/02.jpg",
@@ -78,6 +82,8 @@ export const STORES: Store[] = [
     category: "Électronique",
     description:
       "Électroménager et électronique grand public. Sa fiche dans le mall propose l'achat en ligne et un chèque cadeau à offrir.",
+    descriptionEn:
+      "Home appliances and consumer electronics. Its mall listing offers online purchase and a gift voucher.",
     gallery: [
       "/shops/electroplanet/01.jpg",
       "/shops/electroplanet/02.jpg",
@@ -99,6 +105,8 @@ export const STORES: Store[] = [
     category: "Beauté",
     description:
       "Beauté et cosmétiques, avec achat en ligne depuis sa fiche.",
+    descriptionEn:
+      "Beauty and cosmetics, with online purchase from its listing.",
     gallery: [
       "/shops/faces/01.jpg",
       "/shops/faces/02.jpg",
@@ -115,6 +123,8 @@ export const STORES: Store[] = [
     category: "Alimentation",
     description:
       "Restauration au premier étage.",
+    descriptionEn:
+      "Dining on the first floor.",
     gallery: [
       "/shops/chocorico/01.jpg",
       "/shops/chocorico/02.jpg",
@@ -137,6 +147,8 @@ export const STORES: Store[] = [
     category: "Animation",
     description:
       "Espace d'animation du mall. Sa fiche porte l'une des questions du parcours.",
+    descriptionEn:
+      "The mall's entertainment space. Its listing carries one of the trail's questions.",
     gallery: [
       // aucune photo sur ce pin
     ],
@@ -155,6 +167,8 @@ export const STORES: Store[] = [
     category: "Boutique",
     description:
       "Enseigne du rez-de-chaussée. Boutique en ligne sur lnkobrand.com.",
+    descriptionEn:
+      "Ground-floor store. Shop online at lnkobrand.com.",
     gallery: [
       "/shops/lnko/01.jpg",
       "/shops/lnko/02.jpg",
@@ -173,6 +187,8 @@ export const STORES: Store[] = [
     category: "Alimentation",
     description:
       "Restauration au premier étage. Commandes au 05375-80993.",
+    descriptionEn:
+      "Dining on the first floor. Orders on 05375-80993.",
     gallery: [
       "/shops/maki-mac/01.jpg",
       "/shops/maki-mac/02.jpg",
@@ -194,6 +210,8 @@ export const STORES: Store[] = [
     category: "Sport",
     description:
       "Articles et équipements de sport, avec achat en ligne depuis sa fiche.",
+    descriptionEn:
+      "Sports goods and equipment, with online purchase from its listing.",
     gallery: [
       "/shops/planet-sport/01.jpg",
       "/shops/planet-sport/02.png",
@@ -211,6 +229,8 @@ export const STORES: Store[] = [
     category: "Boutique",
     description:
       "Enseigne du rez-de-chaussée. Sa collection été 2026 est en ligne sur razana.com.",
+    descriptionEn:
+      "Ground-floor store. Its summer 2026 collection is online at razana.com.",
     gallery: [
       "/shops/razana/01.jpg",
       "/shops/razana/02.jpg",
@@ -230,6 +250,8 @@ export const STORES: Store[] = [
     category: "Lingerie",
     description:
       "Enseigne du rez-de-chaussée. Boutique en ligne sur rosabella.ma.",
+    descriptionEn:
+      "Ground-floor store. Shop online at rosabella.ma.",
     gallery: [
       "/shops/rosabella/01.jpg",
     ],
@@ -243,6 +265,8 @@ export const STORES: Store[] = [
     category: "Alimentation",
     description:
       "Tiramisu et café, au premier étage.",
+    descriptionEn:
+      "Tiramisù and coffee, on the first floor.",
     gallery: [
       "/shops/sogno/01.jpg",
       "/shops/sogno/02.jpg",
@@ -263,6 +287,8 @@ export const STORES: Store[] = [
     category: "Mode",
     description:
       "Prêt-à-porter espagnol, distribué au Maroc par Vogue Retail Shop.",
+    descriptionEn:
+      "Spanish ready-to-wear, distributed in Morocco by Vogue Retail Shop.",
     gallery: [
       "/shops/springfield/01.jpg",
       "/shops/springfield/02.jpg",
@@ -282,6 +308,8 @@ export const STORES: Store[] = [
     category: "Événement",
     description:
       "Animation saisonnière du premier étage. Sa fiche renvoie au rez-de-chaussée.",
+    descriptionEn:
+      "Seasonal event on the first floor. Its listing points to the ground floor.",
     gallery: [
       // aucune photo sur ce pin
     ],
@@ -296,6 +324,8 @@ export const STORES: Store[] = [
     category: "Lingerie",
     description:
       "Lingerie et vêtements de nuit, distribués au Maroc par Vogue Retail Shop.",
+    descriptionEn:
+      "Lingerie and nightwear, distributed in Morocco by Vogue Retail Shop.",
     gallery: [
       "/shops/womensecret/01.png",
       "/shops/womensecret/02.jpg",

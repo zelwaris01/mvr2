@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { VrFrame } from "@/app/_components/VrFrame";
+import { useLocale } from "@/app/_lib/i18n";
 
 /**
  * The mall's own scan, framed on the home page with a rail for changing level.
@@ -34,8 +35,8 @@ import { VrFrame } from "@/app/_components/VrFrame";
 export type MallLevel = {
   /** Matterport space id — used only as a React key and a DOM id. */
   id: string;
-  /** What the visitor calls this level. Not its floor number. */
-  label: string;
+  /** Dictionary key for what the visitor calls this level. */
+  labelKey: string;
   /** The prepared embed address, already checked and stripped of branding. */
   src: string;
   /** Which mark to draw above the label. */
@@ -46,6 +47,7 @@ export function MallVisit({ levels }: { levels: MallLevel[] }) {
   const [activeId, setActiveId] = useState(levels[0]?.id);
   const [railOpen, setRailOpen] = useState(true);
   const groupId = useId();
+  const { t } = useLocale();
 
   const active = levels.find((l) => l.id === activeId) ?? levels[0];
   if (!active) return null;
@@ -54,7 +56,7 @@ export function MallVisit({ levels }: { levels: MallLevel[] }) {
     <VrFrame
       key={active.id}
       src={active.src}
-      title={active.label}
+      title={t(active.labelKey)}
       className="rounded-xl border border-line h-[56vh] min-h-[380px] md:h-[600px]"
       overlay={
         /* Down the left edge, clear of the player's mark in the top-left and
@@ -66,7 +68,7 @@ export function MallVisit({ levels }: { levels: MallLevel[] }) {
             <div className="flex flex-col rounded-2xl border border-[rgba(244,240,233,.16)] bg-[rgba(6,5,5,.72)] backdrop-blur-xl overflow-hidden">
               <div
                 role="tablist"
-                aria-label="Niveaux du mall"
+                aria-label={t("mall.rail")}
                 aria-orientation="vertical"
                 className="flex flex-col"
               >
@@ -87,7 +89,7 @@ export function MallVisit({ levels }: { levels: MallLevel[] }) {
                     >
                       <LevelIcon name={level.icon} />
                       <span className="text-[9px] md:text-[9.5px] uppercase tracking-[0.12em] leading-[1.25] text-center text-balance">
-                        {level.label}
+                        {t(level.labelKey)}
                       </span>
                     </button>
                   );
@@ -96,7 +98,7 @@ export function MallVisit({ levels }: { levels: MallLevel[] }) {
 
               <button
                 onClick={() => setRailOpen(false)}
-                aria-label="Masquer le sélecteur de niveau"
+                aria-label={t("mall.hide")}
                 className="py-2.5 grid place-items-center text-[rgba(244,240,233,.55)] hover:text-[#f4f0e9] hover:bg-[rgba(244,240,233,.07)] transition-colors"
               >
                 <Chevron direction="left" />
@@ -105,7 +107,7 @@ export function MallVisit({ levels }: { levels: MallLevel[] }) {
           ) : (
             <button
               onClick={() => setRailOpen(true)}
-              aria-label="Afficher le sélecteur de niveau"
+              aria-label={t("mall.show")}
               className="w-10 h-10 rounded-full grid place-items-center border border-[rgba(244,240,233,.16)] bg-[rgba(6,5,5,.72)] backdrop-blur-xl text-[rgba(244,240,233,.72)] hover:text-[#f4f0e9] transition-colors"
             >
               <Chevron direction="right" />

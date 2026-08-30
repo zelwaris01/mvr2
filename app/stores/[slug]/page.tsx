@@ -4,9 +4,10 @@ import { use } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { STORES } from "@/app/_lib/stores-data";
-import { LEVEL_LABELS, MATTERPORT_SPACES } from "@/app/_lib/constants";
+import { MATTERPORT_SPACES } from "@/app/_lib/constants";
 import { rewriteLink } from "@/app/_lib/visite";
 import { productsFor } from "@/app/_lib/products-demo";
+import { useLocale } from "@/app/_lib/i18n";
 import { ProductCard } from "@/app/_components/ProductCard";
 import { Tilt } from "@/app/_components/Tilt";
 
@@ -16,26 +17,27 @@ export default function StoreDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = use(params);
+  const { t, tn, locale } = useLocale();
 
   const store = STORES.find((s) => s.slug === slug);
 
   if (!store) {
     return (
       <div className="max-w-[1360px] mx-auto px-5 py-32 text-center">
-        <p className="font-display text-[32px] text-ink-2">Boutique introuvable</p>
+        <p className="font-display text-[32px] text-ink-2">{t("shop.notFound")}</p>
         <Link href="/stores" className="btn btn-ghost mt-7">
-          Retour au répertoire
+          {t("shop.backShort")}
         </Link>
       </div>
     );
   }
 
-  const products = productsFor(store);
+  const products = productsFor(store, locale);
 
   return (
     <div className="max-w-[1360px] mx-auto px-6 md:px-10 pt-12 md:pt-16 pb-24 md:pb-32 animate-fade-up">
       <Link href="/stores" className="backlink mb-6 md:mb-[26px]">
-        ← Retour au répertoire
+        {t("shop.back")}
       </Link>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 lg:gap-[34px] items-start">
@@ -63,7 +65,7 @@ export default function StoreDetailPage({
                 </span>
               </div>
               <div className="flex flex-col gap-2">
-                <span className="eyebrow">{store.category}</span>
+                <span className="eyebrow">{t("cat." + store.category)}</span>
                 <h1 className="font-display text-ink text-[40px] md:text-[56px] leading-none">
                   {store.name}
                 </h1>
@@ -106,11 +108,10 @@ export default function StoreDetailPage({
           {/* ── Collection ── */}
           <div className="flex items-end justify-between gap-4">
             <h2 className="font-display text-[32px] leading-none text-ink">
-              La galerie
+              {t("shop.gallery")}
             </h2>
             <span className="text-[13px] uppercase tracking-[0.1em] text-ink-3">
-              {store.gallery.length} photo{store.gallery.length === 1 ? "" : "s"} du
-              modèle
+              {tn("shop.photos", store.gallery.length)}
             </span>
           </div>
 
@@ -136,7 +137,7 @@ export default function StoreDetailPage({
                Market. Saying so beats an empty grid that reads as a bug. */
             <div className="card p-6 text-center">
               <p className="text-[17px] leading-[1.6] text-ink-3">
-                Aucune photo sur ce point d&apos;intérêt dans le modèle.
+                {t("shop.noPhotos")}
               </p>
             </div>
           )}
@@ -146,14 +147,14 @@ export default function StoreDetailPage({
         <aside className="flex flex-col gap-4 lg:sticky lg:top-24">
           {/* About */}
           <div className="card p-5 flex flex-col gap-3.5">
-            <span className="eyebrow">La maison</span>
+            <span className="eyebrow">{t("shop.about")}</span>
             <p className="text-[13px] leading-[1.6] text-ink-2 text-pretty">
-              {store.description}
+              {locale === "en" ? store.descriptionEn : store.description}
             </p>
             <div className="h-px bg-line" />
             {[
-              { k: "Catégorie", v: store.category },
-              { k: "Niveau", v: LEVEL_LABELS[store.level] },
+              { k: t("shop.category"), v: t("cat." + store.category) },
+              { k: t("shop.level"), v: t("level." + store.level) },
             ].map((row) => (
               <div key={row.k} className="flex justify-between text-[17px]">
                 <span className="text-ink-3">{row.k}</span>
@@ -169,7 +170,7 @@ export default function StoreDetailPage({
               other link is a real outbound link and is left untouched. */}
           {store.links.length > 0 && (
             <div className="p-5 rounded-xl border border-brass-line bg-brass-soft flex flex-col gap-2.5">
-              <span className="eyebrow">Depuis la fiche du mall</span>
+              <span className="eyebrow">{t("shop.links")}</span>
               {store.links.map((link) => {
                 const target = rewriteLink(link.href, Object.values(MATTERPORT_SPACES));
                 const className =

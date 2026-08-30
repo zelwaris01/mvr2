@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { Product } from "@/app/_lib/types";
 import { formatPrice } from "@/app/_lib/products-demo";
+import { useLocale } from "@/app/_lib/i18n";
 import { useCart } from "@/app/_lib/cart";
 import { flyToCart } from "@/app/_lib/fly-to-cart";
 
@@ -39,6 +40,7 @@ export function ProductCard({
   storeName: string;
 }) {
   const { add } = useCart();
+  const { t } = useLocale();
   const [justAdded, setJustAdded] = useState(false);
   const plate = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -122,7 +124,7 @@ export function ProductCard({
             is no hover, and this is the one control on the card. */}
         <button
           onClick={onAdd}
-          aria-label={`Ajouter ${product.name} au panier`}
+          aria-label={t("cart.add", { x: product.name })}
           className={`absolute left-2.5 bottom-2.5 w-8 h-8 rounded-full grid place-items-center border transition-all duration-[180ms] ease-[cubic-bezier(.16,1,.3,1)] ${
             justAdded
               ? "bg-brass border-brass text-on-brass scale-105"

@@ -21,6 +21,8 @@ export interface Store {
   name: string;
   level: MallLevel;
   description: string;
+  /** The same note in English. Written beside the French, never derived. */
+  descriptionEn: string;
   category: string;
   /**
    * The photos the pin carries, in the model's own order — the first is
@@ -42,6 +44,8 @@ export interface VrListing {
   slug: string;
   title: string;
   subtitle: string;
+  /** The same line in English. Titles are proper names and are not translated. */
+  subtitleEn: string;
   category: string;
   /**
    * Local copy of the space's Matterport thumbnail. Local because a
@@ -68,7 +72,7 @@ export interface VrListing {
  */
 export type VrCardListing = Pick<
   VrListing,
-  "slug" | "title" | "subtitle" | "category" | "thumb" | "spaceId"
+  "slug" | "title" | "subtitle" | "subtitleEn" | "category" | "thumb" | "spaceId"
 >;
 
 // ---- Products (placeholder — see products-demo.ts) ----

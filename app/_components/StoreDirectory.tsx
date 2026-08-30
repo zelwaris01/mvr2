@@ -7,6 +7,7 @@ import { StoreCard } from "@/app/_components/StoreCard";
 import { SectionTitle } from "@/app/_components/SectionTitle";
 import { Reveal } from "@/app/_components/Reveal";
 import { Tilt } from "@/app/_components/Tilt";
+import { useLocale } from "@/app/_lib/i18n";
 
 /** The pseudo-category that lifts the filter rather than applying one. */
 const ALL = "Tout";
@@ -75,12 +76,13 @@ export function StoreDirectory({
   allHref,
   openOnAll = false,
 }: {
-  title: string;
+  title: React.ReactNode;
   /** When set, "Tout voir" navigates here instead of clearing the filter. */
   allHref?: string;
   /** Open showing every shop rather than the busiest category. */
   openOnAll?: boolean;
 }) {
+  const { t } = useLocale();
   const opening = openOnAll ? ALL : DEFAULT_CATEGORY;
   const [filter, setFilter] = useState(opening);
 
@@ -109,15 +111,19 @@ export function StoreDirectory({
         <SectionTitle
           eyebrow={
             filter === ALL
-              ? `${STORES.length} enseignes & espaces`
-              : `${filter} · ${shown.length} sur ${STORES.length}`
+              ? t("dir.countAll", { n: STORES.length })
+              : t("dir.countFiltered", {
+                  x: t("cat." + filter),
+                  n: shown.length,
+                  total: STORES.length,
+                })
           }
           action={
             <div className="flex gap-1.5 overflow-x-auto hide-scrollbar -mx-1 px-1 py-1">
               {CATEGORIES.map((cat) =>
                 cat === ALL && allHref ? (
                   <Link key={cat} href={allHref} className={pillClass(cat)}>
-                    Tout voir
+                    {t("dir.all")}
                     {count(cat)}
                   </Link>
                 ) : (
@@ -127,7 +133,7 @@ export function StoreDirectory({
                     aria-pressed={filter === cat}
                     className={pillClass(cat)}
                   >
-                    {cat === ALL ? "Tout voir" : cat}
+                    {cat === ALL ? t("dir.all") : t("cat." + cat)}
                     {count(cat)}
                   </button>
                 ),
@@ -158,13 +164,15 @@ export function StoreDirectory({
       {shown.length === 0 && (
         <div className="text-center py-24">
           <p className="font-display text-[24px] text-ink-2">
-            Aucune boutique dans cette catégorie
+            {t("dir.empty")}
           </p>
           <button
             onClick={() => setFilter(opening)}
             className="btn btn-ghost mt-6"
           >
-            Revenir à {opening === ALL ? "toutes les boutiques" : opening}
+            {t("dir.back", {
+              x: opening === ALL ? t("dir.backAll") : t("cat." + opening),
+            })}
           </button>
         </div>
       )}

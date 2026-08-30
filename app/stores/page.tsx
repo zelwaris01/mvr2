@@ -1,4 +1,5 @@
 import { StoreDirectory } from "@/app/_components/StoreDirectory";
+import { T } from "@/app/_lib/i18n";
 
 /**
  * The directory.
@@ -15,7 +16,7 @@ import { StoreDirectory } from "@/app/_components/StoreDirectory";
 export default function StoresPage() {
   return (
     <div className="max-w-[1440px] mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-24 md:pb-32 flex flex-col gap-10 md:gap-14 animate-fade-up">
-      <StoreDirectory title="Le répertoire des maisons" />
+      <StoreDirectory title={<T k="dir.fullTitle" />} />
     </div>
   );
 }

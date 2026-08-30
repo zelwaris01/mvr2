@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HERO_PHOTO, MATTERPORT_SPACES } from "@/app/_lib/constants";
+import { useLocale } from "@/app/_lib/i18n";
 
 /**
  * The atrium.
@@ -29,12 +30,13 @@ import { HERO_PHOTO, MATTERPORT_SPACES } from "@/app/_lib/constants";
  */
 
 /** The four beats, as the strip reads them out. */
-const BEATS = ["Explorez", "Découvrez", "Répondez", "Gagnez"];
+const BEATS = ["hero.beat1", "hero.beat2", "hero.beat3", "hero.beat4"];
 
 export function Hero() {
   const plate = useRef<HTMLDivElement>(null);
   const copy = useRef<HTMLDivElement>(null);
   const [lit, setLit] = useState(false);
+  const { t } = useLocale();
 
   // One frame after mount, so the transition has a "from" to animate out of.
   useEffect(() => {
@@ -118,7 +120,7 @@ export function Hero() {
         <div className="absolute inset-0 ken-burns">
           <Image
             src={HERO_PHOTO}
-            alt="Un visiteur casqué en réalité virtuelle, main tendue vers un motif lumineux, devant une porte marocaine en zellige ouverte sur une ville au crépuscule"
+            alt={t("hero.alt")}
             fill
             preload
             className="object-cover object-[50%_38%]"
@@ -182,7 +184,7 @@ export function Hero() {
             line and rising both as one block. Split at the natural break, it
             stays one line per box. */}
         <h1 className="font-display text-ink text-[46px] leading-[.98] sm:text-[56px] md:text-[68px] lg:text-[82px] tracking-[-.015em] max-w-[13ch] md:max-w-[15ch] drop-shadow-[0_2px_30px_rgba(6,5,5,.6)]">
-          {["Explorez le mall", "B Clic Hanta", "Fl Boutique"].map((line, i) => (
+          {[t("hero.line1"), "B Clic Hanta", "Fl Boutique"].map((line, i) => (
             <span key={line + i} className="line-clip">
               {lit && (
                 <span
@@ -243,7 +245,7 @@ export function Hero() {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="text-[14px] md:text-[15px] text-ink leading-none">
-                {beat}
+                {t(beat)}
               </span>
             </li>
           ))}

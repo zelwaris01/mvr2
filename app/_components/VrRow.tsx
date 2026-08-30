@@ -1,4 +1,7 @@
+"use client";
+
 import type { VrCardListing } from "@/app/_lib/types";
+import { useLocale } from "@/app/_lib/i18n";
 import { VrPanel } from "@/app/_components/VrPanel";
 
 /**
@@ -41,6 +44,7 @@ export function VrRow({
   /** 1-based position of the row, shown as the brass 01/02/03 marker. */
   order: number;
 }) {
+  const { t } = useLocale();
   const [feature, ...tiles] = listings;
   if (!feature) return null;
 
@@ -54,7 +58,7 @@ export function VrRow({
 
   return (
     <section
-      aria-label={`Visites virtuelles — ${category}`}
+      aria-label={t("visits.title") + " — " + t("vcat." + category)}
       className="flex flex-col gap-4"
     >
       {/* ── Head ── */}
@@ -64,7 +68,7 @@ export function VrRow({
         </span>
         <span aria-hidden className="h-px w-5 bg-brass-line flex-shrink-0" />
         <h3 className="font-display text-[24px] md:text-[32px] leading-none text-ink truncate">
-          {category}
+          {t("vcat." + category)}
         </h3>
         <span className="text-[13px] uppercase tracking-[0.14em] text-ink-3 tabular-nums flex-shrink-0">
           {listings.length} espace{listings.length === 1 ? "" : "s"}

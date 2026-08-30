@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { VrCardListing } from "@/app/_lib/types";
 import { visitePath } from "@/app/_lib/visite";
+import { useLocale } from "@/app/_lib/i18n";
 
 /**
  * One virtual visit, as a panel that fills whatever cell it is given.
@@ -31,6 +32,7 @@ export function VrPanel({
   feature?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  const { locale, t } = useLocale();
 
   return (
     // The group is the wrapper, not the panel — see StoreCard. A panel that
@@ -78,7 +80,7 @@ export function VrPanel({
         </span>
 
         {feature && (
-          <span className="absolute right-3 top-3 tag">{listing.category}</span>
+          <span className="absolute right-3 top-3 tag">{t("vcat." + listing.category)}</span>
         )}
 
         <div
@@ -97,7 +99,7 @@ export function VrPanel({
               {listing.title}
             </span>
             <span className="text-[11px] uppercase tracking-[0.14em] text-[rgba(244,240,233,.62)] leading-none truncate">
-              {listing.subtitle}
+              {locale === "en" ? listing.subtitleEn : listing.subtitle}
             </span>
           </div>
 

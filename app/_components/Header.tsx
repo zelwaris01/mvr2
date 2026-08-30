@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/app/_lib/cart";
 import { scrollToHash } from "@/app/_lib/hash-scroll";
+import { useLocale } from "@/app/_lib/i18n";
 
 /**
  * The three destinations.
@@ -16,11 +17,11 @@ import { scrollToHash } from "@/app/_lib/hash-scroll";
  * scrolls to is that part.
  */
 const NAV_LINKS = [
-  { href: "/", label: "Accueil", match: (p: string) => p === "/" },
-  { href: "/stores", label: "Boutiques", match: (p: string) => p.startsWith("/stores") },
+  { href: "/", key: "nav.home", match: (p: string) => p === "/" },
+  { href: "/stores", key: "nav.shops", match: (p: string) => p.startsWith("/stores") },
   {
     href: "/#visites",
-    label: "Explorer +",
+    key: "nav.explore",
     match: (p: string) => p.startsWith("/visite/"),
   },
 ];
@@ -29,6 +30,7 @@ export function Header() {
   const pathname = usePathname();
   const bar = useRef<HTMLSpanElement>(null);
   const { count, setOpen } = useCart();
+  const { locale, setLocale, t, tn } = useLocale();
   const pop = useCountPop(count);
 
   useScrollProgress(bar);
@@ -95,7 +97,7 @@ export function Header() {
                       : "text-ink-2 hover:text-ink"
                   }`}
                 >
-                  {link.label}
+                  {t(link.key)}
                 </Link>
               );
             })}
@@ -104,6 +106,29 @@ export function Header() {
 
         {/* Right side */}
         <div className="flex items-center justify-end gap-2">
+          {/* Language. Two words, not a dropdown: there are exactly two and
+              a menu to choose between two is a menu too many. The current one
+              is brass and the other is a button - which is also the affordance,
+              since the one you can press is the one you are not reading in. */}
+          <div className="flex items-center gap-1 text-[11px] tracking-[0.14em] uppercase">
+            {(["fr", "en"] as const).map((code, i) => (
+              <span key={code} className="flex items-center gap-1">
+                {i > 0 && <span aria-hidden className="text-line-strong">·</span>}
+                <button
+                  onClick={() => setLocale(code)}
+                  aria-current={locale === code ? "true" : undefined}
+                  className={
+                    locale === code
+                      ? "text-brass"
+                      : "text-ink-3 hover:text-ink transition-colors"
+                  }
+                >
+                  {code}
+                </button>
+              </span>
+            ))}
+          </div>
+
           {/* Basket. `data-cart-target` is the landing point for the
               fly-to-basket animation — ProductCard looks this up rather than
               being handed a ref through four layers of props. */}
@@ -111,7 +136,7 @@ export function Header() {
             data-cart-target
             onClick={() => setOpen(true)}
             aria-label={
-              count > 0 ? `Panier, ${count} article${count === 1 ? "" : "s"}` : "Panier vide"
+              count > 0 ? tn("cart.aria", count) : t("cart.aria_empty")
             }
             className={`relative w-10 h-10 rounded-full bg-surface-2 border flex items-center justify-center transition-colors ${
               count > 0

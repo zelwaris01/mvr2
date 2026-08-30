@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useLocale } from "@/app/_lib/i18n";
 import Image from "next/image";
 import type { Store } from "@/app/_lib/types";
 import { LEVEL_LABELS } from "@/app/_lib/constants";
@@ -33,6 +36,7 @@ import { SHOP_HERO } from "@/app/_lib/shop-heroes";
  * up whatever the name length — the discipline the product cards use.
  */
 export function StoreCard({ store }: { store: Store }) {
+  const { t } = useLocale();
   // The measured pick, falling back to the pin's own first frame if a shop is
   // ever added to the roster before the heroes are regenerated.
   const hero = SHOP_HERO[store.slug] ?? store.gallery[0];
@@ -115,13 +119,13 @@ export function StoreCard({ store }: { store: Store }) {
         {/* ── The shelf, in one line ── */}
         <div className="flex items-baseline justify-between gap-3 px-4 py-3.5">
           <span className="text-[17px] text-ink-2 leading-none">
-            <span className="text-ink-3">dès </span>
+            <span className="text-ink-3">{t("dir.from")}</span>
             <span className="font-semibold text-brass tabular-nums">
               {formatPrice(shelf.from)}
             </span>
           </span>
           <span className="text-[13px] text-ink-3 leading-none tabular-nums">
-            {shelf.count} articles
+            {t("dir.articles", { n: shelf.count })}
           </span>
         </div>
       </Link>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/app/_lib/cart";
+import { useLocale } from "@/app/_lib/i18n";
 import { formatPrice } from "@/app/_lib/products-demo";
 
 /**
@@ -16,6 +17,7 @@ import { formatPrice } from "@/app/_lib/products-demo";
 export function CartDrawer() {
   const { lines, count, total, setQty, remove, clear, open, setOpen } =
     useCart();
+  const { t, tn } = useLocale();
 
   return (
     <>
@@ -30,7 +32,7 @@ export function CartDrawer() {
       />
 
       <aside
-        aria-label="Panier"
+        aria-label={t("cart.title")}
         aria-hidden={!open}
         className={`fixed right-0 top-0 z-[61] h-full w-full sm:w-[420px] flex flex-col bg-bg border-l border-line transition-transform duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)] ease-[cubic-bezier(.22,.61,.36,1)] ${
           open ? "translate-x-0" : "translate-x-full"
@@ -39,14 +41,14 @@ export function CartDrawer() {
         {/* ── Head ── */}
         <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-line flex-shrink-0">
           <div className="flex flex-col gap-1.5">
-            <span className="eyebrow">Panier</span>
+            <span className="eyebrow">{t("cart.title")}</span>
             <span className="font-display text-[24px] leading-none text-ink">
-              {count} article{count === 1 ? "" : "s"}
+              {tn("cart.items", count)}
             </span>
           </div>
           <button
             onClick={() => setOpen(false)}
-            aria-label="Fermer le panier"
+            aria-label={t("cart.close")}
             className="w-9 h-9 rounded-full bg-surface-2 border border-line grid place-items-center text-ink-3 hover:text-brass hover:border-brass-line transition-colors"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -61,14 +63,14 @@ export function CartDrawer() {
           <div className="flex-1 grid place-items-center px-8 text-center">
             <div className="flex flex-col gap-4 items-center">
               <p className="font-display text-[24px] leading-tight text-ink-2">
-                Votre panier est vide
+                {t("cart.empty")}
               </p>
               <Link
                 href="/stores"
                 onClick={() => setOpen(false)}
                 className="btn btn-ghost"
               >
-                Parcourir les boutiques
+                {t("cart.browse")}
               </Link>
             </div>
           </div>
@@ -108,7 +110,7 @@ export function CartDrawer() {
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => setQty(line.id, line.qty - 1)}
-                        aria-label={`Retirer un ${line.name}`}
+                        aria-label={t("cart.decrease", { x: line.name })}
                         className="w-6 h-6 rounded-md border border-line text-ink-2 hover:text-brass hover:border-brass-line transition-colors leading-none"
                       >
                         −
@@ -118,7 +120,7 @@ export function CartDrawer() {
                       </span>
                       <button
                         onClick={() => setQty(line.id, line.qty + 1)}
-                        aria-label={`Ajouter un ${line.name}`}
+                        aria-label={t("cart.increase", { x: line.name })}
                         className="w-6 h-6 rounded-md border border-line text-ink-2 hover:text-brass hover:border-brass-line transition-colors leading-none"
                       >
                         +
@@ -133,7 +135,7 @@ export function CartDrawer() {
 
                 <button
                   onClick={() => remove(line.id)}
-                  aria-label={`Supprimer ${line.name}`}
+                  aria-label={t("cart.remove", { x: line.name })}
                   className="text-ink-3 hover:text-clay transition-colors self-start"
                 >
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -151,7 +153,7 @@ export function CartDrawer() {
           <div className="border-t border-line px-5 py-4 flex flex-col gap-3.5 flex-shrink-0">
             <div className="flex items-baseline justify-between">
               <span className="text-[13px] uppercase tracking-[0.14em] text-ink-3">
-                Total
+                {t("cart.total")}
               </span>
               <span className="font-display text-[32px] leading-none text-ink tabular-nums">
                 {formatPrice(total)}
@@ -159,18 +161,17 @@ export function CartDrawer() {
             </div>
 
             <p className="text-[13px] leading-[1.5] text-ink-3">
-              Panier de démonstration : les articles et les prix sont des
-              exemples, et aucune commande n&apos;est transmise.
+              {t("cart.note")}
             </p>
 
             <div className="flex gap-2">
               <button onClick={clear} className="btn btn-ghost flex-1">
-                Vider le panier
+                {t("cart.clear")}
               </button>
               {/* Inert on purpose. No checkout exists, and the note above says
                   so — this is the shape of the action, not the action. */}
               <button type="button" className="btn btn-brass flex-1">
-                Achetez
+                {t("cart.buy")}
               </button>
             </div>
           </div>

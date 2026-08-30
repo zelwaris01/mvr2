@@ -9,7 +9,7 @@ export function SectionTitle({
   className = "",
 }: {
   children: React.ReactNode;
-  eyebrow?: string;
+  eyebrow?: React.ReactNode;
   action?: React.ReactNode;
   className?: string;
 }) {

@@ -5,6 +5,7 @@ import { VR_LISTINGS } from "@/app/_lib/vr-data";
 import { MATTERPORT_SPACES, LEVEL_LABELS } from "@/app/_lib/constants";
 import { embedUrl, isKnownSpace } from "@/app/_lib/spaces";
 import { VrFrame } from "@/app/_components/VrFrame";
+import { T } from "@/app/_lib/i18n";
 
 type Props = {
   params: Promise<{ space: string }>;
@@ -37,8 +38,15 @@ function describe(space: string) {
     keyof typeof MATTERPORT_SPACES
   >).find((k) => MATTERPORT_SPACES[k] === space);
 
+  // A mall level is named through the dictionary, so the chrome follows the
+  // language toggle. A portfolio listing keeps the name its owner gave it.
   return level
-    ? { title: "Le mall", subtitle: LEVEL_LABELS[level] }
+    ? {
+        title: "Le mall",
+        subtitle: LEVEL_LABELS[level],
+        titleKey: "visit.mall",
+        subtitleKey: `level.${level}`,
+      }
     : { title: "Visite", subtitle: "" };
 }
 
@@ -48,7 +56,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const { title, subtitle } = describe(space);
   return {
-    // The root layout appends "— MVR Shop".
+    // The root layout appends "— MVR Shop". Metadata is generated on the
+    // server, before the language toggle exists, so it stays French.
     title,
     description: subtitle,
   };
@@ -71,7 +80,7 @@ export default async function VisitePage({ params, searchParams }: Props) {
   if (!isKnownSpace(space)) notFound();
 
   const { ss, sr } = await searchParams;
-  const { title, subtitle } = describe(space);
+  const { title, subtitle, titleKey, subtitleKey } = describe(space);
 
   return (
     // Sized against the header the layout already puts above it, so the frame
@@ -86,13 +95,13 @@ export default async function VisitePage({ params, searchParams }: Props) {
       {/* ── Chrome ── */}
       <div className="flex items-center justify-between gap-4 px-5 md:px-[34px] py-3.5 border-b border-line bg-bg">
         <div className="flex flex-col gap-1.5 min-w-0">
-          <span className="eyebrow truncate">{subtitle}</span>
+          <span className="eyebrow truncate">{subtitleKey ? <T k={subtitleKey} /> : subtitle}</span>
           <h1 className="font-display text-ink text-[21px] md:text-[24px] leading-none truncate">
-            {title}
+            {titleKey ? <T k={titleKey} /> : title}
           </h1>
         </div>
         <Link href="/" className="backlink flex-shrink-0">
-          ← Retour
+          <T k="visit.back" />
         </Link>
       </div>
 
