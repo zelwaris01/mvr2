@@ -43,8 +43,22 @@ export type MallLevel = {
   icon: "shopping" | "restauration";
 };
 
-export function MallVisit({ levels }: { levels: MallLevel[] }) {
-  const [activeId, setActiveId] = useState(levels[0]?.id);
+export function MallVisit({
+  levels,
+  initialId,
+}: {
+  levels: MallLevel[];
+  /**
+   * Which level loads first, when that is not the top of the rail.
+   *
+   * The rail reads top-down as the building stacks — Food Court above,
+   * Espace Shopping below — but shopping is what should be open when the
+   * page arrives. Order and default were the same thing while the first
+   * entry won by default, and they are not the same thing.
+   */
+  initialId?: string;
+}) {
+  const [activeId, setActiveId] = useState(initialId ?? levels[0]?.id);
   const [railOpen, setRailOpen] = useState(true);
   const groupId = useId();
   const { t } = useLocale();

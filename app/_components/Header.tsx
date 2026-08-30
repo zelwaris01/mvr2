@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "@/app/_lib/cart";
 import { scrollToHash } from "@/app/_lib/hash-scroll";
+import { navActive, useVisibleSection, VISITS_HREF } from "@/app/_lib/nav";
 import { useLocale } from "@/app/_lib/i18n";
 
 /**
@@ -15,15 +16,14 @@ import { useLocale } from "@/app/_lib/i18n";
  * lights up on `/visite/...` all the same: while you are inside a visit, the
  * nav should say which part of the site you are in, and the section the link
  * scrolls to is that part.
+ *
+ * Which one is current is `navActive` to answer, and the bottom bar asks the
+ * same function the same question — the two bars used to disagree.
  */
 const NAV_LINKS = [
-  { href: "/", key: "nav.home", match: (p: string) => p === "/" },
-  { href: "/stores", key: "nav.shops", match: (p: string) => p.startsWith("/stores") },
-  {
-    href: "/#visites",
-    key: "nav.explore",
-    match: (p: string) => p.startsWith("/visite/"),
-  },
+  { href: "/", key: "nav.home" },
+  { href: "/stores", key: "nav.shops" },
+  { href: VISITS_HREF, key: "nav.explore" },
 ];
 
 export function Header() {
@@ -34,6 +34,7 @@ export function Header() {
   const pop = useCountPop(count);
 
   useScrollProgress(bar);
+  const section = useVisibleSection();
 
   return (
     <header className="sticky top-0 z-50 bg-bg/80 backdrop-blur-xl border-b border-line">
@@ -84,7 +85,7 @@ export function Header() {
         <nav className="hidden md:flex items-center justify-center">
           <div className="flex items-center gap-1 p-1 rounded-full border border-line bg-surface-2/70 backdrop-blur-md">
             {NAV_LINKS.map((link) => {
-              const active = link.match(pathname);
+              const active = navActive(link.href, pathname, section);
               return (
                 <Link
                   key={link.href}

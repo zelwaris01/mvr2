@@ -33,16 +33,16 @@ import { SectionTitle } from "@/app/_components/SectionTitle";
  */
 const MALL_LEVELS = [
   {
-    id: MATTERPORT_SPACES.N0,
-    labelKey: "mall.shopping",
-    src: embedUrl(MATTERPORT_SPACES.N0),
-    icon: "shopping" as const,
-  },
-  {
     id: MATTERPORT_SPACES.N1,
     labelKey: "mall.food",
     src: embedUrl(MATTERPORT_SPACES.N1),
     icon: "restauration" as const,
+  },
+  {
+    id: MATTERPORT_SPACES.N0,
+    labelKey: "mall.shopping",
+    src: embedUrl(MATTERPORT_SPACES.N0),
+    icon: "shopping" as const,
   },
 ];
 
@@ -67,7 +67,7 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal delay={80}>
-            <MallVisit levels={MALL_LEVELS} />
+            <MallVisit levels={MALL_LEVELS} initialId={MATTERPORT_SPACES.N0} />
           </Reveal>
         </section>
 
