@@ -32,16 +32,16 @@ import { SectionTitle } from "@/app/_components/SectionTitle";
  */
 const MALL_LEVELS = [
   {
-    id: MATTERPORT_SPACES.N1,
-    label: "Food Court",
-    src: embedUrl(MATTERPORT_SPACES.N1),
-    icon: "restauration" as const,
-  },
-  {
     id: MATTERPORT_SPACES.N0,
     label: "Espace Shopping",
     src: embedUrl(MATTERPORT_SPACES.N0),
     icon: "shopping" as const,
+  },
+  {
+    id: MATTERPORT_SPACES.N1,
+    label: "Food Court",
+    src: embedUrl(MATTERPORT_SPACES.N1),
+    icon: "restauration" as const,
   },
 ];
 
@@ -82,7 +82,7 @@ export default function HomePage() {
               filter, not a link off the page. As a link it was a one-way door
               — narrow to a category and there was no way back to all of them.
               The full directory is still a click away in the header. */}
-          <StoreDirectory title="Les boutiques du mall" openOnAll />
+          <StoreDirectory title="Les Boutiques" openOnAll />
         </section>
 
         {/* ── Virtual visits: the MVR World portfolio ── */}
@@ -94,15 +94,6 @@ export default function HomePage() {
             <SectionTitle eyebrow="MVR World">
               Les visites virtuelles
             </SectionTitle>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <p className="text-[17px] leading-[1.7] text-ink-2 max-w-[620px] text-pretty -mt-1">
-              Hôtels, riads, expositions, showrooms et patrimoine :
-              d&apos;autres espaces scannés par MVR World. Chacun s&apos;ouvre
-              ici même, en visite plein écran — ces espaces ne font pas partie
-              de l&rsquo;Arribat Center.
-            </p>
           </Reveal>
 
           {/* One row per category: a feature panel and the rest as tiles. Each

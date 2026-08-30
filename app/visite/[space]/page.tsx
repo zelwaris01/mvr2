@@ -38,7 +38,7 @@ function describe(space: string) {
   >).find((k) => MATTERPORT_SPACES[k] === space);
 
   return level
-    ? { title: "Arribat Center", subtitle: LEVEL_LABELS[level] }
+    ? { title: "Le mall", subtitle: LEVEL_LABELS[level] }
     : { title: "Visite", subtitle: "" };
 }
 

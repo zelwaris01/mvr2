@@ -63,7 +63,7 @@ export default function StoreDetailPage({
                 </span>
               </div>
               <div className="flex flex-col gap-2">
-                <span className="eyebrow">{store.category} · Arribat Center</span>
+                <span className="eyebrow">{store.category}</span>
                 <h1 className="font-display text-ink text-[40px] md:text-[56px] leading-none">
                   {store.name}
                 </h1>

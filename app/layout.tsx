@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s — MVR Shop",
   },
   description:
-    "Le répertoire des boutiques de l’Arribat Center, et les visites virtuelles signées MVR World.",
+    "Le répertoire des boutiques du mall, et les visites virtuelles signées MVR World.",
 };
 
 export const viewport: Viewport = {

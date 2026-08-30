@@ -109,7 +109,7 @@ export function StoreDirectory({
         <SectionTitle
           eyebrow={
             filter === ALL
-              ? `Arribat Center · ${STORES.length} enseignes & espaces`
+              ? `${STORES.length} enseignes & espaces`
               : `${filter} · ${shown.length} sur ${STORES.length}`
           }
           action={

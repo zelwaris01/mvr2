@@ -205,7 +205,7 @@ export function Hero() {
             href={`/visite/${MATTERPORT_SPACES.N0}`}
             className="btn btn-brass-line group/cta"
           >
-            Voir la visite virtuelle du mall
+            Smart Mall Experience
             <span
               aria-hidden
               className="inline-block transition-transform duration-[320ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover/cta:translate-x-1"
