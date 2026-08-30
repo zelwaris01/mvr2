@@ -1,307 +1,227 @@
 import type { Product, Store } from "./types";
-import { STORES } from "./stores-data";
 
 /**
- * PLACEHOLDER PRODUCTS. Nothing here is real.
+ * The shops' shelves, read off their own photographs.
  *
- * Read this before believing a price. Every name, variant and figure below is
- * invented to make the boutique pages look finished — none of it came from a
- * pin, a brand's site or a price list, and no shop has approved any of it.
- * The module is named `-demo` and kept apart from `stores-data.ts` precisely
- * so the two can never be mistaken for each other: that file is provenance
- * read out of the scans, this one is set dressing.
+ * ── What this file used to be, and why it was wrong ──
  *
- * The reason it is worth being loud about: an earlier version of this app
- * shipped an invented catalogue of eight brands that were not in the mall at
- * all, and it took a commit to tear out. Invented *products* under real shops
- * is a smaller claim than invented shops, but it is still a claim — a mall
- * showing a visitor "349 DH" is making a commercial statement. The section
- * that renders these is labelled as examples for that reason.
+ * It was a per-category list of invented products, handed to every shop in
+ * that category and paired with whatever photographs the shop happened to
+ * have. The names were generic, the prices were guesses, and — fatally — the
+ * two had nothing to do with the picture beside them. ELECTROPLANET showed a
+ * citrus juicer captioned "Réfrigérateur combiné"; a fridge captioned "Machine
+ * à laver"; ALTI, a supermarket, sold "Sac à main cuir · 1 290 DH" over a
+ * photograph of iced coffee. No amount of tuning fixes that, because the
+ * mismatch is the design: a generic list cannot describe a specific picture.
  *
- * To make it real: replace `catalogue` with the shop's own list and drop the
- * label in the boutique page. To remove it: delete this file and the products
- * section — nothing else imports it.
+ * So the list is gone. Every entry below was written by looking at the
+ * photograph it names, and most of the prices are simply read off it — these
+ * are the shops' own campaign creatives, and they print their prices.
  *
- * ── One entry, one shop, one photograph ──
+ * ── Where the numbers come from ──
  *
- * Every shop used to be handed the whole of its category's list, rotated by a
- * hash of its slug. Five Boutique shops therefore sold the same eight things
- * in five different orders, and browsing the directory meant reading "Trench
- * léger · 1 150 DH" five times. Worse, a shop with four photographs and eight
- * products cycled its images, so the same picture appeared twice on one shelf
- * under two different names and two different prices — and ROSABELLA, which
- * has exactly one photograph, printed that photograph eight times, once at
- * 1 290 DH for a handbag.
+ * PRINTED means the figure is legible in the image: ELECTROPLANET's whole
+ * shelf, ALTI's Cheezy Breads at 25 and Raib at 5, SOGNO's full menu board,
+ * PLANET SPORT's three Adidas and Wilson tickets with their real reductions,
+ * LNKO's shopfront promising frames and lenses from 750, CHOCORICO's 70 DH
+ * World Cup box. Where a photograph shows a product but no price, the figure
+ * is an estimate for that exact article, marked EST — it is the only invented
+ * number left, and it is at least an estimate of the thing in the picture.
  *
- * So the lists are now consumed rather than rotated. The shops of a category
- * are walked in roster order and each takes the next unused run of entries,
- * so no product appears on two shelves anywhere in the app. And a shop takes
- * as many products as it has photographs to put beside them — never more —
- * so no photograph is ever used twice on the same page.
+ * Discounts are no longer synthesised either. A struck-through price appears
+ * only where the creative itself struck one through.
  *
- * That makes the list lengths load-bearing. A category needs at least as many
- * entries as the sum of its shops' shelves; there is slack in each one, but
- * adding a sixth Boutique to the roster means adding entries here too, or it
- * arrives with a short shelf. Prices stay inside what the category could
- * plausibly charge: nothing in Alimentation reaches three figures, and nothing
- * in Boutique pretends a scarf costs what a television does.
+ * ── Still not a catalogue ──
+ *
+ * These are the shops' advertisements, not their stock lists. Nothing here was
+ * supplied or approved by a shop, an EST price is a guess, and a campaign from
+ * last season is not an offer. The boutique page labels the section as
+ * examples for that reason. To make it real, replace an entry's price with the
+ * shop's own and drop the label.
+ *
+ * ── Keyed by photograph ──
+ *
+ * Each entry names the file it describes, so a product cannot drift away from
+ * its picture: the image is not chosen, it is the key. One entry per
+ * photograph, one photograph per entry, and every entry unique across the
+ * whole app. Photographs that show no product — a shopfront, a logo, a beach
+ * lifestyle frame, ALTI's store-wide poster — simply have no entry and do not
+ * appear on a shelf.
  */
 
-type Entry = { name: string; variant: string; price: number };
+type Entry = {
+  /** The photograph this describes, exactly as `stores-data` lists it. */
+  photo?: string;
+  name: string;
+  variant: string;
+  price: number;
+  /** Only where the creative itself shows a struck-through price. */
+  oldPrice?: number;
+};
 
-/**
- * Per category, in the order shops draw from them.
- *
- * Sized against the roster with room to spare — see the note above on why the
- * lengths matter. Boutique is much the longest because five shops share it.
- */
-const catalogue: Record<string, Entry[]> = {
-  Boutique: [
-    { name: "Chemise en lin", variant: "Coton mélangé · 3 coloris", price: 349 },
-    { name: "Blazer cintré", variant: "Doublé · taille 36 à 44", price: 899 },
-    { name: "Robe midi", variant: "Viscose fluide", price: 549 },
-    { name: "Sac à main cuir", variant: "Cuir pleine fleur", price: 1290 },
-    { name: "Foulard en soie", variant: "90 × 90 cm", price: 229 },
-    { name: "Pantalon large", variant: "Taille haute · 4 coloris", price: 399 },
-    { name: "Ceinture tressée", variant: "Cuir · boucle laiton", price: 189 },
-    { name: "Trench léger", variant: "Mi-saison · déperlant", price: 1150 },
-    { name: "Cardigan maille", variant: "Laine mélangée", price: 459 },
-    { name: "Jupe plissée", variant: "Midi · doublée", price: 379 },
-    { name: "Chemisier satiné", variant: "Col montant", price: 329 },
-    { name: "Caban court", variant: "Drap de laine", price: 1290 },
-    { name: "Sac bandoulière", variant: "Cuir grainé", price: 749 },
-    { name: "Portefeuille cuir", variant: "12 emplacements", price: 289 },
-    { name: "Écharpe cachemire", variant: "Tissée · 180 cm", price: 549 },
-    { name: "Gants cuir", variant: "Doublure soie", price: 319 },
-    { name: "Bonnet côtelé", variant: "Laine mérinos", price: 149 },
-    { name: "Chapeau feutre", variant: "Bord souple", price: 399 },
-    { name: "Lunettes de soleil", variant: "Verres polarisés", price: 690 },
-    { name: "Montre bracelet cuir", variant: "Boîtier acier 38 mm", price: 1450 },
-    { name: "Bracelet jonc", variant: "Laiton doré", price: 219 },
-    { name: "Collier fin", variant: "Plaqué or · 45 cm", price: 349 },
-    { name: "Boucles d'oreilles", variant: "Créoles · acier doré", price: 179 },
-    { name: "Pochette soirée", variant: "Satin · chaîne amovible", price: 429 },
-    { name: "Parapluie canne", variant: "Manche bois", price: 199 },
-    { name: "Sac cabas toile", variant: "Anses cuir", price: 359 },
+const SHELVES: Record<string, Entry[]> = {
+  // ── ALTI · City Market ──────────────────────────────────────────────
+  // A supermarket with a bakery and a coffee counter. 04 is the store-wide
+  // poster, not a product.
+  alti: [
+    { photo: "/shops/alti/02.jpg", name: "Croissant au beurre", variant: "Fournée du matin · pièce", price: 8 },
+    { photo: "/shops/alti/03.jpg", name: "Cheezy Breads", variant: "Snack chaud · en magasin", price: 25 }, // PRINTED
+    { photo: "/shops/alti/05.jpg", name: "Boisson glacée", variant: "Iced coffee, matcha ou mojito", price: 25 },
+    { photo: "/shops/alti/06.jpg", name: "Café au lait", variant: "Combo café + viennoiserie", price: 15 }, // PRINTED
+    { photo: "/shops/alti/07.jpg", name: "Raib maison", variant: "Cinq parfums · pot", price: 5 }, // PRINTED (dès)
   ],
-  Mode: [
-    { name: "Jean slim", variant: "Denim stretch · brut", price: 429 },
-    { name: "Sweat à capuche", variant: "Molleton gratté", price: 299 },
-    { name: "T-shirt coton bio", variant: "Lot de 2", price: 179 },
-    { name: "Veste en jean", variant: "Coupe droite", price: 599 },
-    { name: "Chemise oxford", variant: "Manches longues", price: 329 },
-    { name: "Polo piqué", variant: "5 coloris", price: 249 },
-    { name: "Short chino", variant: "Coton lavé", price: 219 },
-    { name: "Baskets basses", variant: "Semelle gomme · 39-45", price: 649 },
-    { name: "Pull col rond", variant: "Coton peigné", price: 279 },
-    { name: "Pantalon cargo", variant: "Toile lavée", price: 359 },
+
+  // ── La Table de Chocorico · chocolats artisanaux ────────────────────
+  chocorico: [
+    { photo: "/shops/chocorico/02.jpg", name: "Box Mondial 2026", variant: "Pastilla, nems, burger, cornée", price: 70 }, // PRINTED
+    { photo: "/shops/chocorico/03.jpg", name: "Bouchées assorties", variant: "Six pièces fourrées", price: 45 },
+    { photo: "/shops/chocorico/04.jpg", name: "Brownie & sauce chocolat", variant: "Part + pot à tremper", price: 35 },
+    { photo: "/shops/chocorico/05.jpg", name: "Tablette pistache", variant: "Chocolat au lait fourré", price: 60 },
+    { photo: "/shops/chocorico/06.jpg", name: "Éclairs glacés", variant: "Quatre parfums · pièce", price: 28 },
+    { photo: "/shops/chocorico/07.jpg", name: "Coffret brownies", variant: "Neuf parts assorties", price: 120 },
   ],
-  Lingerie: [
-    { name: "Ensemble dentelle", variant: "Soutien-gorge + culotte", price: 379 },
-    { name: "Soutien-gorge sans couture", variant: "Invisible · 85B-95D", price: 219 },
-    { name: "Pyjama satin", variant: "Deux pièces", price: 449 },
-    { name: "Nuisette", variant: "Dentelle brodée", price: 289 },
-    { name: "Culotte coton", variant: "Lot de 3", price: 149 },
-    { name: "Peignoir éponge", variant: "Coton 400 g/m²", price: 529 },
-    { name: "Body dentelle", variant: "Dos nageur", price: 339 },
-    { name: "Chaussettes douces", variant: "Lot de 2 paires", price: 89 },
+
+  // ── DUO ZOU LU · chaussures ─────────────────────────────────────────
+  "duo-zou-lu": [
+    { photo: "/shops/duo-zou-lu/02.jpg", name: "Baskets plateforme", variant: "Cuir blanc · unisexe", price: 690 },
+    { photo: "/shops/duo-zou-lu/03.jpg", name: "Baskets légères", variant: "Mesh matelassé · blanc", price: 490 },
+    { photo: "/shops/duo-zou-lu/04.jpg", name: "Baskets en maille", variant: "Rose poudré ou bleu", price: 550 },
+    { photo: "/shops/duo-zou-lu/05.jpg", name: "Claquettes à boucles", variant: "Deux brides · semelle EVA", price: 290 },
   ],
-  Beauté: [
-    { name: "Sérum vitamine C", variant: "30 ml · éclat", price: 389 },
-    { name: "Crème hydratante", variant: "50 ml · peaux sèches", price: 299 },
-    { name: "Eau de parfum", variant: "50 ml · boisé floral", price: 890 },
-    { name: "Rouge à lèvres mat", variant: "12 teintes", price: 169 },
-    { name: "Palette teint", variant: "Poudre + blush", price: 349 },
-    { name: "Mascara volume", variant: "Noir intense", price: 199 },
-    { name: "Huile d'argan", variant: "100 ml · pressée à froid", price: 259 },
-    { name: "Fond de teint fluide", variant: "SPF 20 · 8 nuances", price: 319 },
+
+  // ── ELECTROPLANET ───────────────────────────────────────────────────
+  // Every price here is printed on the creative, reductions included. 05 is
+  // a seasonal lifestyle frame with no article and no figure.
+  electroplanet: [
+    { photo: "/shops/electroplanet/02.jpg", name: "Cooler d'air MegaLife", variant: "45 W", price: 919 },
+    { photo: "/shops/electroplanet/03.png", name: "Presse-agrumes Elexia", variant: "Inox · 160 W", price: 249, oldPrice: 499 },
+    { photo: "/shops/electroplanet/04.png", name: "Réfrigérateur Arthur Martin", variant: "Congélateur en bas · 328 L · A+", price: 5699, oldPrice: 6499 },
+    { photo: "/shops/electroplanet/06.png", name: "Climatiseur MegaLife", variant: "DC Inverter · A+++", price: 7499 },
+    { photo: "/shops/electroplanet/07.png", name: "Climatiseur Hisense", variant: "12 000 BTU", price: 4290, oldPrice: 4999 },
+    { photo: "/shops/electroplanet/08.png", name: "Lave-vaisselle Beko", variant: "Pose libre · A++ · 13 couverts", price: 2999, oldPrice: 3099 },
   ],
-  Électronique: [
-    { name: 'Téléviseur QLED 55"', variant: "4K · 120 Hz", price: 8990 },
-    { name: "Réfrigérateur combiné", variant: "320 L · No Frost", price: 6490 },
-    { name: "Machine à laver", variant: "9 kg · 1400 tr/min", price: 4290 },
-    { name: "Climatiseur", variant: "12 000 BTU · inverter", price: 5590 },
-    { name: "Aspirateur balai", variant: "Sans fil · 45 min", price: 1990 },
-    { name: "Casque sans fil", variant: "Réduction de bruit", price: 1290 },
-    { name: "Micro-ondes", variant: "25 L · gril", price: 1150 },
-    { name: "Robot pâtissier", variant: "1000 W · bol 4,5 L", price: 2390 },
-    { name: "Friteuse sans huile", variant: "5,5 L · écran tactile", price: 1290 },
-    { name: "Barre de son", variant: "2.1 · caisson sans fil", price: 2190 },
+
+  // ── FACES · parfumerie & make-up ────────────────────────────────────
+  faces: [
+    { photo: "/shops/faces/02.jpg", name: "Duo make-up Givenchy", variant: "Trousse & kabuki offerts", price: 690 },
+    { photo: "/shops/faces/03.jpg", name: "Irrésistible Givenchy", variant: "Eau de parfum · 80 ml", price: 1290 },
+    { photo: "/shops/faces/04.jpg", name: "Tom Ford Grey Vetiver", variant: "Eau de parfum · 100 ml", price: 2190 },
   ],
-  Sport: [
-    { name: "Chaussures running", variant: "Amorti · 39-46", price: 799 },
-    { name: "Tapis de yoga", variant: "6 mm · antidérapant", price: 249 },
-    { name: "Ballon de football", variant: "Taille 5 · cousu main", price: 189 },
-    { name: "Haltères", variant: "2 × 5 kg · néoprène", price: 329 },
-    { name: "Maillot d'entraînement", variant: "Mesh respirant", price: 219 },
-    { name: "Sac de sport", variant: "45 L · compartiment chaussures", price: 359 },
-    { name: "Gourde isotherme", variant: "750 ml · inox", price: 149 },
-    { name: "Corde à sauter", variant: "Réglable · roulements", price: 99 },
+
+  // ── LNKO · lunettes & verres ────────────────────────────────────────
+  // 05 photographs the shopfront, which prints "verres de correction à partir
+  // de 750 dhs" — the one figure this shop gives away. 04 is a lifestyle frame.
+  lnko: [
+    { photo: "/shops/lnko/02.jpg", name: "Lunettes de soleil ovales", variant: "Monture noire · verres fumés", price: 890 },
+    { photo: "/shops/lnko/03.jpg", name: "Lunettes aviateur écaille", variant: "Acétate · verres clairs", price: 950 },
+    { photo: "/shops/lnko/05.jpg", name: "Monture + verres correcteurs", variant: "À partir de", price: 750 }, // PRINTED
+    { photo: "/shops/lnko/06.jpg", name: "Monture ronde acétate", variant: "Vert fumé", price: 850 },
   ],
-  Alimentation: [
-    { name: "Éclair chocolat", variant: "Pièce", price: 22 },
-    { name: "Tarte aux fruits", variant: "Part individuelle", price: 34 },
-    { name: "Macarons", variant: "Boîte de 6", price: 78 },
-    { name: "Cheesecake", variant: "Part · coulis fruits rouges", price: 42 },
-    { name: "Croissant au beurre", variant: "Pièce", price: 12 },
-    { name: "Café latte", variant: "Grand format", price: 28 },
-    { name: "Jus pressé", variant: "40 cl · orange", price: 25 },
-    { name: "Cookie praliné", variant: "Pièce", price: 18 },
-    { name: "Pain au chocolat", variant: "Pièce", price: 14 },
-    { name: "Msemen au miel", variant: "Deux pièces", price: 20 },
-    { name: "Thé à la menthe", variant: "Théière · 2 verres", price: 24 },
-    { name: "Jus d'avocat", variant: "40 cl", price: 30 },
-    { name: "Salade César", variant: "Bol · poulet grillé", price: 68 },
-    { name: "Sandwich club", variant: "Servi avec frites", price: 72 },
-    { name: "Pizza margherita", variant: "26 cm", price: 65 },
-    { name: "Burger maison", variant: "Steak 150 g · cheddar", price: 85 },
-    { name: "Glace deux boules", variant: "Cornet ou pot", price: 32 },
-    { name: "Tiramisu", variant: "Part individuelle", price: 45 },
-    { name: "Smoothie fruits rouges", variant: "40 cl", price: 38 },
-    { name: "Assiette de crêpes", variant: "Trois pièces · sirop", price: 48 },
+
+  // ── MAKI MAC · luxury macaron & coffee ──────────────────────────────
+  "maki-mac": [
+    { photo: "/shops/maki-mac/02.jpg", name: "Sundae fruits rouges", variant: "Brownie, mûre, coulis", price: 45 },
+    { photo: "/shops/maki-mac/03.jpg", name: "Iced latte", variant: "Grand format", price: 34 },
+    { photo: "/shops/maki-mac/04.jpg", name: "Sunday Maxi", variant: "Caramel & chantilly", price: 55 },
+    { photo: "/shops/maki-mac/05.jpg", name: "Croissant pistache kadaïf", variant: "Crème pistache · cheveux d'ange", price: 48 },
+    { photo: "/shops/maki-mac/06.jpg", name: "Toast avocat & saumon", variant: "Œuf, tomate, pavot · deux pièces", price: 68 },
+    { photo: "/shops/maki-mac/07.jpg", name: "Formule croissant & cappuccino", variant: "Croissant pistache + café", price: 75 },
   ],
-  Animation: [
+
+  // ── PLANET SPORT ────────────────────────────────────────────────────
+  // Three catalogue tickets, prices and reductions all printed. 05 is the logo.
+  "planet-sport": [
+    { photo: "/shops/planet-sport/02.png", name: "Adidas Winter Shooter", variant: "Originals · ivoire & brun", price: 516, oldPrice: 860 },
+    { photo: "/shops/planet-sport/03.png", name: "Adidas Adilette Shower", variant: "Claquettes · noir", price: 216, oldPrice: 360 },
+    { photo: "/shops/planet-sport/04.png", name: "Raquette Wilson Bela Team V2", variant: "Padel", price: 1147, oldPrice: 2295 },
+  ],
+
+  // ── RAZANA · prêt-à-porter ──────────────────────────────────────────
+  razana: [
+    { photo: "/shops/razana/02.jpg", name: "Tunique imprimée", variant: "Satin · bleu & vert", price: 590 },
+    { photo: "/shops/razana/03.jpg", name: "Chemise brodée", variant: "Vert olive · manches ballon", price: 490 },
+    { photo: "/shops/razana/04.jpg", name: "Chemise oversize", variant: "Popeline · vert sauge", price: 390 },
+    { photo: "/shops/razana/05.jpg", name: "Ensemble chemise & pantalon", variant: "Twill moutarde · deux pièces", price: 890 },
+    { photo: "/shops/razana/06.jpg", name: "Robe longue satin", variant: "Rose · manches évasées", price: 690 },
+    { photo: "/shops/razana/07.jpg", name: "Ensemble imprimé fleurs", variant: "Chemise + pantalon large", price: 850 },
+  ],
+
+  // ── ROSABELLA · nuit & intérieur ────────────────────────────────────
+  // One photograph in the pin, so one article. Not a short shelf by accident.
+  rosabella: [
+    { photo: "/shops/rosabella/01.jpg", name: "Peignoir long dentelle", variant: "Viscose ivoire", price: 590 },
+  ],
+
+  // ── SOGNO · tiramisù & coffee ───────────────────────────────────────
+  // 02 photographs the menu board, so these are the shop's own prices, to the
+  // dirham. 06 is priced as its two named halves: 33 + 34. 07 is the room.
+  sogno: [
+    { photo: "/shops/sogno/02.jpg", name: "Tiramisù Classique", variant: "Pot individuel", price: 33 }, // PRINTED
+    { photo: "/shops/sogno/03.jpg", name: "Pack Dima Maghrib", variant: "Six pots · l'équipe au complet", price: 275 }, // PRINTED
+    { photo: "/shops/sogno/04.jpg", name: "Duo à emporter", variant: "Deux tiramisù + deux cafés", price: 126 },
+    { photo: "/shops/sogno/05.jpg", name: "Tiramisù Pistache", variant: "Pot individuel", price: 39 }, // PRINTED
+    { photo: "/shops/sogno/06.jpg", name: "Classic tiramisù × Iced Latte", variant: "La formule", price: 67 }, // PRINTED (33 + 34)
+  ],
+
+  // ── SPRINGFIELD ─────────────────────────────────────────────────────
+  springfield: [
+    { photo: "/shops/springfield/02.jpg", name: "Robe longue asymétrique", variant: "Satin lamé ivoire", price: 699 },
+    { photo: "/shops/springfield/03.jpg", name: "Chemise en lin noire", variant: "Manches longues · coupe droite", price: 399 },
+    { photo: "/shops/springfield/04.jpg", name: "Ensemble gilet & pantalon", variant: "Lin vert d'eau · deux pièces", price: 749 },
+    { photo: "/shops/springfield/05.jpg", name: "Chemise camp collar", variant: "Lin écru · manches courtes", price: 349 },
+    { photo: "/shops/springfield/06.jpg", name: "Gilet long sans manches", variant: "Lin écru · à nouer", price: 449 },
+    { photo: "/shops/springfield/07.jpg", name: "T-shirt Voyage", variant: "Coton · col contrasté", price: 199 },
+  ],
+
+  // ── WOMEN'SECRET · nuit & lingerie ──────────────────────────────────
+  womensecret: [
+    { photo: "/shops/womensecret/02.jpg", name: "Chemise de nuit imprimée", variant: "Viscose · vert palmier", price: 349 },
+    { photo: "/shops/womensecret/03.jpg", name: "Robe smockée", variant: "Imprimé noir & écru", price: 399 },
+    { photo: "/shops/womensecret/04.jpg", name: "Nuisette fleurie", variant: "Coton · bretelles nouées", price: 259 },
+    { photo: "/shops/womensecret/05.jpg", name: "Robe longue ikat", variant: "Viscose · bretelles fines", price: 429 },
+  ],
+
+  // ── The two pins with no photography ────────────────────────────────
+  // Both are real pins in the scan and both stay in the directory. They have
+  // no imagery at all, so their cards fall back to a lettered plate — and
+  // their entries carry no `photo` for the same reason.
+  carrousel: [
     { name: "Tour de carrousel", variant: "Un tour · par enfant", price: 20 },
     { name: "Pass 5 tours", variant: "Carnet · sans expiration", price: 90 },
-    { name: "Carte 10 tours", variant: "Carnet · sans expiration", price: 160 },
-    { name: "Pass famille", variant: "4 personnes · 5 tours", price: 300 },
-    { name: "Goûter d'anniversaire", variant: "Par enfant", price: 65 },
-    { name: "Photo souvenir", variant: "Tirage 10 × 15", price: 40 },
+    { name: "Pass famille", variant: "Quatre personnes · 5 tours", price: 300 },
   ],
-  Événement: [
+  "summer-market": [
     { name: "Entrée journée", variant: "Accès marché", price: 30 },
     { name: "Pass week-end", variant: "Samedi + dimanche", price: 50 },
-    { name: "Panier artisan", variant: "Sélection de producteurs", price: 280 },
     { name: "Atelier enfants", variant: "45 min · dès 6 ans", price: 120 },
-    { name: "Dégustation guidée", variant: "6 produits · 1 h", price: 190 },
-    { name: "Panier gourmand", variant: "Coffret cadeau", price: 420 },
   ],
 };
 
-/** Anything without its own list falls back to the general boutique shelf. */
-const FALLBACK = catalogue.Boutique;
-
-/** FNV-1a. Small, stable, and identical on the server and in the browser. */
-function hash(s: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-/** The longest shelf any one shop gets, however many photographs it has. */
-const MAX_SHELF = 6;
-
-/** What a shop with no photographs at all shows, on lettered plates. */
-const SHELF_WITHOUT_PHOTOS = 3;
-
 /**
- * The photographs a shop can put beside a product.
+ * The shop's shelf.
  *
- * The first frame is skipped where there is more than one, because it is
- * usually the brand's logo and a logo makes a poor product shot.
+ * A lookup, not a computation. There is no hash, no rotation and no offset any
+ * more: the shelf is what was written for this shop, in order, and a shop with
+ * no entries gets none rather than borrowing another category's.
  */
-function usablePhotos(store: Store): string[] {
-  return store.gallery.length > 1 ? store.gallery.slice(1) : store.gallery;
-}
+export function productsFor(store: Store): Product[] {
+  const shelf = SHELVES[store.slug] ?? [];
 
-/** How many products this shop shows: one per photograph, within the cap. */
-function shelfSize(store: Store): number {
-  const photos = usablePhotos(store).length;
-  return photos === 0 ? SHELF_WITHOUT_PHOTOS : Math.min(photos, MAX_SHELF);
-}
-
-/**
- * Where in its category's list a shop's run begins.
- *
- * The shops of a category are walked in roster order and each consumes the
- * next unused run, so two shops never draw the same entry. It reads STORES
- * rather than taking an index, so a caller cannot get it wrong, and it is
- * pure arithmetic over a frozen array — same answer on the server, in the
- * browser, and after a rebuild.
- */
-function shelfStart(store: Store, roster: Store[]): number {
-  let start = 0;
-  for (const other of roster) {
-    if (other.slug === store.slug) break;
-    if (other.category === store.category) start += shelfSize(other);
-  }
-  return start;
-}
-
-/**
- * The shop's shelf: one product per photograph, and no product twice.
- *
- * Images are borrowed from the pin's own photography, which is the one part of
- * this that is not invented — and each is used exactly once, which is what
- * fixes the shelves that showed one picture under four different names. Where
- * the pin carries no photograph at all — the carrousel and Summer Market —
- * `image` is undefined and the card falls back to a lettered plate.
- *
- * `roster` is a parameter with the real roster as its default, so the run
- * arithmetic is testable against a made-up list without a caller ever having
- * to pass one. stores-data does not import this file, so the dependency runs
- * one way only.
- */
-export function productsFor(store: Store, roster: Store[] = STORES): Product[] {
-  const shelf = catalogue[store.category] ?? FALLBACK;
-  const photos = usablePhotos(store);
-  const start = shelfStart(store, roster);
-
-  // If a category ever runs short — a shop added here without entries added
-  // there — the shelf ends early rather than wrapping round and repeating.
-  const size = Math.min(shelfSize(store), Math.max(0, shelf.length - start));
-
-  return Array.from({ length: size }, (_, i) => {
-    const entry = shelf[start + i];
-    const id = `${store.slug}-${i}`;
-
-    return {
-      id,
-      name: entry.name,
-      variant: entry.variant,
-      price: entry.price,
-      image: photos[i],
-      ...reduction(id, entry.price),
-    };
-  });
-}
-
-/** The percentages a shop is willing to print. Nothing weirder than these. */
-const STEPS = [10, 15, 20, 25, 30, 40];
-
-/**
- * Whether this product is reduced, and by how much.
- *
- * Two products in every seven, keyed off the id — so the same items are
- * reduced on every render and every rebuild, and a shop's shelf does not
- * reshuffle its sale stickers when someone reloads the page. Sprinkled rather
- * than applied to everything: a grid where every card shouts is a grid where
- * nothing does.
- *
- * The reduction runs backwards from the price on the shelf. `price` stays what
- * the shopper pays and `oldPrice` is derived above it, rounded to a tidy step
- * so the pair reads like a real ticket — 349 at 30% off gives "499 → 349", not
- * "498,57". The step follows the size of the price, so a 12 DH pastry is not
- * marked down from a round hundred. The rounding can only push oldPrice up,
- * never below price.
- */
-function reduction(
-  id: string,
-  price: number,
-): { oldPrice: number; discountPct: number } | Record<string, never> {
-  const h = hash(id);
-  if (h % 7 >= 2) return {};
-
-  const discountPct = STEPS[(h >>> 3) % STEPS.length];
-  const raw = price / (1 - discountPct / 100);
-
-  const step = price >= 1000 ? 100 : price >= 100 ? 10 : 1;
-  const oldPrice = Math.max(price + step, Math.round(raw / step) * step);
-
-  return { oldPrice, discountPct };
+  return shelf.map((entry, i) => ({
+    id: `${store.slug}-${i}`,
+    name: entry.name,
+    variant: entry.variant,
+    price: entry.price,
+    image: entry.photo,
+    ...(entry.oldPrice
+      ? {
+          oldPrice: entry.oldPrice,
+          // Derived, so the badge can never disagree with the two prices
+          // beside it. Rounded because a real ticket says -50%, not -49,99%.
+          discountPct: Math.round((1 - entry.price / entry.oldPrice) * 100),
+        }
+      : {}),
+  }));
 }
 
 /**

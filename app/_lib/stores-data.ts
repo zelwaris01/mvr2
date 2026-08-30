@@ -39,7 +39,7 @@ export const STORES: Store[] = [
   {
     slug: "alti",
     name: "ALTI",    level: "N1",
-    category: "Boutique",
+    category: "Alimentation",
     description:
       "Enseigne du premier étage. Commande en ligne sur annakhil.alti.ma.",
     gallery: [
@@ -227,7 +227,7 @@ export const STORES: Store[] = [
   {
     slug: "rosabella",
     name: "ROSABELLA",    level: "N0",
-    category: "Boutique",
+    category: "Lingerie",
     description:
       "Enseigne du rez-de-chaussée. Boutique en ligne sur rosabella.ma.",
     gallery: [
